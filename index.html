@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,284 +12,317 @@
 
     <div class="sparkle-background"></div>
 
-    <main class="slider">
-        <div class="slides" id="slides">
+    <main class="website">
 
-            <!-- PAGE 1: ROPE INVITATION -->
-            <section class="slide opening-page">
+        <!-- SECTION 1: OPENING ENVELOPE -->
+        <section class="opening-section" id="opening">
 
-                <div class="opening-content">
+            <div class="opening-content">
 
-                    <p class="opening-overline">YOU ARE CORDIALLY INVITED</p>
+                <p class="opening-overline">
+                    YOU ARE CORDIALLY INVITED
+                </p>
 
-                    <div class="invitation-gate" id="invitationGate">
+                <div class="invitation-gate" id="invitationGate">
 
-                        <div class="rope-line" id="ropeLine"></div>
+                    <!-- ROPE -->
+                    <div class="rope-line" id="ropeLine"></div>
 
-                        <div class="rope-handle" id="pullRope" aria-label="Pull down to open invitation">
-                            <span class="rope-knot">✦</span>
-                            <span class="rope-tassel"></span>
-                        </div>
+                    <div
+                        class="rope-handle"
+                        id="pullRope"
+                        role="button"
+                        tabindex="0"
+                        aria-label="Pull down to open invitation">
 
-                        <div class="rope-instruction" id="ropeInstruction">
-                            PULL DOWN TO OPEN
-                            <span>↓</span>
-                        </div>
+                        <span class="rope-knot">✦</span>
+                        <span class="rope-tassel"></span>
 
-                        <div class="rope-card" id="ropeCard">
+                    </div>
 
-                            <div class="envelope">
+                    <div class="rope-instruction" id="ropeInstruction">
+                        PULL DOWN TO OPEN
+                        <span>↓</span>
+                    </div>
 
-                                <div class="envelope-back"></div>
 
-                                <div class="invitation-insert" id="invitationInsert">
+                    <!-- ENVELOPE -->
+                    <div class="rope-card">
 
-                                    <div class="insert-border">
+                        <div class="envelope">
 
-                                        <p class="insert-small">A BEAUTIFUL BEGINNING</p>
+                            <div class="envelope-back"></div>
 
-                                        <div class="insert-flower">✿</div>
+                            <!-- INVITATION CARD -->
+                            <div class="invitation-insert" id="invitationInsert">
 
-                                        <h1 class="insert-names">
-                                            Sakina
-                                            <span>&amp;</span>
-                                            Abbas
-                                        </h1>
+                                <div class="insert-border">
 
-                                        <div class="insert-divider">✧ ❋ ✧</div>
+                                    <p class="insert-small">
+                                        A BEAUTIFUL BEGINNING
+                                    </p>
 
-                                        <p class="insert-message">
-                                            Together with their families,
-                                            invite you to celebrate
-                                            their special day.
-                                        </p>
+                                    <div class="insert-flower">✿</div>
+
+                                    <h1 class="insert-names">
+                                        Sakina
+                                        <span>&amp;</span>
+                                        Abbas
+                                    </h1>
+
+                                    <div class="insert-divider">
+                                        ✧ ❋ ✧
+                                    </div>
+
+                                    <p class="insert-message">
+                                        Together with their families,
+                                        invite you to celebrate
+                                        their special day.
+                                    </p>
+
+                                    <!-- CHILDHOOD VIDEO -->
+                                    <div class="childhood-video-frame" id="videoFrame">
+
+                                        <video
+                                            id="childhoodVideo"
+                                            playsinline
+                                            preload="auto">
+
+                                            <source
+                                                src="./Sakina-Abbas-Childhood-Animation.mp4"
+                                                type="video/mp4">
+
+                                            Your browser does not support video playback.
+
+                                        </video>
+
+                                        <div class="video-caption">
+                                            A little memory, a lifetime of love
+                                        </div>
 
                                     </div>
 
+                                    <p class="video-finished" id="videoFinished">
+                                        Every beautiful story has a beginning...
+                                    </p>
+
                                 </div>
 
-                                <div class="envelope-front"></div>
+                            </div>
 
-                                <div class="envelope-flap" id="envelopeFlap"></div>
 
-                                <div class="envelope-seal" id="envelopeSeal">
-                                    <span>✧</span>
-                                </div>
+                            <!-- ENVELOPE FRONT -->
+                            <div class="envelope-front"></div>
 
+                            <!-- ENVELOPE FLAP -->
+                            <div class="envelope-flap" id="envelopeFlap"></div>
+
+                            <!-- SEAL -->
+                            <div class="envelope-seal" id="envelopeSeal">
+                                <span>✧</span>
                             </div>
 
                         </div>
 
                     </div>
 
-                    <h2 class="opening-title">A Special Invitation</h2>
+                </div>
 
-                    <p class="opening-subtitle">
-                        A beautiful beginning of a new journey
+
+                <h2 class="opening-title">
+                    A Special Invitation
+                </h2>
+
+                <p class="opening-subtitle">
+                    A beautiful beginning of a new journey
+                </p>
+
+                <p class="scroll-hint">
+                    SCROLL DOWN TO DISCOVER
+                    <span>↓</span>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 2: INVITATION DETAILS -->
+        <section class="invitation-page" id="invitation">
+
+            <div class="invitation-card">
+
+                <p class="bismillah">
+                    بسم الله الرحمن الرحيم
+                </p>
+
+                <p class="religious-line">
+                    Under the saya of Panjetan Pak &amp; Duas of Dai al-Mutlaq (T.U.S.)
+                </p>
+
+                <div class="ornament">✧ ❋ ✧</div>
+
+                <p class="family-line">
+                    THE AHMED FAMILY WARMLY INVITES YOU
+                </p>
+
+                <h1 class="couple-names">
+                    Sakina <span>&amp;</span> Abbas
+                </h1>
+
+                <p class="event-title">
+                    DAWAT-E-BAAT PAKKI
+                </p>
+
+                <div class="ornament">❋ ✧ ❋</div>
+
+                <div class="event-details">
+
+                    <p class="event-date">
+                        17th January 2027
+                    </p>
+
+                    <p class="event-time">
+                        7:30 PM onwards
+                    </p>
+
+                    <p class="event-venue">
+                        Sambhala Resort, Bhopal
                     </p>
 
                 </div>
 
-            </section>
+                <a
+                    class="location-link"
+                    href="https://maps.app.goo.gl/P1zGRc9jxwHKC2Me6"
+                    target="_blank"
+                    rel="noopener">
+
+                    View Location
+
+                </a>
+
+                <div class="ornament">✧ ❋ ✧</div>
+
+                <p class="invitation-closing">
+                    Your presence will make this celebration
+                    even more special.
+                </p>
+
+                <a href="#rsvp" class="rsvp-scroll-link">
+                    Kindly Respond ↓
+                </a>
+
+            </div>
+
+        </section>
 
 
-            <!-- PAGE 2: CHILDHOOD GIF -->
-            <section class="slide kiss-page">
+        <!-- SECTION 3: RSVP -->
+        <section class="rsvp-page" id="rsvp">
 
-                <div class="kiss-content">
+            <div class="rsvp-card">
 
-                    <div class="floral-decoration floral-top">
-                        ✿ ❋ ✧ ❀
-                    </div>
+                <div class="rsvp-ornament">✧ ❋ ✧</div>
 
-                    <h1 class="kiss-heading">A Kiss Full of Love</h1>
+                <p class="rsvp-small">
+                    YOUR PRESENCE WOULD MEAN THE WORLD
+                </p>
 
-                    <div class="kiss-frame">
+                <h1 class="rsvp-heading">
+                    Kindly Respond
+                </h1>
 
-                        <img
-                            src="./Vintage%20Floral%20Kiss%20Storyboard.gif"
-                            alt="A childhood moment"
-                            class="kiss-gif">
+                <p class="rsvp-subtitle">
+                    We would be delighted to celebrate this special occasion with you.
+                </p>
 
-                    </div>
+                <form id="rsvpForm">
 
-                    <p class="kiss-caption">
-                        Every beautiful story has a beginning...
-                    </p>
+                    <div class="form-group">
 
-                    <div class="floral-decoration floral-bottom">
-                        ❀ ✧ ❋ ✿
-                    </div>
+                        <label for="guestName">
+                            Your Name
+                        </label>
 
-                </div>
-
-            </section>
-
-
-            <!-- PAGE 3: INVITATION -->
-            <section class="slide invitation-page">
-
-                <div class="invitation-card">
-
-                    <p class="bismillah">
-                        بسم الله الرحمن الرحيم
-                    </p>
-
-                    <p class="religious-line">
-                        Under the saya of Panjetan Pak &amp; Duas of Dai al-Mutlaq (T.U.S.)
-                    </p>
-
-                    <div class="ornament">✧ ❋ ✧</div>
-
-                    <p class="family-line">
-                        THE AHMED FAMILY WARMLY INVITES YOU
-                    </p>
-
-                    <h1 class="couple-names">
-                        Sakina <span>&amp;</span> Abbas
-                    </h1>
-
-                    <p class="event-title">
-                        DAWAT-E-BAAT PAKKI
-                    </p>
-
-                    <div class="ornament">❋ ✧ ❋</div>
-
-                    <div class="event-details">
-
-                        <p class="event-date">
-                            17th January 2027
-                        </p>
-
-                        <p class="event-time">
-                            7:30 PM onwards
-                        </p>
-
-                        <p class="event-venue">
-                            Sambhala Resort, Bhopal
-                        </p>
+                        <input
+                            type="text"
+                            id="guestName"
+                            name="guestName"
+                            placeholder="Enter your name"
+                            required>
 
                     </div>
 
-                    <a
-                        class="location-link"
-                        href="https://maps.app.goo.gl/P1zGRc9jxwHKC2Me6"
-                        target="_blank"
-                        rel="noopener">
-                        View Location
-                    </a>
 
-                    <p class="swipe-hint">
-                        SWIPE RIGHT FOR RSVP
-                        <span>⟶</span>
-                    </p>
+                    <div class="form-group">
 
-                </div>
+                        <label for="attendance">
+                            Will you be joining us?
+                        </label>
 
-            </section>
+                        <select
+                            id="attendance"
+                            name="attendance"
+                            required>
+
+                            <option value="">Please select</option>
+                            <option value="Joyfully Accept">Joyfully Accept</option>
+                            <option value="Regretfully Decline">Regretfully Decline</option>
+
+                        </select>
+
+                    </div>
 
 
-            <!-- PAGE 4: RSVP -->
-            <section class="slide rsvp-page">
+                    <div class="form-group">
 
-                <div class="rsvp-card">
+                        <label for="guests">
+                            Number of Guests
+                        </label>
 
-                    <div class="rsvp-ornament">✧ ❋ ✧</div>
+                        <input
+                            type="number"
+                            id="guests"
+                            name="guests"
+                            min="1"
+                            max="30"
+                            placeholder="Number of guests">
 
-                    <p class="rsvp-small">
-                        YOUR PRESENCE WOULD MEAN THE WORLD
-                    </p>
+                    </div>
 
-                    <h1 class="rsvp-heading">
-                        Kindly Respond
-                    </h1>
 
-                    <p class="rsvp-subtitle">
-                        We would be delighted to celebrate this special occasion with you.
-                    </p>
+                    <div class="form-group">
 
-                    <form id="rsvpForm">
+                        <label for="message">
+                            Message (Optional)
+                        </label>
 
-                        <div class="form-group">
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="3"
+                            placeholder="Leave a message..."></textarea>
 
-                            <label for="guestName">
-                                Your Name
-                            </label>
+                    </div>
 
-                            <input
-                                type="text"
-                                id="guestName"
-                                name="guestName"
-                                placeholder="Enter your name"
-                                required>
 
-                        </div>
+                    <button type="submit" class="rsvp-button">
+                        Submit Response
+                    </button>
 
-                        <div class="form-group">
+                </form>
 
-                            <label for="attendance">
-                                Will you be joining us?
-                            </label>
+                <p id="rsvpMessage" class="rsvp-message"></p>
 
-                            <select
-                                id="attendance"
-                                name="attendance"
-                                required>
+                <div class="rsvp-ornament">❋ ✧ ❋</div>
 
-                                <option value="">Please select</option>
-                                <option value="Joyfully Accept">Joyfully Accept</option>
-                                <option value="Regretfully Decline">Regretfully Decline</option>
+            </div>
 
-                            </select>
+        </section>
 
-                        </div>
-
-                        <div class="form-group">
-
-                            <label for="guests">
-                                Number of Guests
-                            </label>
-
-                            <input
-                                type="number"
-                                id="guests"
-                                name="guests"
-                                min="1"
-                                max="30"
-                                placeholder="Number of guests">
-
-                        </div>
-
-                        <div class="form-group">
-
-                            <label for="message">
-                                Message (Optional)
-                            </label>
-
-                            <textarea
-                                id="message"
-                                name="message"
-                                rows="3"
-                                placeholder="Leave a message..."></textarea>
-
-                        </div>
-
-                        <button type="submit" class="rsvp-button">
-                            Submit Response
-                        </button>
-
-                    </form>
-
-                    <p id="rsvpMessage" class="rsvp-message"></p>
-
-                    <div class="rsvp-ornament">❋ ✧ ❋</div>
-
-                </div>
-
-            </section>
-
-        </div>
     </main>
+
 
     <!-- HIDDEN YOUTUBE PLAYER -->
     <div id="youtube-player"></div>
@@ -299,4 +331,3 @@
 
 </body>
 </html>
-
