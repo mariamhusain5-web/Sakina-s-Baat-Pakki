@@ -516,57 +516,57 @@ body {
 
 
 /* =========================================
-   9. INVITATION DETAILS PAGE
+   INVITATION DETAILS PAGE
 ========================================= */
 
 .invitation-page {
     background: transparent;
+    padding: 25px 16px;
 }
 
 .invitation-card {
-    width: min(650px, 94%);
+    width: min(620px, 92%);
     max-height: 92vh;
-
-    padding: 35px 30px;
-
     overflow-y: auto;
 
+    padding: 38px 28px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
 
     background: linear-gradient(
         145deg,
-        rgba(255,255,255,0.93),
-        rgba(245,240,249,0.96)
+        rgba(255,255,255,0.94),
+        rgba(245,240,249,0.97)
     );
 
-    border: 1px solid rgba(190, 176, 205, 0.8);
-    border-radius: 6px;
+    border: 1px solid rgba(190,176,205,0.65);
+    border-radius: 8px;
 
-    box-shadow:
-        0 15px 40px rgba(75, 60, 90, 0.13),
-        inset 0 0 20px rgba(255,255,255,0.7);
+    box-shadow: 0 12px 35px rgba(75,60,90,0.12);
 }
 
 .bismillah {
     font-size: 27px;
     color: #806b8c;
-    margin-bottom: 20px;
+    margin-bottom: 22px;
     direction: rtl;
 }
 
 .religious-line {
-    font-size: 12px;
-    line-height: 1.8;
+    font-size: 13px;
+    line-height: 1.9;
     color: #92839c;
-    margin-bottom: 22px;
-    letter-spacing: 0.5px;
+    margin-bottom: 25px;
 }
 
 .family-line {
     font-size: 11px;
     letter-spacing: 3px;
     color: #9c8da5;
-    margin-bottom: 18px;
+    margin-bottom: 22px;
 }
 
 .couple-names {
@@ -574,68 +574,134 @@ body {
     font-weight: normal;
     color: #76617e;
     line-height: 1.3;
-    margin-bottom: 15px;
+    margin-bottom: 18px;
 }
 
 .event-title {
     font-size: 15px;
     letter-spacing: 4px;
     color: #a18ba8;
-    margin-bottom: 25px;
+    margin-bottom: 30px;
+}
+
+/* DATE, TIME AND VENUE */
+
+.event-date,
+.event-time,
+.event-venue {
+    width: 100%;
+    text-align: center;
+    line-height: 1.55;
+    color: #62566c;
 }
 
 .event-date {
-    font-size: 22px;
-    color: #71617b;
-    margin-bottom: 12px;
+    font-size: 21px;
+    margin-bottom: 20px;
 }
 
 .event-time {
-    font-size: 15px;
-    color: #8f8098;
+    font-size: 19px;
     margin-bottom: 20px;
 }
 
 .event-venue {
-    font-size: 17px;
-    color: #75647f;
-    margin-bottom: 8px;
+    font-size: 19px;
+    margin-bottom: 12px;
 }
 
 .event-city {
-    font-size: 13px;
-    color: #9a8ca2;
-    margin-bottom: 22px;
+    font-size: 15px;
+    color: #92839c;
+    margin-bottom: 20px;
 }
 
-.map-link {
+/* GOOGLE MAPS LINK */
+
+.map-link,
+.invitation-card a[href*="maps"] {
     display: inline-block;
 
-    padding: 10px 22px;
+    padding: 10px 25px;
+    margin: 4px 0 22px;
 
-    color: #76617e;
-    text-decoration: none;
+    background: linear-gradient(
+        135deg,
+        #eee8f3,
+        #ded4e8
+    );
 
     border: 1px solid #c7b9d1;
     border-radius: 25px;
 
-    font-size: 12px;
+    color: #75617e !important;
+    text-decoration: none !important;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 13px;
     letter-spacing: 1px;
 
     transition: all 0.3s ease;
 }
 
-.map-link:hover {
-    background: #e8e0ee;
-    color: #5e4e68;
+.map-link:hover,
+.invitation-card a[href*="maps"]:hover {
+    background: #d9cde3;
+    transform: translateY(-2px);
 }
 
+/* FAMILY MESSAGE */
+
 .invitation-footer {
-    font-size: 12px;
-    color: #a092a8;
-    margin-top: 25px;
+    width: 100%;
+    text-align: center;
+
+    font-size: 15px;
     line-height: 1.8;
+    letter-spacing: 0.5px;
+
+    color: #81718a;
+    margin-top: 5px;
 }
+
+/* DECORATIVE FINISH */
+
+.invitation-card::after {
+    content: "❀";
+    display: block;
+    font-size: 20px;
+    color: #a18ba8;
+    margin-top: 16px;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .invitation-card {
+        padding: 28px 18px;
+        width: 94%;
+    }
+
+    .event-date {
+        font-size: 19px;
+    }
+
+    .event-time,
+    .event-venue {
+        font-size: 17px;
+    }
+
+    .event-city {
+        font-size: 14px;
+    }
+
+    .invitation-footer {
+        font-size: 14px;
+    }
+}
+
 
 
 /* =========================================
