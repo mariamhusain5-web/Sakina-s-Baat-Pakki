@@ -1,255 +1,386 @@
+
 /* =========================================
-   ELEMENTS
+   SAKINA & ABBAS
+   DAWAT-E-BAAT PAKKI
+   HORIZONTAL THREE-SCREEN WEBSITE
 ========================================= */
 
+
+/* =========================================
+   1. ELEMENTS
+========================================= */
+
+const slides = document.getElementById("slides");
+const slider = document.getElementById("slider");
+
 const invitationGate = document.getElementById("invitationGate");
+const openingContent = document.querySelector(".opening-content");
 
 const pullRope = document.getElementById("pullRope");
 const ropeLine = document.getElementById("ropeLine");
 const ropeInstruction = document.getElementById("ropeInstruction");
 
 const childhoodVideo = document.getElementById("childhoodVideo");
-const videoFinished = document.getElementById("videoFinished");
+const videoCaption = document.getElementById("videoCaption");
+
+const openingSwipeHint = document.getElementById("openingSwipeHint");
+
+const rsvpForm = document.getElementById("rsvpForm");
+const rsvpConfirmation = document.getElementById("rsvpConfirmation");
 
 
 /* =========================================
-   ROPE DRAG VARIABLES
+   2. SLIDER SETTINGS
+========================================= */
+
+const totalPages = 3;
+
+let currentPage = 0;
+let isDragging = false;
+let startX = 0;
+let dragDistance = 0;
+
+let navigationLocked = false;
+let wheelLocked = false;
+
+const DRAG_THRESHOLD = 65;
+const LOCK_DURATION = 950;
+
+
+/* =========================================
+   3. NAVIGATION
+========================================= */
+
+function goToPage(page) {
+
+    if (page < 0 || page >= totalPages) {
+        return;
+    }
+
+    if (navigationLocked || page === currentPage) {
+        return;
+    }
+
+    currentPage = page;
+
+    slides.style.transform =
+        `translateX(-${currentPage * (100 / totalPages)}%)`;
+
+    navigationLocked = true;
+
+    setTimeout(() => {
+        navigationLocked = false;
+    }, LOCK_DURATION);
+}
+
+
+function nextPage() {
+    goToPage(currentPage + 1);
+}
+
+
+function previousPage() {
+    goToPage(currentPage - 1);
+}
+
+
+/* =========================================
+   4. MOUSE AND TOUCH DRAG NAVIGATION
+========================================= */
+
+slider.addEventListener("pointerdown", (event) => {
+
+    // Do not start page navigation when interacting
+    // with buttons, forms, links or the video.
+
+    if (
+        event.target.closest("button, input, select, textarea, a, video, label")
+    ) {
+        return;
+    }
+
+    if (event.pointerType === "mouse" && event.button !== 0) {
+        return;
+    }
+
+    isDragging = true;
+    startX = event.clientX;
+    dragDistance = 0;
+
+    slider.classList.add("dragging");
+});
+
+
+slider.addEventListener("pointermove", (event) => {
+
+    if (!isDragging) {
+        return;
+    }
+
+    dragDistance = event.clientX - startX;
+});
+
+
+function endSliderDrag() {
+
+    if (!isDragging) {
+        return;
+    }
+
+    isDragging = false;
+    slider.classList.remove("dragging");
+
+    if (Math.abs(dragDistance) > DRAG_THRESHOLD) {
+
+        // Drag right = next screen
+        if (dragDistance > 0) {
+            nextPage();
+        }
+
+        // Drag left = previous screen
+        else {
+            previousPage();
+        }
+    }
+
+    dragDistance = 0;
+}
+
+
+slider.addEventListener("pointerup", endSliderDrag);
+slider.addEventListener("pointercancel", endSliderDrag);
+slider.addEventListener("lostpointercapture", endSliderDrag);
+
+
+/* =========================================
+   5. TRACKPAD HORIZONTAL SCROLL
+========================================= */
+
+slider.addEventListener("wheel", (event) => {
+
+    if (Math.abs(event.deltaX) < Math.abs(event.deltaY)) {
+        return;
+    }
+
+    event.preventDefault();
+
+    if (wheelLocked || navigationLocked) {
+        return;
+    }
+
+    if (event.deltaX > 0) {
+        nextPage();
+    } else if (event.deltaX < 0) {
+        previousPage();
+    }
+
+    wheelLocked = true;
+
+    setTimeout(() => {
+        wheelLocked = false;
+    }, LOCK_DURATION);
+
+}, { passive: false });
+
+
+/* =========================================
+   6. KEYBOARD NAVIGATION
+========================================= */
+
+document.addEventListener("keydown", (event) => {
+
+    if (
+        event.target.matches("input, textarea, select")
+    ) {
+        return;
+    }
+
+    if (event.key === "ArrowRight") {
+        nextPage();
+    }
+
+    if (event.key === "ArrowLeft") {
+        previousPage();
+    }
+});
+
+
+/* =========================================
+   7. ROPE PULL
 ========================================= */
 
 let ropeDragging = false;
 let ropeStartY = 0;
-let ropeMovement = 0;
-let ropeOpened = false;
+let ropePullDistance = 0;
+
+let invitationOpened = false;
 
 
-/* =========================================
-   ROPE DRAG INTERACTION
-========================================= */
+pullRope.addEventListener("pointerdown", (event) => {
 
-function startRopeDrag(event) {
-
-    if (ropeOpened || ropeDragging) return;
-
-    event.preventDefault();
+    if (invitationOpened) {
+        return;
+    }
 
     ropeDragging = true;
     ropeStartY = event.clientY;
-    ropeMovement = 0;
+    ropePullDistance = 0;
 
     pullRope.setPointerCapture(event.pointerId);
-
-    pullRope.style.transition = "none";
-    ropeLine.style.transition = "none";
-}
+});
 
 
-function moveRopeDrag(event) {
+pullRope.addEventListener("pointermove", (event) => {
 
-    if (!ropeDragging || ropeOpened) return;
-
-    event.preventDefault();
-
-    ropeMovement = Math.max(
-        0,
-        Math.min(event.clientY - ropeStartY, 150)
-    );
-
-    pullRope.style.transform =
-        `translateX(-50%) translateY(${ropeMovement}px)`;
-
-    ropeLine.style.height =
-        `${82 + ropeMovement}px`;
-
-    if (ropeMovement > 45) {
-        ropeInstruction.style.opacity = "0";
+    if (!ropeDragging || invitationOpened) {
+        return;
     }
 
-}
+    ropePullDistance = Math.max(
+        0,
+        event.clientY - ropeStartY
+    );
+
+    const pullAmount = Math.min(ropePullDistance, 75);
+
+    pullRope.style.transform = `translateY(${pullAmount}px)`;
+
+    ropeLine.style.height = `${80 + pullAmount}px`;
+
+    if (ropePullDistance >= 65) {
+        openInvitation();
+    }
+});
 
 
-function endRopeDrag() {
-
-    if (!ropeDragging || ropeOpened) return;
+pullRope.addEventListener("pointerup", () => {
 
     ropeDragging = false;
 
-    if (ropeMovement >= 65) {
-
-        openInvitation();
-
-    } else {
-
-        pullRope.style.transition = "transform .4s ease";
-
-        pullRope.style.transform =
-            "translateX(-50%)";
-
-        ropeLine.style.transition = "height .4s ease";
-        ropeLine.style.height = "82px";
-
-        ropeInstruction.style.opacity = "1";
-
+    if (!invitationOpened) {
+        pullRope.style.transform = "";
+        ropeLine.style.height = "";
     }
-
-}
-
-
-if (pullRope) {
-
-    pullRope.addEventListener("pointerdown", startRopeDrag);
-
-    pullRope.addEventListener("pointermove", moveRopeDrag);
-
-    pullRope.addEventListener("pointerup", endRopeDrag);
-
-    pullRope.addEventListener("pointercancel", endRopeDrag);
+});
 
 
-    /* Keyboard accessibility */
+pullRope.addEventListener("pointercancel", () => {
 
-    pullRope.addEventListener("keydown", function(event) {
+    ropeDragging = false;
 
-        if (
-            event.key === "Enter" ||
-            event.key === " "
-        ) {
+    if (!invitationOpened) {
+        pullRope.style.transform = "";
+        ropeLine.style.height = "";
+    }
+});
 
-            event.preventDefault();
-            openInvitation();
 
-        }
+/* Click also opens the invitation */
 
-    });
+pullRope.addEventListener("click", () => {
 
-}
+    if (!invitationOpened) {
+        openInvitation();
+    }
+});
 
 
 /* =========================================
-   OPEN ENVELOPE
+   8. OPEN THE ENVELOPE
 ========================================= */
 
 function openInvitation() {
 
-    if (ropeOpened) return;
+    if (invitationOpened) {
+        return;
+    }
 
-    ropeOpened = true;
-
-    /* Start background music */
-
-    startMusic();
-
-
-    /* Open envelope */
+    invitationOpened = true;
 
     invitationGate.classList.add("opened");
+    openingContent.classList.add("is-open");
 
+    ropeInstruction.textContent = "";
 
-    /* Move rope */
+    // Start background music after the user's action.
+    startMusic();
 
-    pullRope.style.transition = "transform .7s ease";
-
-    pullRope.style.transform =
-        "translateX(-50%) translateY(100px)";
-
-    ropeLine.style.transition = "height .7s ease";
-    ropeLine.style.height = "182px";
-
-
-    /* Hide instruction */
-
-    ropeInstruction.style.opacity = "0";
-
-
-    /*
-       Wait for invitation card to emerge.
-       Then play childhood video once.
-    */
-
-    setTimeout(function() {
-
+    // Reveal and play the video after the card animation.
+    setTimeout(() => {
         playChildhoodVideo();
-
-    }, 1600);
-
+    }, 1500);
 }
 
 
 /* =========================================
-   CHILDHOOD VIDEO - PLAY ONCE
+   9. CHILDHOOD VIDEO
 ========================================= */
-
-let videoStarted = false;
 
 function playChildhoodVideo() {
 
-    if (!childhoodVideo || videoStarted) return;
+    if (!childhoodVideo) {
+        return;
+    }
 
-    videoStarted = true;
+    childhoodVideo.pause();
+    childhoodVideo.currentTime = 0;
 
     childhoodVideo.loop = false;
-    childhoodVideo.controls = false;
-    childhoodVideo.currentTime = 0;
+
+    videoCaption.textContent = "A little glimpse of our memories";
 
     const playPromise = childhoodVideo.play();
 
     if (playPromise !== undefined) {
 
-        playPromise.catch(function(error) {
-
-            console.log("Video playback could not start:", error);
-
-            videoStarted = false;
-
-        });
-
+        playPromise
+            .then(() => {
+                console.log("Childhood video started.");
+            })
+            .catch((error) => {
+                console.log("Video playback needs user interaction:", error);
+                videoCaption.textContent =
+                    "Press play to watch our memories";
+            });
     }
-
 }
 
 
-/* =========================================
-   VIDEO ENDED
-========================================= */
+/* Video finishes but the website stays on screen 1 */
 
-if (childhoodVideo) {
+childhoodVideo.addEventListener("ended", () => {
 
-    childhoodVideo.addEventListener("ended", function() {
+    videoCaption.textContent = "A beautiful beginning, a lifetime of memories.";
 
-        invitationGate.classList.add("video-ended");
-
-        console.log("Childhood video finished.");
-
-    });
-
-}
+    // No automatic page navigation here.
+});
 
 
 /* =========================================
-   YOUTUBE MUSIC
+   10. YOUTUBE BACKGROUND MUSIC
 ========================================= */
 
-let youtubePlayer = null;
+let youtubePlayer;
 let youtubeReady = false;
-let musicRequested = false;
-let youtubeLoading = false;
+let musicStarted = false;
 
 
 function loadYouTubeAPI() {
 
-    if (youtubeLoading || youtubeReady) return;
-
-    youtubeLoading = true;
+    if (document.getElementById("youtube-api")) {
+        return;
+    }
 
     const tag = document.createElement("script");
 
+    tag.id = "youtube-api";
     tag.src = "https://www.youtube.com/iframe_api";
 
-    document.head.appendChild(tag);
-
+    document.body.appendChild(tag);
 }
 
 
-window.onYouTubeIframeAPIReady = function() {
+window.onYouTubeIframeAPIReady = function () {
 
     youtubePlayer = new YT.Player("youtube-player", {
 
@@ -259,109 +390,105 @@ window.onYouTubeIframeAPIReady = function() {
         videoId: "LJRA8UrlqCM",
 
         playerVars: {
-
             autoplay: 0,
             controls: 0,
             loop: 1,
-            playlist: "LJRA8UrlqCM"
-
+            playlist: "LJRA8UrlqCM",
+            playsinline: 1
         },
 
         events: {
-
-            onReady: function() {
-
+            onReady: function () {
                 youtubeReady = true;
 
-                if (musicRequested) {
-                    youtubePlayer.playVideo();
+                if (musicStarted) {
+                    playMusic();
                 }
-
             }
-
         }
-
     });
-
 };
 
 
 function startMusic() {
 
-    musicRequested = true;
+    musicStarted = true;
 
-    if (youtubeReady && youtubePlayer) {
-
-        youtubePlayer.playVideo();
-
+    if (youtubeReady) {
+        playMusic();
     } else {
-
         loadYouTubeAPI();
+    }
+}
 
+
+function playMusic() {
+
+    if (!youtubePlayer || !youtubeReady) {
+        return;
     }
 
+    youtubePlayer.setVolume(45);
+    youtubePlayer.playVideo();
 }
 
 
 /* =========================================
-   RSVP FORM
+   11. RSVP FORM
 ========================================= */
 
-const rsvpForm = document.getElementById("rsvpForm");
+rsvpForm.addEventListener("submit", (event) => {
 
-const rsvpMessage = document.getElementById("rsvpMessage");
+    event.preventDefault();
 
+    const guestName =
+        document.getElementById("guestName").value.trim();
 
-if (rsvpForm) {
+    const attendance =
+        document.getElementById("attendance").value;
 
-    rsvpForm.addEventListener("submit", function(event) {
+    const guestCount =
+        document.getElementById("guestCount").value;
 
-        event.preventDefault();
-
-
-        const guestName =
-            document.getElementById("guestName").value.trim();
-
-        const attendance =
-            document.getElementById("attendance").value;
-
-        const guests =
-            document.getElementById("guests").value;
-
-        const message =
-            document.getElementById("message").value.trim();
+    const guestMessage =
+        document.getElementById("guestMessage").value.trim();
 
 
-        if (!guestName || !attendance) {
-
-            rsvpMessage.textContent =
-                "Please complete the required details.";
-
-            return;
-
-        }
+    if (!guestName || !attendance) {
+        return;
+    }
 
 
-        const response = {
+    console.log("RSVP RESPONSE");
 
-            name: guestName,
-            attendance: attendance,
-            guests: guests || "Not specified",
-            message: message
-
-        };
-
-
-        console.log("RSVP Response:", response);
-
-
-        rsvpMessage.textContent =
-            "Thank you, " + guestName +
-            "! Your response has been prepared.";
-
-
-        rsvpForm.reset();
-
+    console.log({
+        name: guestName,
+        attendance: attendance,
+        guests: guestCount,
+        message: guestMessage
     });
 
-}
+
+    rsvpConfirmation.textContent =
+        `Thank you, ${guestName}! Your response has been received.`;
+
+    rsvpForm.reset();
+
+});
+
+
+/* =========================================
+   12. INITIAL SETTINGS
+========================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    currentPage = 0;
+
+    slides.style.transform = "translateX(0%)";
+
+    childhoodVideo.loop = false;
+
+    console.log("Sakina & Abbas invitation website ready.");
+
+});
