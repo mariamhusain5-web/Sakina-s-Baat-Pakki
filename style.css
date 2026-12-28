@@ -920,18 +920,17 @@ body {
    15. YOUTUBE MUSIC PLAYER
 ========================================= */
 
+
 #youtube-player {
     position: fixed;
-
-    width: 1px;
-    height: 1px;
-
-    left: -10px;
-    bottom: -10px;
-
+    width: 200px;
+    height: 200px;
+    left: -1000px;
+    top: -1000px;
     opacity: 0;
     pointer-events: none;
 }
+
 
 /* =========================================
    16. TABLET RESPONSIVE
