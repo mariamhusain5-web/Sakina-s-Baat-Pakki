@@ -6,18 +6,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Dawat-e-Baat Pakki invitation of Sakina Ahmed and Abbas Lokhandwala.">
+    <meta name="description" content="A special invitation celebrating Sakina and Abbas. Join us for their Dawat-e-Baat Pakki.">
+
+    <meta name="theme-color" content="#eeeaf2">
 
     <title>Sakina & Abbas | Dawat-e-Baat Pakki</title>
 
-    <link rel="stylesheet" href="style.css">
+    <!-- STYLESHEET -->
+    <link rel="stylesheet" href="./style.css?v=2">
+
+    <!-- FONT PRECONNECT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 </head>
 
 <body>
 
     <!-- =====================================
-         MOVING SILVER FLOWER BACKGROUND
-         Image filename: silver-gypsy-flowers.webp.png
+         FLORAL BACKGROUND
     ====================================== -->
 
     <div class="sparkle-background"></div>
@@ -33,10 +40,10 @@
 
 
             <!-- =================================
-                 PAGE 1: OPENING ENVELOPE
+                 PAGE 1 - OPENING INVITATION
             ================================== -->
 
-            <section class="slide opening-page">
+            <section class="slide opening-page" id="openingPage">
 
                 <div class="opening-content" id="openingContent">
 
@@ -52,20 +59,32 @@
                         A little story, a lifetime of memories
                     </p>
 
+                    <p class="opening-overline">
+                        A STORY OF LOVE
+                    </p>
 
-                    <!-- ENVELOPE AND INVITATION CARD -->
+                    <h2 class="opening-heading">
+                        Sakina & Abbas
+                    </h2>
+
+                    <p class="opening-subheading">
+                        Two beautiful journeys, one beginning
+                    </p>
+
+
+                    <!-- ENVELOPE AND INVITATION GATE -->
 
                     <div class="invitation-gate" id="invitationGate">
 
 
-                        <!-- INVITATION CARD -->
+                        <!-- MEMORY CARD -->
 
                         <div class="memory-card" id="memoryCard">
 
                             <div class="memory-card-inner">
 
                                 <p class="memory-card-title">
-                                    A STORY OF LOVE
+                                    A LITTLE STORY OF LOVE
                                 </p>
 
                                 <h2 class="memory-card-names">
@@ -73,7 +92,7 @@
                                 </h2>
 
                                 <p class="memory-card-caption">
-                                    Two beautiful journeys, one beginning
+                                    Beautiful memories, forever cherished
                                 </p>
 
 
@@ -93,13 +112,14 @@
                                             type="video/mp4"
                                         >
 
-                                        Your browser does not support video playback.
+                                        Your browser does not support HTML video.
 
                                     </video>
 
                                 </div>
 
-                                <p class="video-caption">
+
+                                <p class="video-caption" id="videoCaption">
                                     A glimpse of beautiful memories
                                 </p>
 
@@ -120,21 +140,18 @@
 
                             <div class="envelope-bottom"></div>
 
-                            <div class="envelope-flap"></div>
-
                             <div class="envelope-front"></div>
+
+                            <div class="envelope-flap"></div>
 
                         </div>
 
 
-                        <!-- ROPE -->
+                        <!-- PULL ROPE -->
 
                         <div class="rope-area" id="ropeArea">
 
-                            <div
-                                class="rope-line"
-                                id="rope"
-                            ></div>
+                            <div class="rope-line" id="ropeLine"></div>
 
                             <button
                                 type="button"
@@ -145,7 +162,7 @@
                             </button>
 
                             <p id="ropeInstruction">
-                                PULL TO OPEN
+                                PULL TO OPEN YOUR INVITATION
                             </p>
 
                         </div>
@@ -153,8 +170,10 @@
                     </div>
 
 
+                    <!-- SWIPE INSTRUCTION -->
+
                     <p id="openingSwipeHint">
-                        SWIPE OR DRAG TO CONTINUE
+                        SWIPE LEFT TO CONTINUE
                     </p>
 
                 </div>
@@ -164,17 +183,17 @@
 
 
             <!-- =================================
-                 PAGE 2: INVITATION DETAILS
+                 PAGE 2 - INVITATION DETAILS
             ================================== -->
 
-            <section class="slide invitation-page">
+            <section class="slide invitation-page" id="detailsPage">
 
                 <div class="invitation-card">
 
 
                     <!-- BISMILLAH -->
 
-                    <p class="bismillah">
+                    <p class="bismillah" dir="rtl">
                         بسم الله الرحمن الرحيم
                     </p>
 
@@ -208,14 +227,17 @@
 
                     <!-- EVENT TITLE -->
 
-                    <p class="event-title">
+                    <h2 class="event-title">
                         DAWAT-E-BAAT PAKKI
-                    </p>
+                    </h2>
 
 
-                    <!-- DATE | TIME | VENUE -->
+                    <!-- EVENT INFORMATION -->
 
                     <div class="event-info-row">
+
+
+                        <!-- DATE -->
 
                         <div class="event-info-item">
 
@@ -228,6 +250,8 @@
                         </div>
 
 
+                        <!-- TIME -->
+
                         <div class="event-info-item">
 
                             <span>TIME</span>
@@ -239,12 +263,15 @@
                         </div>
 
 
+                        <!-- VENUE -->
+
                         <div class="event-info-item">
 
                             <span>VENUE</span>
 
                             <p>
-                                Shambhala Resort, Bhopal
+                                Shambhala Resort,
+                                Bhopal
                             </p>
 
                         </div>
@@ -252,7 +279,7 @@
                     </div>
 
 
-                    <!-- GOOGLE MAPS LINK -->
+                    <!-- GOOGLE MAPS -->
 
                     <a
                         class="map-link"
@@ -267,7 +294,9 @@
                     <!-- FAMILY FOOTER -->
 
                     <p class="invitation-footer">
-                        With love, The Ahmed Family
+                        With love,
+                        <br>
+                        The Ahmed Family
                     </p>
 
                 </div>
@@ -277,16 +306,16 @@
 
 
             <!-- =================================
-                 PAGE 3: RSVP
+                 PAGE 3 - RSVP
             ================================== -->
 
-            <section class="slide rsvp-page">
+            <section class="slide rsvp-page" id="rsvpPage">
 
                 <div class="rsvp-card">
 
-                    <h2 class="rsvp-heading">
+                    <h1 class="rsvp-heading">
                         RSVP
-                    </h2>
+                    </h1>
 
                     <p class="rsvp-subheading">
                         We would be delighted to have you with us.
@@ -298,8 +327,9 @@
                     <form id="rsvpForm">
 
 
-                        <label for="guestName">
+                        <!-- GUEST NAME -->
 
+                        <label for="guestName">
                             Your Name
 
                             <input
@@ -313,8 +343,9 @@
                         </label>
 
 
-                        <label for="attendance">
+                        <!-- ATTENDANCE -->
 
+                        <label for="attendance">
                             Will you be joining us?
 
                             <select
@@ -327,11 +358,11 @@
                                     Select your response
                                 </option>
 
-                                <option value="Joyfully Accept">
+                                <option value="Yes">
                                     Joyfully Accept
                                 </option>
 
-                                <option value="Regretfully Decline">
+                                <option value="No">
                                     Regretfully Decline
                                 </option>
 
@@ -340,57 +371,57 @@
                         </label>
 
 
-                        <label for="guestCount">
+                        <!-- GUEST COUNT -->
 
+                        <label for="guestCount">
                             Number of Guests
 
-                            <select
+                            <input
+                                type="number"
                                 id="guestCount"
                                 name="guestCount"
+                                min="1"
+                                max="20"
+                                value="1"
                                 required
                             >
-
-                                <option value="">
-                                    Select number of guests
-                                </option>
-
-                                <option value="1">1</option>
-                                <option value="2">2</option>
-                                <option value="3">3</option>
-                                <option value="4">4</option>
-                                <option value="5">5</option>
-                                <option value="6">6</option>
-
-                            </select>
 
                         </label>
 
 
-                        <label for="guestMessage">
+                        <!-- MESSAGE -->
 
-                            A Message (Optional)
+                        <label for="guestMessage">
+                            A Message for the Couple (Optional)
 
                             <textarea
                                 id="guestMessage"
                                 name="guestMessage"
-                                placeholder="Write your message..."
+                                placeholder="Write your wishes..."
                             ></textarea>
 
                         </label>
 
 
+                        <!-- SUBMIT -->
+
                         <button type="submit">
-                            SEND RSVP
+                            SEND RESPONSE
                         </button>
 
                     </form>
 
 
-                    <!-- RSVP CONFIRMATION -->
+                    <!-- CONFIRMATION -->
 
-                    <p id="rsvpConfirmation">
+                    <div
+                        id="rsvpConfirmation"
+                        aria-live="polite"
+                    >
+
                         Thank you for your response!
-                    </p>
+
+                    </div>
 
                 </div>
 
@@ -403,7 +434,7 @@
 
 
     <!-- =====================================
-         YOUTUBE BACKGROUND MUSIC PLAYER
+         YOUTUBE MUSIC PLAYER
     ====================================== -->
 
     <div id="youtube-player"></div>
@@ -413,7 +444,7 @@
          JAVASCRIPT
     ====================================== -->
 
-    <script src="script.js"></script>
+    <script src="./script.js"></script>
 
 </body>
 
