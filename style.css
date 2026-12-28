@@ -1,14 +1,12 @@
 
-/* =========================================
+/* ==========================================
    SAKINA & ABBAS
    DAWAT-E-BAAT PAKKI
    SILVER MOONLIGHT THEME
-========================================= */
+========================================== */
 
 
-/* =========================================
-   1. GENERAL SETTINGS
-========================================= */
+/* 1. GENERAL SETTINGS */
 
 * {
     margin: 0;
@@ -40,8 +38,10 @@ body {
     height: 100%;
     min-height: 100vh;
     overflow: hidden;
+
     font-family: 'Cormorant Garamond', serif;
     color: var(--dark);
+
     background:
         radial-gradient(circle at 20% 20%, #ffffff 0%, transparent 35%),
         radial-gradient(circle at 80% 80%, #e8e5f0 0%, transparent 40%),
@@ -49,9 +49,7 @@ body {
 }
 
 
-/* =========================================
-   2. BACKGROUND MOONLIGHT
-========================================= */
+/* 2. MOONLIGHT BACKGROUND */
 
 .moonlight {
     position: fixed;
@@ -79,6 +77,9 @@ body {
         opacity: 1;
     }
 }
+
+
+/* SILVER GLITTER */
 
 .silver-sparkles {
     position: fixed;
@@ -110,25 +111,59 @@ body {
 }
 
 
-/* =========================================
-   3. SLIDE CONTAINER
-========================================= */
+/* FLORAL DECORATIONS */
+
+.floral-decoration {
+    position: fixed;
+    z-index: 1;
+    pointer-events: none;
+
+    color: rgba(157, 145, 174, 0.28);
+    font-size: clamp(35px, 5vw, 65px);
+    letter-spacing: 8px;
+
+    text-shadow: 0 0 18px rgba(255,255,255,0.9);
+}
+
+.floral-top {
+    top: 25px;
+    left: 20px;
+    transform: rotate(-15deg);
+}
+
+.floral-bottom {
+    bottom: 25px;
+    right: 20px;
+    transform: rotate(15deg);
+}
+
+
+/* 3. FOUR-SCREEN SLIDER */
 
 .slider {
     position: relative;
+
     width: 100%;
     height: 100vh;
     height: 100dvh;
+
     overflow: hidden;
     z-index: 2;
+
+    touch-action: pan-y;
 }
 
 .slides {
     display: flex;
-    width: 100%;
+
+    /* Four screens side by side */
+    width: 400%;
     height: 100%;
 
-    transition: transform 0.85s cubic-bezier(0.65, 0, 0.35, 1);
+    transform: translateX(0);
+
+    transition:
+        transform 0.85s cubic-bezier(0.65, 0, 0.35, 1);
 
     will-change: transform;
 }
@@ -136,11 +171,11 @@ body {
 .slide {
     position: relative;
 
-    flex: 0 0 100%;
-    width: 100%;
+    /* Each slide occupies exactly 25% of the 400% track */
+    flex: 0 0 25%;
+    width: 25%;
+    min-width: 25%;
     height: 100%;
-
-    min-width: 100%;
 
     overflow-x: hidden;
     overflow-y: auto;
@@ -170,9 +205,7 @@ body {
 }
 
 
-/* =========================================
-   4. COMMON TYPOGRAPHY
-========================================= */
+/* 4. COMMON TYPOGRAPHY */
 
 .top-caption {
     font-family: 'Poppins', sans-serif;
@@ -192,13 +225,16 @@ body {
 }
 
 
-/* =========================================
-   5. PAGE 1 - ROPE INVITATION
-========================================= */
+/* 5. PAGE 1 - ROPE INVITATION */
 
 .rope-page {
     background:
-        radial-gradient(circle at center, #ffffff 0%, #f5f3fa 55%, #e8e5ef 100%);
+        radial-gradient(
+            circle at center,
+            #ffffff 0%,
+            #f5f3fa 55%,
+            #e8e5ef 100%
+        );
 }
 
 .rope-card {
@@ -259,7 +295,7 @@ body {
 }
 
 
-/* Envelope */
+/* ENVELOPE */
 
 .envelope {
     position: relative;
@@ -326,7 +362,7 @@ body {
 }
 
 
-/* Rope */
+/* ROPE */
 
 .rope-area {
     position: relative;
@@ -421,23 +457,27 @@ body {
 }
 
 
-/* =========================================
-   6. PAGE 2 - FULL-SCREEN GIF
-========================================= */
+/* 6. PAGE 2 - FULL-SCREEN GIF */
 
 .kiss-page {
     padding: 0 !important;
-    overflow: hidden;
+    overflow: hidden !important;
 
-    background: #f7f6fa;
+    background:
+        radial-gradient(
+            circle at center,
+            #ffffff,
+            #f7f6fa 65%,
+            #e8e7ee
+        );
 }
 
 .kiss-content {
     width: 100%;
     height: 100%;
+    min-height: 0;
 
     padding: 12px;
-
     margin: 0;
 
     display: flex;
@@ -467,6 +507,7 @@ body {
 
     width: 100%;
     min-height: 0;
+    min-width: 0;
 
     display: flex;
     align-items: center;
@@ -480,6 +521,8 @@ body {
 }
 
 .kiss-gif {
+    display: block;
+
     width: 100%;
     height: 100%;
 
@@ -487,8 +530,7 @@ body {
     max-height: none;
 
     object-fit: contain;
-
-    display: block;
+    object-position: center;
 
     border: 0;
     border-radius: 0;
@@ -496,13 +538,16 @@ body {
 }
 
 
-/* =========================================
-   7. PAGE 3 - EVENT INVITATION
-========================================= */
+/* 7. PAGE 3 - EVENT INVITATION */
 
 .invitation-page {
     background:
-        radial-gradient(circle at center, #ffffff, #f5f3f9 70%, #e8e5ef);
+        radial-gradient(
+            circle at center,
+            #ffffff,
+            #f5f3f9 70%,
+            #e8e5ef
+        );
 }
 
 .invitation-content {
@@ -587,7 +632,7 @@ body {
 }
 
 
-/* Event details */
+/* EVENT DETAILS */
 
 .event-details {
     display: flex;
@@ -678,13 +723,16 @@ body {
 }
 
 
-/* =========================================
-   8. PAGE 4 - RSVP
-========================================= */
+/* 8. PAGE 4 - RSVP */
 
 .rsvp-page {
     background:
-        radial-gradient(circle at center, #ffffff, #f5f3f9 70%, #e8e5ef);
+        radial-gradient(
+            circle at center,
+            #ffffff,
+            #f5f3f9 70%,
+            #e8e5ef
+        );
 }
 
 .rsvp-content {
@@ -717,7 +765,7 @@ body {
 }
 
 
-/* RSVP form */
+/* RSVP FORM */
 
 #rsvpForm {
     width: 100%;
@@ -760,7 +808,9 @@ body {
 
     color: #5d5667;
 
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 .form-group input:focus,
@@ -781,7 +831,7 @@ body {
 }
 
 
-/* Attendance options */
+/* ATTENDANCE OPTIONS */
 
 .attendance-options {
     display: flex;
@@ -809,7 +859,7 @@ body {
 }
 
 
-/* Submit button */
+/* SUBMIT BUTTON */
 
 .rsvp-submit {
     width: 100%;
@@ -861,9 +911,7 @@ body {
 }
 
 
-/* =========================================
-   9. MUSIC CONTROL
-========================================= */
+/* 9. MUSIC CONTROL */
 
 .youtube-player {
     position: fixed;
@@ -918,9 +966,7 @@ body {
 }
 
 
-/* =========================================
-   10. PAGE INDICATORS
-========================================= */
+/* 10. PAGE INDICATORS */
 
 .page-indicator {
     position: fixed;
@@ -957,9 +1003,7 @@ body {
 }
 
 
-/* =========================================
-   11. RESPONSIVE DESIGN - TABLETS
-========================================= */
+/* 11. TABLET AND MOBILE */
 
 @media (max-width: 700px) {
 
@@ -1030,12 +1074,15 @@ body {
     .kiss-frame {
         width: 100%;
     }
+
+    .floral-decoration {
+        font-size: 34px;
+        letter-spacing: 4px;
+    }
 }
 
 
-/* =========================================
-   12. RESPONSIVE DESIGN - SMALL PHONES
-========================================= */
+/* 12. SMALL PHONES */
 
 @media (max-width: 380px) {
 
@@ -1115,9 +1162,7 @@ body {
 }
 
 
-/* =========================================
-   13. SHORT SCREEN ADJUSTMENTS
-========================================= */
+/* 13. SHORT SCREENS */
 
 @media (max-height: 650px) {
 
@@ -1161,13 +1206,25 @@ body {
 }
 
 
-/* =========================================
-   14. ACCESSIBILITY
-========================================= */
+/* 14. ACCESSIBILITY */
 
 button:focus-visible,
 a:focus-visible,
 .rope-handle:focus-visible {
     outline: 2px solid #94889f;
     outline-offset: 4px;
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
 }
