@@ -1020,3 +1020,72 @@ body {
         transform-origin: top center;
     }
 }
+.event-info-row {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin: 20px 0 25px;
+    text-align: center;
+}
+
+.event-info-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.event-info-item:not(:last-child)::after {
+    content: "|";
+    position: absolute;
+}
+
+/* Use separators between the three columns */
+.event-info-item {
+    position: relative;
+}
+
+.event-info-item:not(:last-child)::after {
+    content: "|";
+    position: absolute;
+    right: -11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #a995b5;
+    font-size: 22px;
+}
+
+.event-info-item span {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #9c8da5;
+    margin-bottom: 8px;
+}
+
+.event-info-item p {
+    font-size: 15px;
+    line-height: 1.5;
+    color: #62566c;
+}
+
+@media (max-width: 600px) {
+    .event-info-row {
+        gap: 12px;
+    }
+
+    .event-info-item span {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .event-info-item p {
+        font-size: 12px;
+    }
+
+    .event-info-item:not(:last-child)::after {
+        right: -9px;
+        font-size: 18px;
+    }
+}
