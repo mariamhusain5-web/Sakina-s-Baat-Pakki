@@ -1560,3 +1560,33 @@ body {
     }
 
 }
+/* =========================================
+   BLINKING GITHUB CREDIT
+========================================= */
+
+.github-credit {
+    text-align: center;
+    margin: 18px auto 12px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 13px;
+    color: #514b58;
+}
+
+.github-credit a {
+    color: #d00000;
+    font-weight: bold;
+    text-decoration: none;
+    animation: githubBlink 1s infinite;
+}
+
+@keyframes githubBlink {
+    0%, 100% {
+        opacity: 1;
+        text-shadow: 0 0 5px rgba(208, 0, 0, 0.5);
+    }
+
+    50% {
+        opacity: 0.2;
+        text-shadow: none;
+    }
+}
