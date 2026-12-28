@@ -1225,3 +1225,241 @@ a:focus-visible {
         transition-duration: .01ms !important;
     }
 }
+
+/* =========================================
+   FIRST PAGE - FIT EVERYTHING IN ONE SCREEN
+========================================= */
+
+#openingPage {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0;
+    align-items: flex-start;
+}
+
+#openingContent {
+    width: 100%;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+
+    padding: clamp(8px, 2vh, 18px) 12px 5px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+/* Main heading */
+
+#openingContent .opening-overline {
+    font-size: clamp(8px, 1.3vh, 11px);
+    letter-spacing: 3px;
+    margin-bottom: clamp(3px, .7vh, 7px);
+}
+
+#openingContent .opening-heading {
+    font-size: clamp(23px, 4vh, 36px);
+    line-height: 1.15;
+    margin-bottom: clamp(3px, .7vh, 7px);
+}
+
+#openingContent .opening-subheading {
+    font-size: clamp(10px, 1.7vh, 14px);
+    margin-bottom: clamp(5px, 1vh, 10px);
+}
+
+/* Envelope area */
+
+#openingContent .invitation-gate {
+    width: min(460px, 94vw);
+    height: clamp(330px, 58vh, 440px);
+    min-height: 0;
+    flex-shrink: 1;
+
+    margin-top: 2px;
+}
+
+/* Envelope */
+
+#openingContent .envelope {
+    width: min(350px, 85%);
+    height: clamp(125px, 21vh, 170px);
+    bottom: 12px;
+}
+
+/* Memory card */
+
+#openingContent .memory-card {
+    width: min(320px, 84%);
+    height: clamp(285px, 43vh, 340px);
+    bottom: clamp(115px, 19vh, 145px);
+}
+
+#openingContent .memory-card-inner {
+    padding: clamp(10px, 1.8vh, 17px) 14px;
+}
+
+#openingContent .memory-card-title {
+    font-size: 9px;
+    margin-bottom: 5px;
+}
+
+#openingContent .memory-card-names {
+    font-size: clamp(22px, 3.5vh, 28px);
+    margin-bottom: 4px;
+}
+
+#openingContent .memory-card-caption {
+    font-size: 10px;
+    margin-bottom: 8px;
+}
+
+/* Video */
+
+#openingContent .video-frame {
+    height: clamp(130px, 23vh, 175px);
+    flex-shrink: 0;
+}
+
+#openingContent .video-caption {
+    font-size: 9px;
+    margin-top: 7px;
+}
+
+/* Rope */
+
+#openingContent .rope-area {
+    bottom: -5px;
+}
+
+#openingContent .rope-line {
+    height: clamp(35px, 6vh, 55px);
+}
+
+#openingContent #pullRope {
+    width: 30px;
+    height: 30px;
+}
+
+#openingContent #ropeInstruction {
+    font-size: 9px;
+    margin-top: 4px;
+}
+
+/* Bottom swipe instruction */
+
+#openingContent #openingSwipeHint {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    margin-top: 5px;
+}
+
+/* =========================================
+   MOBILE FIRST PAGE
+========================================= */
+
+@media (max-width: 600px) {
+
+    #openingContent {
+        padding: 9px 8px 3px;
+    }
+
+    #openingContent .opening-overline {
+        font-size: 8px;
+        letter-spacing: 2px;
+        margin-bottom: 4px;
+    }
+
+    #openingContent .opening-heading {
+        font-size: clamp(22px, 3.5vh, 29px);
+        margin-bottom: 3px;
+    }
+
+    #openingContent .opening-subheading {
+        font-size: 10px;
+        margin-bottom: 5px;
+    }
+
+    #openingContent .invitation-gate {
+        width: 100%;
+        height: clamp(300px, 55vh, 390px);
+        margin-top: 2px;
+    }
+
+    #openingContent .memory-card {
+        width: min(300px, 87%);
+        height: clamp(265px, 42vh, 315px);
+        bottom: clamp(105px, 18vh, 130px);
+    }
+
+    #openingContent .memory-card-inner {
+        padding: 10px 12px;
+    }
+
+    #openingContent .video-frame {
+        height: clamp(120px, 21vh, 150px);
+    }
+
+    #openingContent .envelope {
+        height: clamp(115px, 19vh, 145px);
+        bottom: 12px;
+    }
+
+    #openingContent .rope-line {
+        height: 38px;
+    }
+
+    #openingContent #openingSwipeHint {
+        margin-top: 3px;
+    }
+}
+
+/* =========================================
+   VERY SHORT SCREENS
+========================================= */
+
+@media (max-height: 650px) {
+
+    #openingContent {
+        padding-top: 5px;
+    }
+
+    #openingContent .opening-overline {
+        margin-bottom: 2px;
+    }
+
+    #openingContent .opening-heading {
+        font-size: 23px;
+        margin-bottom: 2px;
+    }
+
+    #openingContent .opening-subheading {
+        font-size: 10px;
+        margin-bottom: 3px;
+    }
+
+    #openingContent .invitation-gate {
+        height: 53vh;
+    }
+
+    #openingContent .memory-card {
+        height: 280px;
+        bottom: 115px;
+    }
+
+    #openingContent .video-frame {
+        height: 125px;
+    }
+
+    #openingContent .envelope {
+        height: 120px;
+    }
+
+    #openingContent .rope-line {
+        height: 30px;
+    }
+}
+
