@@ -2,8 +2,9 @@
 /* =========================================
    SAKINA & ABBAS
    DAWAT-E-BAAT PAKKI
-   UPDATED JAVASCRIPT
-   VIDEO REVEAL - NO ROPE
+   COMPLETE UPDATED JAVASCRIPT
+   3-PAGE HORIZONTAL SLIDER
+   PLAY BUTTON + MUSIC + VIDEO
 ========================================= */
 
 
@@ -20,8 +21,11 @@ const openingSwipeHint =
 const childhoodVideo =
     document.getElementById("childhoodVideo");
 
-const videoCaption =
-    document.getElementById("videoCaption");
+const soundStartOverlay =
+    document.getElementById("soundStartOverlay");
+
+const startExperienceBtn =
+    document.getElementById("startExperienceBtn");
 
 const rsvpForm =
     document.getElementById("rsvpForm");
@@ -31,7 +35,7 @@ const rsvpConfirmation =
 
 
 /* =========================================
-   2. SETTINGS
+   2. PAGE SETTINGS
 ========================================= */
 
 const totalPages = 3;
@@ -40,6 +44,7 @@ let currentPage = 0;
 let navigationLocked = false;
 
 const SWIPE_THRESHOLD = 45;
+const TRANSITION_DURATION = 750;
 
 
 /* =========================================
@@ -58,14 +63,104 @@ const MUSIC_LOOP_END = 36.56;
 
 
 /* =========================================
-   4. LOAD YOUTUBE API
+   4. EXPERIENCE START
+========================================= */
+
+let experienceStarted = false;
+
+function startExperience() {
+
+    if (experienceStarted) return;
+
+    experienceStarted = true;
+
+    // Remove the welcome overlay
+
+    if (soundStartOverlay) {
+
+        soundStartOverlay.style.opacity = "0";
+        soundStartOverlay.style.visibility = "hidden";
+        soundStartOverlay.style.pointerEvents = "none";
+
+        setTimeout(function () {
+
+            soundStartOverlay.style.display = "none";
+
+        }, 550);
+
+    }
+
+
+    // Allow background animations
+
+    document.body.classList.remove("experience-paused");
+
+
+    // Play childhood video
+
+    if (childhoodVideo) {
+
+        childhoodVideo.muted = false;
+        childhoodVideo.volume = 1;
+
+        const videoPromise = childhoodVideo.play();
+
+        if (videoPromise !== undefined) {
+
+            videoPromise.catch(function (error) {
+
+                console.log("Video playback:", error);
+
+                // Keep the video available with its controls.
+                // Some browsers may require another direct tap
+                // on the video to enable playback.
+
+            });
+
+        }
+
+    }
+
+
+    // Start background music
+
+    musicRequested = true;
+
+    startBackgroundMusic();
+
+
+    // Tell any other website scripts that playback has started
+
+    document.dispatchEvent(
+        new CustomEvent("invitationStarted")
+    );
+
+}
+
+
+// Play button
+
+if (startExperienceBtn) {
+
+    startExperienceBtn.addEventListener(
+        "click",
+        startExperience
+    );
+
+}
+
+
+/* =========================================
+   5. LOAD YOUTUBE API
 ========================================= */
 
 function loadYouTubeAPI() {
 
     if (window.YT && window.YT.Player) {
+
         createYouTubePlayer();
         return;
+
     }
 
     if (document.getElementById("youtube-api-script")) {
@@ -75,23 +170,33 @@ function loadYouTubeAPI() {
     const script = document.createElement("script");
 
     script.id = "youtube-api-script";
-    script.src = "https://www.youtube.com/iframe_api";
+
+    script.src =
+        "https://www.youtube.com/iframe_api";
 
     document.head.appendChild(script);
+
 }
 
+
 window.onYouTubeIframeAPIReady = function () {
+
     createYouTubePlayer();
+
 };
 
 
 /* =========================================
-   5. CREATE YOUTUBE PLAYER
+   6. CREATE YOUTUBE PLAYER
 ========================================= */
 
 function createYouTubePlayer() {
 
-    if (youtubePlayer || !window.YT || !window.YT.Player) {
+    if (
+        youtubePlayer ||
+        !window.YT ||
+        !window.YT.Player
+    ) {
         return;
     }
 
@@ -103,11 +208,14 @@ function createYouTubePlayer() {
         videoId: YOUTUBE_VIDEO_ID,
 
         playerVars: {
+
             autoplay: 0,
             controls: 0,
             loop: 0,
             playsinline: 1,
-            rel: 0
+            rel: 0,
+            modestbranding: 1
+
         },
 
         events: {
@@ -116,8 +224,16 @@ function createYouTubePlayer() {
 
                 youtubeReady = true;
 
+                // Make player accessible to other scripts
+
+                window.musicPlayer = youtubePlayer;
+
+                youtubePlayer.setVolume(70);
+
                 if (musicRequested) {
+
                     startBackgroundMusic();
+
                 }
 
             },
@@ -128,8 +244,24 @@ function createYouTubePlayer() {
                     event.data === YT.PlayerState.ENDED &&
                     musicRequested
                 ) {
-                    startBackgroundMusic();
+
+                    youtubePlayer.seekTo(
+                        MUSIC_LOOP_START,
+                        true
+                    );
+
+                    youtubePlayer.playVideo();
+
                 }
+
+            },
+
+            onError: function (event) {
+
+                console.log(
+                    "YouTube music error:",
+                    event.data
+                );
 
             }
 
@@ -141,7 +273,7 @@ function createYouTubePlayer() {
 
 
 /* =========================================
-   6. START MUSIC
+   7. START BACKGROUND MUSIC
 ========================================= */
 
 function startBackgroundMusic() {
@@ -155,16 +287,44 @@ function startBackgroundMusic() {
     try {
 
         youtubePlayer.unMute();
+
         youtubePlayer.setVolume(70);
+
+        // Start from the selected music section
+        // when first played.
+
+        const currentTime =
+            youtubePlayer.getCurrentTime();
+
+        if (
+            currentTime < MUSIC_LOOP_START ||
+            currentTime >= MUSIC_LOOP_END
+        ) {
+
+            youtubePlayer.seekTo(
+                MUSIC_LOOP_START,
+                true
+            );
+
+        }
+
         youtubePlayer.playVideo();
 
+
+        // Start music loop checker only once
+
         if (!musicLoopTimer) {
-            musicLoopTimer = setInterval(checkMusicLoop, 100);
+
+            musicLoopTimer = setInterval(
+                checkMusicLoop,
+                150
+            );
+
         }
 
     } catch (error) {
 
-        console.log("Music error:", error);
+        console.log("Music playback error:", error);
 
     }
 
@@ -172,12 +332,16 @@ function startBackgroundMusic() {
 
 
 /* =========================================
-   7. MUSIC LOOP
+   8. MUSIC LOOP
 ========================================= */
 
 function checkMusicLoop() {
 
-    if (!youtubeReady || !youtubePlayer || !musicRequested) {
+    if (
+        !youtubeReady ||
+        !youtubePlayer ||
+        !musicRequested
+    ) {
         return;
     }
 
@@ -190,11 +354,16 @@ function checkMusicLoop() {
             return;
         }
 
-        const currentTime = youtubePlayer.getCurrentTime();
+        const currentTime =
+            youtubePlayer.getCurrentTime();
 
         if (currentTime >= MUSIC_LOOP_END) {
 
-            youtubePlayer.seekTo(MUSIC_LOOP_START, true);
+            youtubePlayer.seekTo(
+                MUSIC_LOOP_START,
+                true
+            );
+
             youtubePlayer.playVideo();
 
         }
@@ -209,36 +378,33 @@ function checkMusicLoop() {
 
 
 /* =========================================
-   8. CHILDHOOD VIDEO
+   9. CHILDHOOD VIDEO
 ========================================= */
 
 function playChildhoodVideo() {
 
     if (!childhoodVideo) return;
 
-    childhoodVideo.muted = true;
+    // Before the visitor presses the big button,
+    // keep the video muted.
+
+    if (!experienceStarted) {
+
+        childhoodVideo.muted = true;
+
+    }
 
     const playPromise = childhoodVideo.play();
 
     if (playPromise !== undefined) {
 
-        playPromise
-            .then(function () {
+        playPromise.catch(function () {
 
-                if (videoCaption) {
-                    videoCaption.textContent =
-                        "A little journey through childhood memories...";
-                }
+            console.log(
+                "Video will start after visitor interaction."
+            );
 
-            })
-            .catch(function () {
-
-                if (videoCaption) {
-                    videoCaption.textContent =
-                        "Press play to watch the childhood memories.";
-                }
-
-            });
+        });
 
     }
 
@@ -246,8 +412,21 @@ function playChildhoodVideo() {
 
 
 /* =========================================
-   9. PAGE NAVIGATION
+   10. PAGE NAVIGATION
 ========================================= */
+
+function updateSlider() {
+
+    if (!slides) return;
+
+    const translateValue =
+        currentPage * (100 / totalPages);
+
+    slides.style.transform =
+        `translate3d(-${translateValue}%, 0, 0)`;
+
+}
+
 
 function goToPage(pageNumber) {
 
@@ -262,18 +441,15 @@ function goToPage(pageNumber) {
 
     currentPage = newPage;
 
-    if (slides) {
-
-        slides.style.transform =
-            `translate3d(-${currentPage * (100 / totalPages)}%, 0, 0)`;
-
-    }
+    updateSlider();
 
     navigationLocked = true;
 
     setTimeout(function () {
+
         navigationLocked = false;
-    }, 750);
+
+    }, TRANSITION_DURATION);
 
 }
 
@@ -281,7 +457,9 @@ function goToPage(pageNumber) {
 function nextPage() {
 
     if (currentPage < totalPages - 1) {
+
         goToPage(currentPage + 1);
+
     }
 
 }
@@ -290,142 +468,167 @@ function nextPage() {
 function previousPage() {
 
     if (currentPage > 0) {
+
         goToPage(currentPage - 1);
+
     }
 
 }
 
 
 /* =========================================
-   10. INTERACTIVE ELEMENT CHECK
+   11. INTERACTIVE ELEMENT CHECK
 ========================================= */
 
 function isInteractiveElement(target) {
 
-    if (!target || !target.closest) return false;
+    if (!target || !target.closest) {
+        return false;
+    }
 
     return Boolean(
+
         target.closest(
-            "a, button, input, textarea, select, video, form, label"
+            "a, button, input, textarea, select, video, form, label, iframe"
         )
+
     );
 
 }
 
 
 /* =========================================
-   11. MOBILE SWIPE NAVIGATION
+   12. MOBILE SWIPE + DESKTOP DRAG
+   POINTER EVENTS
 ========================================= */
 
-let touchStartX = 0;
-let touchStartY = 0;
-let touchEndX = 0;
-let touchEndY = 0;
+let pointerStartX = 0;
+let pointerStartY = 0;
 
-let touchStartedOnControl = false;
+let pointerActive = false;
+let pointerStartedOnControl = false;
+
+let activePointerId = null;
+
 
 if (slider) {
 
-    slider.addEventListener("touchstart", function (event) {
+    slider.addEventListener(
+        "pointerdown",
+        function (event) {
 
-        if (event.touches.length !== 1) return;
+            // Only the main mouse button or one touch pointer
 
-        touchStartX = event.touches[0].clientX;
-        touchStartY = event.touches[0].clientY;
+            if (
+                event.pointerType === "mouse" &&
+                event.button !== 0
+            ) {
+                return;
+            }
 
-        touchEndX = touchStartX;
-        touchEndY = touchStartY;
+            if (pointerActive) return;
 
-        touchStartedOnControl =
-            isInteractiveElement(event.target);
+            pointerStartX = event.clientX;
+            pointerStartY = event.clientY;
 
-    }, { passive: true });
+            activePointerId = event.pointerId;
 
+            pointerStartedOnControl =
+                isInteractiveElement(event.target);
 
-    slider.addEventListener("touchmove", function (event) {
+            pointerActive = true;
 
-        if (event.touches.length !== 1) return;
-
-        touchEndX = event.touches[0].clientX;
-        touchEndY = event.touches[0].clientY;
-
-    }, { passive: true });
-
-
-    slider.addEventListener("touchend", function () {
-
-        if (touchStartedOnControl) {
-            touchStartedOnControl = false;
-            return;
-        }
-
-        const differenceX = touchEndX - touchStartX;
-        const differenceY = touchEndY - touchStartY;
-
-        if (Math.abs(differenceX) < SWIPE_THRESHOLD) return;
-
-        if (Math.abs(differenceX) <= Math.abs(differenceY)) return;
-
-        if (differenceX < 0) {
-            nextPage();
-        } else {
-            previousPage();
-        }
-
-    }, { passive: true });
+        },
+        { passive: true }
+    );
 
 
-    slider.addEventListener("touchcancel", function () {
-        touchStartedOnControl = false;
-    }, { passive: true });
+    window.addEventListener(
+        "pointerup",
+        function (event) {
 
-}
+            if (!pointerActive) return;
 
+            if (
+                activePointerId !== null &&
+                event.pointerId !== activePointerId
+            ) {
+                return;
+            }
 
-/* =========================================
-   12. LAPTOP MOUSE DRAG
-========================================= */
+            const differenceX =
+                event.clientX - pointerStartX;
 
-let mouseStartX = 0;
-let mouseStartY = 0;
-let isMouseDragging = false;
+            const differenceY =
+                event.clientY - pointerStartY;
 
-if (slider) {
+            const startedOnControl =
+                pointerStartedOnControl;
 
-    slider.addEventListener("mousedown", function (event) {
-
-        if (event.button !== 0) return;
-
-        if (isInteractiveElement(event.target)) return;
-
-        mouseStartX = event.clientX;
-        mouseStartY = event.clientY;
-
-        isMouseDragging = true;
-
-    });
+            pointerActive = false;
+            pointerStartedOnControl = false;
+            activePointerId = null;
 
 
-    window.addEventListener("mouseup", function (event) {
+            // Do not navigate when interacting with controls
 
-        if (!isMouseDragging) return;
+            if (startedOnControl) return;
 
-        const differenceX = event.clientX - mouseStartX;
-        const differenceY = event.clientY - mouseStartY;
 
-        isMouseDragging = false;
+            // Ignore short movements
 
-        if (Math.abs(differenceX) < SWIPE_THRESHOLD) return;
+            if (
+                Math.abs(differenceX) <
+                SWIPE_THRESHOLD
+            ) {
+                return;
+            }
 
-        if (Math.abs(differenceX) <= Math.abs(differenceY)) return;
 
-        if (differenceX < 0) {
-            nextPage();
-        } else {
-            previousPage();
-        }
+            // Ignore vertical movement
 
-    });
+            if (
+                Math.abs(differenceX) <=
+                Math.abs(differenceY)
+            ) {
+                return;
+            }
+
+
+            // Swipe left = next page
+
+            if (differenceX < 0) {
+
+                nextPage();
+
+            }
+
+            // Swipe right = previous page
+
+            else {
+
+                previousPage();
+
+            }
+
+        },
+        { passive: true }
+    );
+
+
+    window.addEventListener(
+        "pointercancel",
+        function () {
+
+            pointerActive = false;
+
+            pointerStartedOnControl = false;
+
+            activePointerId = null;
+
+        },
+        { passive: true }
+    );
 
 }
 
@@ -434,28 +637,57 @@ if (slider) {
    13. TRACKPAD NAVIGATION
 ========================================= */
 
+let lastWheelNavigation = 0;
+
 if (slider) {
 
-    slider.addEventListener("wheel", function (event) {
+    slider.addEventListener(
+        "wheel",
+        function (event) {
 
-        if (isInteractiveElement(event.target)) return;
+            if (isInteractiveElement(event.target)) {
+                return;
+            }
 
-        if (
-            Math.abs(event.deltaX) > Math.abs(event.deltaY) &&
-            Math.abs(event.deltaX) > 10
-        ) {
+            const horizontalMovement =
+                Math.abs(event.deltaX);
+
+            const verticalMovement =
+                Math.abs(event.deltaY);
+
+
+            // Only use horizontal trackpad movement
+
+            if (
+                horizontalMovement <= verticalMovement ||
+                horizontalMovement < 15
+            ) {
+                return;
+            }
 
             event.preventDefault();
 
-            if (event.deltaX > 0) {
-                nextPage();
-            } else {
-                previousPage();
+            const now = Date.now();
+
+            if (now - lastWheelNavigation < 800) {
+                return;
             }
 
-        }
+            lastWheelNavigation = now;
 
-    }, { passive: false });
+            if (event.deltaX > 0) {
+
+                nextPage();
+
+            } else {
+
+                previousPage();
+
+            }
+
+        },
+        { passive: false }
+    );
 
 }
 
@@ -464,25 +696,32 @@ if (slider) {
    14. KEYBOARD NAVIGATION
 ========================================= */
 
-document.addEventListener("keydown", function (event) {
+document.addEventListener(
+    "keydown",
+    function (event) {
 
-    if (isInteractiveElement(event.target)) return;
+        if (isInteractiveElement(event.target)) {
+            return;
+        }
 
-    if (event.key === "ArrowRight") {
+        if (event.key === "ArrowRight") {
 
-        event.preventDefault();
-        nextPage();
+            event.preventDefault();
+
+            nextPage();
+
+        }
+
+        if (event.key === "ArrowLeft") {
+
+            event.preventDefault();
+
+            previousPage();
+
+        }
 
     }
-
-    if (event.key === "ArrowLeft") {
-
-        event.preventDefault();
-        previousPage();
-
-    }
-
-});
+);
 
 
 /* =========================================
@@ -491,63 +730,90 @@ document.addEventListener("keydown", function (event) {
 
 if (rsvpForm) {
 
-    rsvpForm.addEventListener("submit", function (event) {
+    rsvpForm.addEventListener(
+        "submit",
+        function (event) {
 
-        event.preventDefault();
+            event.preventDefault();
 
-        const guestName =
-            document.getElementById("guestName")?.value.trim() || "";
+            const guestName =
+                document.getElementById("guestName")
+                    ?.value.trim() || "";
 
-        const attendance =
-            document.getElementById("attendance")?.value || "";
+            const contactNumber =
+                document.getElementById("contactNumber")
+                    ?.value.trim() || "";
 
-        const guestCount =
-            document.getElementById("guestCount")?.value || "";
+            const attendance =
+                document.getElementById("attendance")
+                    ?.value || "";
 
-        const guestMessage =
-            document.getElementById("guestMessage")?.value.trim() || "";
+            const guestCount =
+                document.getElementById("guestCount")
+                    ?.value || "";
 
-        const response = {
-            name: guestName,
-            attendance: attendance,
-            guests: guestCount,
-            message: guestMessage
-        };
+            const wishes =
+                document.getElementById("wishes")
+                    ?.value.trim() || "";
 
-        console.log("RSVP Response:", response);
 
-        if (rsvpConfirmation) {
+            const response = {
 
-            rsvpConfirmation.textContent =
-                `Thank you, ${guestName}! Your response has been received.`;
+                name: guestName,
 
-            rsvpConfirmation.classList.add("show");
+                contact: contactNumber,
+
+                attendance: attendance,
+
+                guests: guestCount,
+
+                wishes: wishes
+
+            };
+
+
+            console.log(
+                "RSVP Response:",
+                response
+            );
+
+
+            if (rsvpConfirmation) {
+
+                rsvpConfirmation.textContent =
+                    `Thank you, ${guestName}! Your RSVP details have been entered.`;
+
+                rsvpConfirmation.classList.add("show");
+
+            }
+
+            rsvpForm.reset();
 
         }
-
-        rsvpForm.reset();
-
-    });
+    );
 
 }
 
 
 /* =========================================
-   16. VIDEO ENDED
+   16. VIDEO EVENTS
 ========================================= */
 
 if (childhoodVideo) {
 
-    childhoodVideo.addEventListener("ended", function () {
+    childhoodVideo.addEventListener(
+        "ended",
+        function () {
 
-        if (videoCaption) {
+            if (videoCaption) {
 
-            videoCaption.textContent =
-                "And now, a beautiful new chapter begins...";
+                videoCaption.textContent =
+                    "And now, a beautiful new chapter begins...";
+
+            }
 
         }
-
-    });
+    );
 
 }
 
@@ -559,25 +825,59 @@ if (childhoodVideo) {
 function initializeWebsite() {
 
     currentPage = 0;
+
     navigationLocked = false;
 
-    if (slides) {
-        slides.style.transform = "translate3d(0, 0, 0)";
-    }
+    experienceStarted = false;
+
+    document.body.classList.add(
+        "experience-paused"
+    );
+
+
+    // Start at first page
+
+    updateSlider();
+
+
+    // Prepare childhood video
 
     if (childhoodVideo) {
 
         childhoodVideo.muted = true;
+
         childhoodVideo.loop = true;
 
         playChildhoodVideo();
 
     }
 
+
+    // Load YouTube player in advance.
+    // Music will wait for the visitor's play-button tap.
+
     loadYouTubeAPI();
 
+
+    // Make sure opening overlay is visible
+
+    if (soundStartOverlay) {
+
+        soundStartOverlay.style.display = "flex";
+
+        soundStartOverlay.style.opacity = "1";
+
+        soundStartOverlay.style.visibility = "visible";
+
+        soundStartOverlay.style.pointerEvents = "auto";
+
+    }
+
+
     if (openingSwipeHint) {
+
         openingSwipeHint.classList.add("visible");
+
     }
 
 }
@@ -595,3 +895,8 @@ if (document.readyState === "loading") {
     initializeWebsite();
 
 }
+
+
+/* =========================================
+   END OF SCRIPT
+========================================= */
