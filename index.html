@@ -6,7 +6,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="A special invitation celebrating Sakina and Abbas. Join us for their Dawat-e-Baat Pakki.">
+    <meta name="description"
+        content="A special invitation celebrating Sakina and Abbas. Join us for their Dawat-e-Baat Pakki.">
 
     <meta name="theme-color" content="#eeeaf2">
 
@@ -15,60 +16,84 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="experience-paused">
 
-    <!-- =====================================
-         FLORAL SILVER BACKGROUND
-    ====================================== -->
-
+    <!-- BACKGROUND -->
     <div class="sparkle-background"></div>
 
+    <!-- PLAY TO START OVERLAY -->
+    <div id="soundStartOverlay" class="sound-start-overlay">
 
-    <!-- =====================================
-         MAIN THREE-PAGE SLIDER
-    ====================================== -->
+        <div class="sound-start-content">
 
+            <p class="sound-small-heading">
+                A LITTLE SURPRISE AWAITS...
+            </p>
+
+            <h1>
+                Play to see the cutest video
+            </h1>
+
+            <button
+                id="startExperienceBtn"
+                class="big-play-button"
+                aria-label="Play video and turn on sound">
+
+                <span>▶</span>
+
+            </button>
+
+            <p class="sound-tap-text">
+                TAP TO PLAY WITH SOUND
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN SLIDER -->
     <main class="slider" id="slider">
 
         <div class="slides" id="slides">
 
 
             <!-- =====================================
-                 PAGE 1 - VIDEO INVITATION
+                 PAGE 1 - OPENING VIDEO
             ====================================== -->
 
-            <section class="slide opening-page" id="openingPage">
+            <section class="page opening-page" id="openingPage">
 
                 <div class="opening-content" id="openingContent">
 
-                    <p class="opening-overline">
+                    <p class="opening-small-text">
                         A SPECIAL INVITATION
                     </p>
 
-                    <h1 class="opening-heading">
+                    <h1 class="opening-title">
                         A Beautiful Beginning
                     </h1>
 
-                    <p class="opening-subheading">
-                        Celebrating the happiness of Sakina & Abbas
+                    <p class="opening-subtitle">
+                        Celebrating the happiness of
+                        <strong>Sakina & Abbas</strong>
                     </p>
 
 
-                    <!-- VIDEO DISPLAY -->
+                    <!-- VIDEO CARD -->
 
                     <div class="video-reveal-card">
 
                         <div class="video-decorative-border">
 
-                            <h2 class="memory-heading">
-                                A Little Memory, A Beautiful Beginning
-                            </h2>
+                            <div class="memory-heading">
+                                A LITTLE COLLECTION OF MEMORIES
+                            </div>
 
                             <div class="video-frame">
 
                                 <video
                                     id="childhoodVideo"
-                                    autoplay
                                     muted
                                     loop
                                     playsinline
@@ -85,16 +110,17 @@
 
                             </div>
 
-                            <p class="video-caption">
-                                Every beautiful journey begins with a special moment.
-                            </p>
-
                         </div>
 
                     </div>
 
 
-                    <p id="openingSwipeHint">
+                    <p class="opening-caption">
+                        A beautiful journey, a special beginning
+                        and memories to cherish forever.
+                    </p>
+
+                    <p class="opening-swipe-hint" id="openingSwipeHint">
                         SWIPE LEFT TO EXPLORE THE INVITATION
                     </p>
 
@@ -108,100 +134,126 @@
                  PAGE 2 - INVITATION DETAILS
             ====================================== -->
 
-            <section class="slide invitation-page" id="invitationPage">
+            <section class="page details-page" id="detailsPage">
 
                 <div class="invitation-card">
 
-                    <p class="bismillah">
-                        بسم الله الرحمن الرحيم
-                    </p>
+                    <div class="invitation-inner">
+
+                        <p class="bismillah">
+                            بسم الله الرحمن الرحيم
+                        </p>
+
+                        <p class="religious-line">
+                            Under the Saya of Panjetan Pak
+                            & Duas of Dai al-Mutlaq (T.U.S.)
+                        </p>
+
+                        <p class="family-invitation">
+                            THE AHMED'S WARMLY INVITE YOU TO
+                        </p>
 
 
-                    <p class="religious-line">
-                        Under the Saya of Panjetan Pak & Duas of Dai al-Mutlaq (T.U.S.)
-                    </p>
+                        <div class="couple-names">
 
+                            <h1>Sakina</h1>
 
-                    <p class="family-line">
-                        THE AHMED'S WARMLY INVITE YOU TO
-                    </p>
+                            <span class="and-symbol">&</span>
 
-
-                    <h1 class="couple-names">
-                        Sakina
-                        <span>&</span>
-                        Abbas
-                    </h1>
-
-
-                    <h2 class="event-title">
-                        DAWAT-E-BAAT PAKKI
-                    </h2>
-
-
-                    <!-- DATE | TIME | VENUE -->
-
-                    <div class="event-info-row">
-
-
-                        <div class="event-info-item">
-
-                            <span>DATE</span>
-
-                            <p>
-                                17th January<br>
-                                2027
-                            </p>
+                            <h1>Abbas</h1>
 
                         </div>
 
 
-                        <div class="event-info-item">
+                        <p class="event-heading">
+                            DAWAT-E-BAAT PAKKI
+                        </p>
 
-                            <span>TIME</span>
+                        <div class="ornamental-divider">
+                            ❧ ❧ ❧
+                        </div>
 
-                            <p>
-                                7:30 PM<br>
-                                Onwards
-                            </p>
+
+                        <!-- EVENT DETAILS -->
+
+                        <div class="event-info-row">
+
+                            <div class="event-info-item">
+
+                                <span class="event-label">
+                                    DATE
+                                </span>
+
+                                <span class="event-value">
+                                    17th January 2027
+                                </span>
+
+                            </div>
+
+
+                            <span class="event-separator">|</span>
+
+
+                            <div class="event-info-item">
+
+                                <span class="event-label">
+                                    TIME
+                                </span>
+
+                                <span class="event-value">
+                                    7:30 PM onwards
+                                </span>
+
+                            </div>
+
+
+                            <span class="event-separator">|</span>
+
+
+                            <div class="event-info-item">
+
+                                <span class="event-label">
+                                    VENUE
+                                </span>
+
+                                <span class="event-value">
+                                    Shambhala Resort, Bhopal
+                                </span>
+
+                            </div>
 
                         </div>
 
 
-                        <div class="event-info-item">
+                        <!-- GOOGLE MAPS -->
 
-                            <span>VENUE</span>
+                        <a
+                            class="location-link"
+                            href="https://maps.app.goo.gl/D11fhfDGgMqX3Abf6"
+                            target="_blank"
+                            rel="noopener noreferrer">
 
-                            <p>
-                                Shambhala<br>
-                                Resort, Bhopal
-                            </p>
+                            <span>VIEW LOCATION ON GOOGLE MAPS</span>
 
+                        </a>
+
+
+                        <div class="ornamental-divider">
+                            ❧ ❧ ❧
                         </div>
 
+
+                        <p class="invitation-footer">
+                            Do join us for the celebration and
+                            shower the couple with your duas.
+                        </p>
+
+                        <p class="family-footer">
+                            With love,<br>
+                            The Ahmed Family
+                        </p>
 
                     </div>
-
-
-                    <!-- GOOGLE MAPS -->
-
-                    <a
-                        href="https://maps.app.goo.gl/D11fhfDGgMqX3Abf6"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="map-link">
-
-                        View Location
-
-                    </a>
-
-
-                    <p class="invitation-footer">
-                        Do join us for the celebration and shower the couple with your duas.
-                        <br><br>
-                        With love,<br>
-                        The Ahmed Family
-                    </p>
 
                 </div>
 
@@ -213,148 +265,154 @@
                  PAGE 3 - RSVP
             ====================================== -->
 
-            <section class="slide rsvp-page" id="rsvpPage">
+            <section class="page rsvp-page" id="rsvpPage">
 
                 <div class="rsvp-card">
 
-                    <h2 class="rsvp-heading">
-                        RSVP
-                    </h2>
+                    <div class="rsvp-inner">
 
-                    <p class="rsvp-subheading">
-                        Kindly let us know if you will be joining us.
-                    </p>
+                        <p class="rsvp-small-heading">
+                            WE WOULD LOVE TO HAVE YOU
+                        </p>
 
+                        <h1 class="rsvp-title">
+                            RSVP
+                        </h1>
 
-                    <!-- RSVP FORM -->
-
-                    <form id="rsvpForm">
-
-
-                        <!-- GUEST NAME -->
-
-                        <label for="guestName">
-
-                            Your Name
-
-                            <input
-                                type="text"
-                                id="guestName"
-                                name="guestName"
-                                placeholder="Enter your full name"
-                                required>
-
-                        </label>
+                        <p class="rsvp-subtitle">
+                            Kindly let us know if you can join us
+                            for this special celebration.
+                        </p>
 
 
-                        <!-- CONTACT NUMBER -->
+                        <form id="rsvpForm">
 
-                        <label for="contactNumber">
+                            <!-- GUEST NAME -->
 
-                            Contact Number
+                            <div class="form-group">
 
-                            <input
-                                type="tel"
-                                id="contactNumber"
-                                name="contactNumber"
-                                placeholder="Enter your contact number">
+                                <label for="guestName">
+                                    Your Name
+                                </label>
 
-                        </label>
+                                <input
+                                    type="text"
+                                    id="guestName"
+                                    name="guestName"
+                                    placeholder="Enter your name"
+                                    required>
 
-
-                        <!-- ATTENDANCE -->
-
-                        <label for="attendance">
-
-                            Will you be joining us?
-
-                            <select
-                                id="attendance"
-                                name="attendance"
-                                required>
-
-                                <option value="" disabled selected>
-                                    Select your response
-                                </option>
-
-                                <option value="Joyfully Accept">
-                                    Joyfully Accept
-                                </option>
-
-                                <option value="Regretfully Decline">
-                                    Regretfully Decline
-                                </option>
-
-                            </select>
-
-                        </label>
+                            </div>
 
 
-                        <!-- NUMBER OF GUESTS -->
+                            <!-- CONTACT NUMBER -->
 
-                        <label for="numberOfGuests">
+                            <div class="form-group">
 
-                            Number of Guests
+                                <label for="contactNumber">
+                                    Contact Number
+                                </label>
 
-                            <select
-                                id="numberOfGuests"
-                                name="numberOfGuests">
+                                <input
+                                    type="tel"
+                                    id="contactNumber"
+                                    name="contactNumber"
+                                    placeholder="Enter your contact number"
+                                    required>
 
-                                <option value="1">1 Guest</option>
-                                <option value="2">2 Guests</option>
-                                <option value="3">3 Guests</option>
-                                <option value="4">4 Guests</option>
-                                <option value="5">5 Guests</option>
-                                <option value="6">6 Guests</option>
-                                <option value="7">7 Guests</option>
-                                <option value="8">8 Guests</option>
-                                <option value="9">9 Guests</option>
-                                <option value="10">10 Guests</option>
-
-                            </select>
-
-                        </label>
+                            </div>
 
 
-                        <!-- MESSAGE -->
+                            <!-- ATTENDANCE -->
 
-                        <label for="guestMessage">
+                            <div class="form-group">
 
-                            Your Wishes & Duas
+                                <label for="attendance">
+                                    Will you be joining us?
+                                </label>
 
-                            <textarea
-                                id="guestMessage"
-                                name="guestMessage"
-                                placeholder="Write your wishes and duas here..."></textarea>
+                                <select
+                                    id="attendance"
+                                    name="attendance"
+                                    required>
 
-                        </label>
+                                    <option value="">
+                                        Select your response
+                                    </option>
+
+                                    <option value="Joyfully Accept">
+                                        Joyfully Accept
+                                    </option>
+
+                                    <option value="Regretfully Decline">
+                                        Regretfully Decline
+                                    </option>
+
+                                </select>
+
+                            </div>
 
 
-                        <!-- SUBMIT -->
+                            <!-- NUMBER OF GUESTS -->
 
-                        <button type="submit">
-                            Submit RSVP
-                        </button>
+                            <div class="form-group">
+
+                                <label for="guestCount">
+                                    Number of Guests
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="guestCount"
+                                    name="guestCount"
+                                    min="1"
+                                    max="50"
+                                    placeholder="Number of guests">
+
+                            </div>
 
 
-                    </form>
+                            <!-- WISHES -->
+
+                            <div class="form-group">
+
+                                <label for="wishes">
+                                    Your Wishes & Duas
+                                </label>
+
+                                <textarea
+                                    id="wishes"
+                                    name="wishes"
+                                    rows="3"
+                                    placeholder="Write your wishes and duas here..."></textarea>
+
+                            </div>
 
 
-                    <!-- CONFIRMATION MESSAGE -->
+                            <button
+                                type="submit"
+                                class="rsvp-submit-button">
 
-                    <div id="rsvpConfirmation">
+                                SUBMIT RSVP
 
-                        <h3>
-                            Thank You!
-                        </h3>
+                            </button>
 
-                        <p>
-                            Your response means a lot to us.
-                            We look forward to celebrating together!
+                        </form>
+
+
+                        <div
+                            id="rsvpConfirmation"
+                            class="rsvp-confirmation"
+                            aria-live="polite">
+
+                        </div>
+
+
+                        <p class="rsvp-thank-you">
+                            Looking forward to celebrating with you!
                         </p>
 
                     </div>
-
 
                 </div>
 
@@ -366,16 +424,118 @@
     </main>
 
 
-    <!-- =====================================
-         YOUTUBE BACKGROUND MUSIC
-    ====================================== -->
+    <!-- HIDDEN YOUTUBE MUSIC PLAYER -->
 
-    <div id="youtube-player"></div>
+    <div
+        id="youtube-player"
+        aria-hidden="true"
+        style="position: fixed; width: 1px; height: 1px; opacity: 0; pointer-events: none; overflow: hidden;">
+
+    </div>
 
 
-    <!-- =====================================
-         JAVASCRIPT
-    ====================================== -->
+    <!-- START EXPERIENCE AND ENABLE SOUND -->
+
+    <script>
+
+        let experienceStarted = false;
+
+        const startButton =
+            document.getElementById("startExperienceBtn");
+
+        const startOverlay =
+            document.getElementById("soundStartOverlay");
+
+        const childhoodVideo =
+            document.getElementById("childhoodVideo");
+
+
+        startButton.addEventListener("click", function () {
+
+            if (experienceStarted) return;
+
+            experienceStarted = true;
+
+            // Remove the opening overlay
+
+            startOverlay.style.opacity = "0";
+            startOverlay.style.transition = "opacity 0.5s ease";
+
+            setTimeout(function () {
+
+                startOverlay.style.display = "none";
+
+            }, 500);
+
+
+            // Enable website animations
+
+            document.body.classList.remove("experience-paused");
+
+
+            // Play childhood video with sound
+
+            childhoodVideo.muted = false;
+
+            childhoodVideo.volume = 1;
+
+            const videoPromise = childhoodVideo.play();
+
+            if (videoPromise !== undefined) {
+
+                videoPromise.catch(function () {
+
+                    childhoodVideo.muted = true;
+                    childhoodVideo.play();
+
+                });
+
+            }
+
+
+            // Start YouTube background music if player is ready
+
+            if (window.musicPlayer &&
+                typeof window.musicPlayer.playVideo === "function") {
+
+                window.musicPlayer.unMute();
+
+                window.musicPlayer.setVolume(55);
+
+                window.musicPlayer.playVideo();
+
+            }
+
+
+            // Notify the existing script
+
+            document.dispatchEvent(
+                new CustomEvent("invitationStarted")
+            );
+
+        });
+
+
+        // Pause the video if the page is not visible
+
+        document.addEventListener("visibilitychange", function () {
+
+            if (document.hidden && experienceStarted) {
+
+                childhoodVideo.pause();
+
+            } else if (experienceStarted) {
+
+                childhoodVideo.play().catch(function () {});
+
+            }
+
+        });
+
+    </script>
+
+
+    <!-- EXISTING WEBSITE JAVASCRIPT -->
 
     <script src="script.js"></script>
 
