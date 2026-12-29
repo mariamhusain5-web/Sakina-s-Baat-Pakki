@@ -1,827 +1,807 @@
 /* =========================================
    SAKINA & ABBAS
    DAWAT-E-BAAT PAKKI
-   SILVER • WHITE • GLITTERY GYPSY FLOWERS
+   COMPLETE WEBSITE JAVASCRIPT
 ========================================= */
 
-/* 1. RESET */
+(() => {
+    "use strict";
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    /* =====================================
+       1. ELEMENTS
+    ===================================== */
 
-html {
-    width: 100%;
-    height: 100%;
-    scroll-behavior: smooth;
-    touch-action: pan-y;
-}
+    const slider = document.getElementById("slider");
+    const slides = document.getElementById("slides");
 
-body {
-    width: 100%;
-    min-height: 100%;
-    overflow: hidden;
-    font-family: "Cormorant Garamond", Georgia, serif;
-    color: #55545a;
-    background: #f5f4f5;
-    touch-action: pan-y;
-}
+    const soundStartOverlay =
+        document.getElementById("soundStartOverlay");
 
-/* 2. FIXED FLORAL BACKGROUND */
+    const startExperienceBtn =
+        document.getElementById("startExperienceBtn");
 
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -2;
-    background-image:
-        url("./silver-gypsy-flowers.webp.png");
-    background-position: center center;
-    background-size: cover;
-    background-repeat: no-repeat;
-    pointer-events: none;
-}
+    const childhoodVideo =
+        document.getElementById("childhoodVideo");
 
-/* Silver glitter overlay */
+    const rsvpForm =
+        document.getElementById("rsvpForm");
 
-body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 5;
-    pointer-events: none;
+    const rsvpConfirmation =
+        document.getElementById("rsvpConfirmation");
 
-    background-image:
-        radial-gradient(circle, rgba(255,255,255,.95) 1px, transparent 2px),
-        radial-gradient(circle, rgba(220,220,225,.8) 1px, transparent 2px),
-        radial-gradient(circle, rgba(255,255,255,.7) 1.5px, transparent 3px);
-
-    background-size:
-        110px 110px,
-        160px 160px,
-        220px 220px;
-
-    background-position:
-        0 0,
-        45px 70px,
-        90px 30px;
-
-    animation: glitterDrift 18s linear infinite;
-}
-
-@keyframes glitterDrift {
-    from {
-        background-position:
-            0 0,
-            45px 70px,
-            90px 30px;
+    if (!slider || !slides) {
+        console.error("Slider or slides element was not found.");
+        return;
     }
 
-    to {
-        background-position:
-            110px 220px,
-            205px 230px,
-            310px 250px;
-    }
-}
-
-/* 3. MAIN SLIDER */
-
-#slider {
-    position: relative;
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-    overflow: hidden;
-    touch-action: pan-y;
-}
-
-#slides {
-    display: flex;
-    width: 300%;
-    height: 100%;
-    transform: translate3d(0, 0, 0);
-    transition: transform 1s cubic-bezier(.22, .75, .25, 1);
-    will-change: transform;
-    touch-action: pan-y;
-}
-
-.page {
-    position: relative;
-    flex: 0 0 33.333333%;
-    width: 33.333333%;
-    height: 100%;
-    min-width: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    overflow-x: hidden;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior-y: contain;
-    touch-action: pan-y;
-
-    padding: 35px 22px;
-}
-
-/* 4. GENERAL TYPOGRAPHY */
-
-.opening-small-text,
-.rsvp-small-heading {
-    font-family: Arial, sans-serif;
-    font-size: 10px;
-    letter-spacing: 5px;
-    text-transform: uppercase;
-    color: #85848a;
-}
-
-.opening-title,
-.rsvp-title {
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-weight: 500;
-    color: #55545a;
-}
-
-button,
-a,
-input,
-textarea,
-select {
-    font: inherit;
-}
-
-button {
-    cursor: pointer;
-}
-
-/* 5. OPENING PAGE */
-
-.opening-page {
-    text-align: center;
-}
-
-.opening-content {
-    width: min(100%, 620px);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 15px;
-    padding: 15px;
-    touch-action: pan-y;
-}
-
-.opening-small-text {
-    margin-bottom: 2px;
-}
-
-.opening-title {
-    font-size: clamp(34px, 6vw, 65px);
-    line-height: 1.05;
-    letter-spacing: 2px;
-    text-shadow: 0 2px 12px rgba(255,255,255,.9);
-}
-
-.opening-subtitle {
-    font-size: clamp(15px, 2vw, 21px);
-    color: #77747a;
-    letter-spacing: 1px;
-    line-height: 1.5;
-}
-
-/* 6. VIDEO CARD */
-
-.video-reveal-card {
-    width: min(100%, 430px);
-    padding: 12px;
-    margin: 8px auto;
-
-    background: rgba(255,255,255,.68);
-    border: 1px solid rgba(255,255,255,.95);
-    border-radius: 5px;
-
-    box-shadow:
-        0 10px 35px rgba(80,80,90,.13),
-        inset 0 0 15px rgba(255,255,255,.9);
-
-    touch-action: pan-y;
-}
-
-.video-decorative-border {
-    padding: 7px;
-    border: 1px solid #c8c7cc;
-    outline: 1px solid rgba(255,255,255,.9);
-    outline-offset: 3px;
-}
-
-.memory-heading {
-    margin-bottom: 10px;
-    font-size: 13px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: #85838a;
-}
-
-.video-frame {
-    width: 100%;
-    aspect-ratio: 439 / 387;
-    overflow: hidden;
-    background: rgba(255,255,255,.8);
-    border: 1px solid rgba(190,190,195,.7);
-}
-
-.video-frame video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    background: transparent;
-}
-
-.opening-caption {
-    font-size: 15px;
-    color: #77747a;
-    letter-spacing: 1px;
-    line-height: 1.5;
-    margin-top: 2px;
-}
-
-.opening-swipe-hint {
-    margin-top: 10px;
-    font-family: Arial, sans-serif;
-    font-size: 9px;
-    letter-spacing: 3px;
-    color: #85838a;
-    animation: hintPulse 2s ease-in-out infinite;
-}
-
-@keyframes hintPulse {
-    0%, 100% {
-        opacity: .55;
-    }
-
-    50% {
-        opacity: 1;
-    }
-}
-
-/* 7. INVITATION DETAILS PAGE */
-
-.details-page {
-    text-align: center;
-}
-
-.invitation-card {
-    position: relative;
-    width: min(100%, 760px);
-    max-height: 94%;
-    overflow-y: auto;
-    overflow-x: hidden;
-    -webkit-overflow-scrolling: touch;
-
-    padding: clamp(24px, 4vw, 48px);
-
-    background: rgba(255,255,255,.76);
-    border: 1px solid rgba(255,255,255,.98);
-    outline: 1px solid rgba(180,180,188,.65);
-    outline-offset: -9px;
-
-    box-shadow:
-        0 12px 45px rgba(70,70,80,.13),
-        inset 0 0 35px rgba(255,255,255,.75);
-
-    touch-action: pan-y;
-}
-
-.invitation-inner {
-    position: relative;
-    width: 100%;
-    padding: 10px;
-    touch-action: pan-y;
-}
-
-.bismillah {
-    font-family: serif;
-    font-size: clamp(27px, 4vw, 40px);
-    color: #77747b;
-    margin-bottom: 22px;
-    direction: rtl;
-}
-
-.religious-line {
-    font-size: clamp(13px, 1.8vw, 17px);
-    line-height: 1.7;
-    letter-spacing: .5px;
-    color: #77747b;
-    margin-bottom: 18px;
-}
-
-.family-invitation {
-    font-family: Arial, sans-serif;
-    font-size: 10px;
-    letter-spacing: 3px;
-    color: #89868c;
-    margin-bottom: 20px;
-}
-
-.couple-names {
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: clamp(43px, 7vw, 75px);
-    font-weight: 500;
-    line-height: 1.05;
-    color: #55545a;
-    text-shadow: 0 2px 8px rgba(255,255,255,.9);
-}
-
-.and-symbol {
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 29px;
-    font-style: italic;
-    color: #aaa7ad;
-    margin: 8px 0;
-}
-
-.event-heading {
-    margin-top: 20px;
-    font-family: Arial, sans-serif;
-    font-size: clamp(12px, 1.7vw, 15px);
-    font-weight: 500;
-    letter-spacing: 4px;
-    color: #77747a;
-}
-
-.ornamental-divider {
-    width: 100px;
-    height: 1px;
-    margin: 22px auto;
-    background: linear-gradient(
-        to right,
-        transparent,
-        #aaa8ae,
-        transparent
-    );
-}
-
-/* 8. EVENT INFORMATION */
-
-.event-info-row {
-    display: flex;
-    align-items: stretch;
-    justify-content: center;
-    gap: 18px;
-    margin: 20px auto;
-}
-
-.event-info-item {
-    flex: 1;
-    min-width: 0;
-    text-align: center;
-}
-
-.event-label {
-    display: block;
-    font-family: Arial, sans-serif;
-    font-size: 9px;
-    letter-spacing: 3px;
-    color: #96939a;
-    margin-bottom: 8px;
-}
-
-.event-value {
-    display: block;
-    font-size: clamp(15px, 2vw, 19px);
-    line-height: 1.5;
-    color: #5f5d64;
-}
-
-.event-separator {
-    width: 1px;
-    background: #d1cfd3;
-    align-self: stretch;
-}
-
-.location-link {
-    display: inline-block;
-    color: #68666d;
-    text-decoration: none;
-    border-bottom: 1px solid #aaa8ae;
-    padding-bottom: 3px;
-    transition: color .3s ease, border-color .3s ease;
-}
-
-.location-link:hover {
-    color: #25242a;
-    border-color: #55545a;
-}
-
-.invitation-footer {
-    margin-top: 24px;
-    font-size: 16px;
-    line-height: 1.7;
-    color: #77747a;
-}
-
-.family-footer {
-    margin-top: 12px;
-    font-family: Arial, sans-serif;
-    font-size: 10px;
-    letter-spacing: 3px;
-    color: #85828a;
-}
-
-/* 9. RSVP PAGE */
-
-.rsvp-page {
-    text-align: center;
-}
-
-.rsvp-card {
-    width: min(100%, 560px);
-    max-height: 94%;
-    overflow-y: auto;
-    overflow-x: hidden;
-    -webkit-overflow-scrolling: touch;
-
-    padding: clamp(24px, 4vw, 42px);
-
-    background: rgba(255,255,255,.8);
-    border: 1px solid rgba(255,255,255,.98);
-    outline: 1px solid rgba(180,180,188,.6);
-    outline-offset: -8px;
-
-    box-shadow: 0 12px 40px rgba(70,70,80,.13);
-    touch-action: pan-y;
-}
-
-.rsvp-inner {
-    width: 100%;
-    touch-action: pan-y;
-}
-
-.rsvp-small-heading {
-    margin-bottom: 12px;
-}
-
-.rsvp-title {
-    font-size: clamp(37px, 6vw, 55px);
-    line-height: 1.1;
-    margin-bottom: 10px;
-}
-
-.rsvp-subtitle {
-    font-size: 16px;
-    line-height: 1.6;
-    color: #85828a;
-    margin-bottom: 25px;
-}
-
-/* 10. RSVP FORM */
-
-#rsvpForm {
-    width: 100%;
-    text-align: left;
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    margin-bottom: 17px;
-}
-
-.form-group label {
-    font-family: Arial, sans-serif;
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: #77747a;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-    width: 100%;
-    min-height: 43px;
-    padding: 11px 13px;
-
-    color: #55545a;
-    background: rgba(255,255,255,.85);
-
-    border: 1px solid #d2d0d5;
-    border-radius: 2px;
-    outline: none;
-
-    font-family: Arial, sans-serif;
-    font-size: 13px;
-
-    transition: border-color .25s ease, box-shadow .25s ease;
-    touch-action: pan-y;
-}
-
-.form-group textarea {
-    min-height: 90px;
-    resize: vertical;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-    border-color: #99969f;
-    box-shadow: 0 0 0 3px rgba(180,178,186,.16);
-}
-
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-    color: #aaa7ae;
-}
-
-/* 11. SUBMIT BUTTON */
-
-.rsvp-submit-button {
-    display: block;
-    width: 100%;
-    min-height: 48px;
-    margin-top: 10px;
-    padding: 13px 20px;
-
-    color: #fff;
-    background: linear-gradient(
-        135deg,
-        #aaa9b0,
-        #777780,
-        #aaa9b0
+    const pages = Array.from(
+        slides.querySelectorAll(".page")
     );
 
-    border: 1px solid rgba(255,255,255,.9);
-    border-radius: 2px;
+    const totalPages = pages.length;
 
-    font-family: Arial, sans-serif;
-    font-size: 10px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-
-    box-shadow: 0 5px 15px rgba(80,80,90,.18);
-    transition: transform .25s ease, filter .25s ease;
-}
-
-.rsvp-submit-button:hover {
-    filter: brightness(1.08);
-    transform: translateY(-2px);
-}
-
-.rsvp-submit-button:active {
-    transform: scale(.98);
-}
-
-/* 12. RSVP CONFIRMATION */
-
-.rsvp-thank-you {
-    display: none;
-    margin-top: 22px;
-    padding: 18px;
-
-    background: rgba(245,245,247,.9);
-    border: 1px solid #d5d3d8;
-
-    color: #66636b;
-    font-size: 17px;
-    line-height: 1.6;
-    text-align: center;
-}
-
-.rsvp-thank-you.show {
-    display: block;
-}
-
-/* 13. PAGE DOTS, IF PRESENT */
-
-.page-dot {
-    width: 7px;
-    height: 7px;
-    padding: 0;
-    margin: 0 5px;
-
-    background: rgba(130,128,137,.35);
-    border: none;
-    border-radius: 50%;
-}
-
-.page-dot.active {
-    background: #77747d;
-    transform: scale(1.25);
-}
-
-/* 14. HIDDEN YOUTUBE PLAYER */
-
-#youtube-player {
-    position: fixed;
-    width: 1px;
-    height: 1px;
-    left: -10px;
-    bottom: -10px;
-    opacity: 0;
-    overflow: hidden;
-    pointer-events: none;
-}
-
-/* 15. DECORATIVE ELEMENTS */
-
-.floral-decoration {
-    pointer-events: none !important;
-    user-select: none;
-}
-
-button,
-a,
-input,
-textarea,
-select,
-video {
-    -webkit-tap-highlight-color: transparent;
-}
-
-/* 16. MOBILE RESPONSIVENESS */
-
-@media (max-width: 700px) {
-
-    #slider {
-        height: 100vh;
-        height: 100dvh;
+    if (totalPages === 0) {
+        console.error("No pages were found inside #slides.");
+        return;
     }
 
-    .page {
-        align-items: flex-start;
-        justify-content: center;
-        padding: 18px 12px;
-        overflow-y: auto;
-        overflow-x: hidden;
+    /* =====================================
+       2. NAVIGATION SETTINGS
+    ===================================== */
+
+    let currentPage = 0;
+    let navigationLocked = false;
+    let navigationTimer = null;
+
+    const TRANSITION_DURATION = 1050;
+
+    /* =====================================
+       3. PAGE NAVIGATION
+    ===================================== */
+
+    function updatePageDots() {
+        const dots = document.querySelectorAll(".page-dot");
+
+        dots.forEach((dot, index) => {
+            dot.classList.toggle(
+                "active",
+                index === currentPage
+            );
+        });
     }
 
-    .opening-page {
-        align-items: center;
+    function goToPage(index) {
+        if (navigationLocked) return;
+
+        const nextPage = Math.max(
+            0,
+            Math.min(index, totalPages - 1)
+        );
+
+        if (nextPage === currentPage) return;
+
+        currentPage = nextPage;
+
+        const percentage = (100 / totalPages) * currentPage;
+
+        slides.style.transform =
+            `translate3d(-${percentage}%, 0, 0)`;
+
+        updatePageDots();
+
+        pages.forEach((page, index) => {
+            if (index !== currentPage) {
+                page.scrollTop = 0;
+            }
+        });
+
+        navigationLocked = true;
+
+        clearTimeout(navigationTimer);
+
+        navigationTimer = setTimeout(() => {
+            navigationLocked = false;
+        }, TRANSITION_DURATION);
     }
 
-    .opening-content {
-        margin: auto;
-        gap: 11px;
-        padding: 8px 5px;
+    /* =====================================
+       4. PAGE DOT CLICK
+    ===================================== */
+
+    document.querySelectorAll(".page-dot").forEach(
+        (dot, index) => {
+            dot.addEventListener("click", () => {
+                goToPage(index);
+            });
+        }
+    );
+
+    /* =====================================
+       5. INTERACTIVE ELEMENT CHECK
+    ===================================== */
+
+    function isInteractiveElement(element) {
+        if (!element || !element.closest) return false;
+
+        return Boolean(
+            element.closest(
+                "a, button, input, textarea, select, label, video, audio"
+            )
+        );
     }
 
-    .opening-title {
-        font-size: clamp(34px, 10vw, 48px);
+    /* =====================================
+       6. MOBILE TOUCH SWIPING
+       VERTICAL SCROLL WORKS EVERYWHERE
+    ===================================== */
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchStartTime = 0;
+
+    let touchActive = false;
+    let touchDirection = null;
+    let touchStartedOnInteractive = false;
+
+    const MOBILE_SWIPE_DISTANCE = 65;
+    const MOBILE_MAX_VERTICAL_MOVEMENT = 85;
+    const MOBILE_MAX_SWIPE_TIME = 1500;
+
+    slider.addEventListener("touchstart", (event) => {
+        if (event.touches.length !== 1) {
+            touchActive = false;
+            return;
+        }
+
+        const touch = event.touches[0];
+
+        touchStartX = touch.clientX;
+        touchStartY = touch.clientY;
+        touchStartTime = Date.now();
+
+        touchActive = true;
+        touchDirection = null;
+
+        touchStartedOnInteractive =
+            isInteractiveElement(event.target);
+
+    }, { passive: true });
+
+    slider.addEventListener("touchmove", (event) => {
+        if (!touchActive) return;
+
+        if (event.touches.length !== 1) {
+            touchActive = false;
+            return;
+        }
+
+        const touch = event.touches[0];
+
+        const differenceX =
+            touch.clientX - touchStartX;
+
+        const differenceY =
+            touch.clientY - touchStartY;
+
+        if (!touchDirection) {
+            if (
+                Math.abs(differenceX) > 12 ||
+                Math.abs(differenceY) > 12
+            ) {
+                touchDirection =
+                    Math.abs(differenceX) >
+                    Math.abs(differenceY) * 1.2
+                        ? "horizontal"
+                        : "vertical";
+            }
+        }
+
+        // Native vertical scrolling is never prevented.
+
+    }, { passive: true });
+
+    slider.addEventListener("touchend", (event) => {
+        if (!touchActive) return;
+
+        touchActive = false;
+
+        if (!event.changedTouches.length) return;
+
+        const touch = event.changedTouches[0];
+
+        const differenceX =
+            touch.clientX - touchStartX;
+
+        const differenceY =
+            touch.clientY - touchStartY;
+
+        const elapsed = Date.now() - touchStartTime;
+
+        if (touchDirection !== "horizontal") return;
+
+        if (touchStartedOnInteractive) return;
+
+        if (
+            Math.abs(differenceY) >
+            MOBILE_MAX_VERTICAL_MOVEMENT
+        ) return;
+
+        if (
+            Math.abs(differenceX) <
+            MOBILE_SWIPE_DISTANCE
+        ) return;
+
+        if (elapsed > MOBILE_MAX_SWIPE_TIME) return;
+
+        if (navigationLocked) return;
+
+        if (differenceX < 0) {
+            goToPage(currentPage + 1);
+        } else {
+            goToPage(currentPage - 1);
+        }
+
+    }, { passive: true });
+
+    slider.addEventListener("touchcancel", () => {
+        touchActive = false;
+        touchDirection = null;
+        touchStartedOnInteractive = false;
+    }, { passive: true });
+
+    /* =====================================
+       7. LAPTOP / DESKTOP MOUSE DRAG
+    ===================================== */
+
+    let mouseStartX = 0;
+    let mouseStartY = 0;
+    let mouseDragging = false;
+    let mouseStartedOnInteractive = false;
+
+    const DESKTOP_SWIPE_DISTANCE = 110;
+
+    slider.addEventListener("mousedown", (event) => {
+        if (event.button !== 0) return;
+
+        mouseStartX = event.clientX;
+        mouseStartY = event.clientY;
+
+        mouseDragging = true;
+
+        mouseStartedOnInteractive =
+            isInteractiveElement(event.target);
+    });
+
+    window.addEventListener("mouseup", (event) => {
+        if (!mouseDragging) return;
+
+        mouseDragging = false;
+
+        if (mouseStartedOnInteractive) return;
+
+        const differenceX =
+            event.clientX - mouseStartX;
+
+        const differenceY =
+            event.clientY - mouseStartY;
+
+        if (
+            Math.abs(differenceX) <
+            DESKTOP_SWIPE_DISTANCE
+        ) return;
+
+        if (
+            Math.abs(differenceX) <
+            Math.abs(differenceY) * 1.2
+        ) return;
+
+        if (differenceX < 0) {
+            goToPage(currentPage + 1);
+        } else {
+            goToPage(currentPage - 1);
+        }
+    });
+
+    /* =====================================
+       8. TRACKPAD HORIZONTAL SCROLL
+    ===================================== */
+
+    let lastWheelNavigation = 0;
+
+    slider.addEventListener("wheel", (event) => {
+        const horizontalMovement =
+            Math.abs(event.deltaX);
+
+        const verticalMovement =
+            Math.abs(event.deltaY);
+
+        if (horizontalMovement <= verticalMovement) {
+            return;
+        }
+
+        if (horizontalMovement < 35) return;
+
+        const now = Date.now();
+
+        if (now - lastWheelNavigation < 1100) {
+            return;
+        }
+
+        if (navigationLocked) return;
+
+        event.preventDefault();
+
+        lastWheelNavigation = now;
+
+        if (event.deltaX > 0) {
+            goToPage(currentPage + 1);
+        } else {
+            goToPage(currentPage - 1);
+        }
+
+    }, { passive: false });
+
+    /* =====================================
+       9. KEYBOARD NAVIGATION
+    ===================================== */
+
+    document.addEventListener("keydown", (event) => {
+        const activeElement = document.activeElement;
+
+        const isTyping =
+            activeElement &&
+            (
+                activeElement.tagName === "INPUT" ||
+                activeElement.tagName === "TEXTAREA" ||
+                activeElement.tagName === "SELECT" ||
+                activeElement.isContentEditable
+            );
+
+        if (isTyping) return;
+
+        if (event.key === "ArrowRight") {
+            event.preventDefault();
+            goToPage(currentPage + 1);
+        }
+
+        if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            goToPage(currentPage - 1);
+        }
+    });
+
+    /* =====================================
+       10. CHILDHOOD VIDEO
+    ===================================== */
+
+    if (childhoodVideo) {
+        childhoodVideo.muted = true;
+        childhoodVideo.loop = true;
+        childhoodVideo.playsInline = true;
+
+        const playChildhoodVideo = () => {
+            const playPromise = childhoodVideo.play();
+
+            if (playPromise !== undefined) {
+                playPromise.catch(() => {
+                    console.log(
+                        "Childhood video will play after user interaction."
+                    );
+                });
+            }
+        };
+
+        playChildhoodVideo();
+
+        document.addEventListener(
+            "visibilitychange",
+            () => {
+                if (document.hidden) {
+                    childhoodVideo.pause();
+                } else {
+                    playChildhoodVideo();
+                }
+            }
+        );
     }
 
-    .opening-subtitle {
-        font-size: 14px;
+    /* =====================================
+       11. YOUTUBE MUSIC SETTINGS
+    ===================================== */
+
+    const YOUTUBE_VIDEO_ID = "LJRA8UrlqCM";
+
+    const MUSIC_START = 27.73;
+    const MUSIC_END = 36.56;
+
+    const MUSIC_VOLUME = 55;
+
+    let youtubePlayer = null;
+    let youtubeReady = false;
+    let musicStarted = false;
+    let musicLoopTimer = null;
+
+    /* =====================================
+       12. LOAD YOUTUBE API
+    ===================================== */
+
+    function loadYouTubeAPI() {
+        if (window.YT && window.YT.Player) {
+            createYouTubePlayer();
+            return;
+        }
+
+        if (
+            document.querySelector(
+                'script[src="https://www.youtube.com/iframe_api"]'
+            )
+        ) {
+            return;
+        }
+
+        const script = document.createElement("script");
+
+        script.src =
+            "https://www.youtube.com/iframe_api";
+
+        document.head.appendChild(script);
     }
 
-    .video-reveal-card {
-        width: min(100%, 360px);
-        padding: 9px;
-        margin: 5px auto;
+    window.onYouTubeIframeAPIReady = function () {
+        createYouTubePlayer();
+    };
+
+    /* =====================================
+       13. CREATE YOUTUBE PLAYER
+    ===================================== */
+
+    function createYouTubePlayer() {
+        if (youtubePlayer || !window.YT) return;
+
+        const playerContainer =
+            document.getElementById("youtube-player");
+
+        if (!playerContainer) {
+            console.warn("YouTube player container missing.");
+            return;
+        }
+
+        youtubePlayer = new YT.Player(
+            "youtube-player",
+            {
+                width: "1",
+                height: "1",
+
+                videoId: YOUTUBE_VIDEO_ID,
+
+                playerVars: {
+                    autoplay: 0,
+                    controls: 0,
+                    disablekb: 1,
+                    fs: 0,
+                    modestbranding: 1,
+                    playsinline: 1,
+                    rel: 0
+                },
+
+                events: {
+                    onReady: (event) => {
+                        youtubeReady = true;
+
+                        event.target.setVolume(
+                            MUSIC_VOLUME
+                        );
+
+                        if (musicStarted) {
+                            startMusic();
+                        }
+                    },
+
+                    onStateChange: (event) => {
+                        if (
+                            event.data === YT.PlayerState.ENDED
+                        ) {
+                            restartMusicSegment();
+                        }
+                    },
+
+                    onError: (event) => {
+                        console.warn(
+                            "YouTube music error:",
+                            event.data
+                        );
+                    }
+                }
+            }
+        );
     }
 
-    .memory-heading {
-        font-size: 11px;
-        margin-bottom: 8px;
+    /* =====================================
+       14. START MUSIC
+    ===================================== */
+
+    function startMusic() {
+        musicStarted = true;
+
+        if (!youtubeReady || !youtubePlayer) {
+            return;
+        }
+
+        try {
+            youtubePlayer.setVolume(MUSIC_VOLUME);
+
+            const currentTime =
+                youtubePlayer.getCurrentTime();
+
+            if (
+                currentTime < MUSIC_START ||
+                currentTime >= MUSIC_END
+            ) {
+                youtubePlayer.seekTo(
+                    MUSIC_START,
+                    true
+                );
+            }
+
+            youtubePlayer.playVideo();
+
+            startMusicLoop();
+
+        } catch (error) {
+            console.warn("Music could not start:", error);
+        }
     }
 
-    .opening-caption {
-        font-size: 13px;
+    /* =====================================
+       15. MUSIC LOOP
+       REPEATS ONLY THE SELECTED SECTION
+    ===================================== */
+
+    function startMusicLoop() {
+        clearInterval(musicLoopTimer);
+
+        musicLoopTimer = setInterval(() => {
+            if (!youtubeReady || !youtubePlayer) return;
+
+            try {
+                const playerState =
+                    youtubePlayer.getPlayerState();
+
+                if (
+                    playerState !==
+                    YT.PlayerState.PLAYING
+                ) return;
+
+                const currentTime =
+                    youtubePlayer.getCurrentTime();
+
+                if (currentTime >= MUSIC_END) {
+                    youtubePlayer.seekTo(
+                        MUSIC_START,
+                        true
+                    );
+
+                    youtubePlayer.playVideo();
+                }
+
+            } catch (error) {
+                console.warn(
+                    "Music loop check failed:",
+                    error
+                );
+            }
+
+        }, 250);
     }
 
-    .opening-swipe-hint {
-        font-size: 8px;
-        letter-spacing: 2px;
+    /* =====================================
+       16. RESTART MUSIC SEGMENT
+    ===================================== */
+
+    function restartMusicSegment() {
+        if (!youtubeReady || !youtubePlayer) return;
+
+        try {
+            youtubePlayer.seekTo(
+                MUSIC_START,
+                true
+            );
+
+            youtubePlayer.playVideo();
+
+        } catch (error) {
+            console.warn(error);
+        }
     }
 
-    .invitation-card,
-    .rsvp-card {
-        width: 100%;
-        max-height: none;
-        margin: auto 0;
-        padding: 25px 17px;
-        overflow: visible;
+    /* =====================================
+       17. PAUSE MUSIC
+    ===================================== */
+
+    function pauseMusic() {
+        musicStarted = false;
+
+        clearInterval(musicLoopTimer);
+
+        if (youtubeReady && youtubePlayer) {
+            try {
+                youtubePlayer.pauseVideo();
+            } catch (error) {
+                console.warn(error);
+            }
+        }
     }
 
-    .invitation-inner,
-    .rsvp-inner {
-        padding: 4px;
+    /* =====================================
+       18. START EXPERIENCE BUTTON
+    ===================================== */
+
+    function startExperience() {
+        if (startExperienceBtn) {
+            startExperienceBtn.disabled = true;
+        }
+
+        if (childhoodVideo) {
+            const playPromise = childhoodVideo.play();
+
+            if (playPromise !== undefined) {
+                playPromise.catch(() => {});
+            }
+        }
+
+        startMusic();
+
+        if (soundStartOverlay) {
+            soundStartOverlay.classList.add("hidden");
+
+            setTimeout(() => {
+                soundStartOverlay.style.display = "none";
+            }, 700);
+        }
+
+        document.dispatchEvent(
+            new CustomEvent("invitationStarted")
+        );
     }
 
-    .bismillah {
-        margin-bottom: 16px;
+    if (startExperienceBtn) {
+        startExperienceBtn.addEventListener(
+            "click",
+            startExperience
+        );
     }
 
-    .religious-line {
-        font-size: 13px;
-        margin-bottom: 14px;
+    /* =====================================
+       19. RSVP FORM
+    ===================================== */
+
+    function escapeHTML(value) {
+        return String(value).replace(
+            /[&<>"']/g,
+            (character) => {
+                const characters = {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                };
+
+                return characters[character];
+            }
+        );
     }
 
-    .family-invitation {
-        font-size: 9px;
-        letter-spacing: 2px;
-        line-height: 1.7;
+    if (rsvpForm) {
+        rsvpForm.addEventListener(
+            "submit",
+            (event) => {
+                event.preventDefault();
+
+                const formData =
+                    new FormData(rsvpForm);
+
+                const guestName = String(
+                    formData.get("guestName") || ""
+                ).trim();
+
+                const contactNumber = String(
+                    formData.get("contactNumber") || ""
+                ).trim();
+
+                const attendance = String(
+                    formData.get("attendance") || ""
+                ).trim();
+
+                const numberOfGuests = String(
+                    formData.get("numberOfGuests") || ""
+                ).trim();
+
+                const wishes = String(
+                    formData.get("wishes") || ""
+                ).trim();
+
+                if (
+                    !guestName ||
+                    !contactNumber ||
+                    !attendance
+                ) {
+                    alert(
+                        "Please complete the required RSVP details."
+                    );
+
+                    return;
+                }
+
+                const response = {
+                    guestName,
+                    contactNumber,
+                    attendance,
+                    numberOfGuests,
+                    wishes,
+                    submittedAt: new Date().toISOString()
+                };
+
+                console.log(
+                    "RSVP response:",
+                    response
+                );
+
+                if (rsvpConfirmation) {
+                    rsvpConfirmation.innerHTML =
+                        `Thank you, ${escapeHTML(guestName)}!<br>
+                        Your response has been prepared.`;
+
+                    rsvpConfirmation.classList.add("show");
+                }
+
+                rsvpForm.reset();
+            }
+        );
     }
 
-    .couple-names {
-        font-size: clamp(43px, 12vw, 60px);
-    }
+    /* =====================================
+       20. VISIBILITY CHANGE
+    ===================================== */
 
-    .event-heading {
-        font-size: 11px;
-        letter-spacing: 3px;
-    }
+    document.addEventListener(
+        "visibilitychange",
+        () => {
+            if (document.hidden) {
+                pauseMusic();
 
-    .event-info-row {
-        gap: 8px;
-        margin: 17px auto;
-    }
+                if (childhoodVideo) {
+                    childhoodVideo.pause();
+                }
+            } else {
+                if (musicStarted) {
+                    startMusic();
+                }
 
-    .event-label {
-        font-size: 8px;
-        letter-spacing: 1.5px;
-    }
+                if (childhoodVideo) {
+                    const playPromise =
+                        childhoodVideo.play();
 
-    .event-value {
-        font-size: 14px;
-    }
+                    if (playPromise !== undefined) {
+                        playPromise.catch(() => {});
+                    }
+                }
+            }
+        }
+    );
 
-    .invitation-footer {
-        font-size: 14px;
-    }
+    /* =====================================
+       21. INITIAL SETTINGS
+    ===================================== */
 
-    .family-footer {
-        font-size: 9px;
-        letter-spacing: 2px;
-    }
+    slides.style.transform = "translate3d(0, 0, 0)";
 
-    .rsvp-title {
-        font-size: 42px;
-    }
+    updatePageDots();
 
-    .rsvp-subtitle {
-        font-size: 14px;
-    }
+    loadYouTubeAPI();
 
-    .form-group {
-        margin-bottom: 14px;
-    }
+    console.log(
+        "Sakina & Abbas invitation website loaded."
+    );
 
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-        font-size: 16px;
-    }
-}
-
-/* 17. SHORT MOBILE SCREENS */
-
-@media (max-width: 700px) and (max-height: 700px) {
-
-    .opening-content {
-        gap: 7px;
-    }
-
-    .opening-title {
-        font-size: 35px;
-    }
-
-    .opening-subtitle {
-        font-size: 12px;
-    }
-
-    .video-reveal-card {
-        width: min(75vw, 280px);
-        padding: 7px;
-    }
-
-    .opening-caption {
-        font-size: 11px;
-    }
-
-    .opening-swipe-hint {
-        margin-top: 3px;
-    }
-
-    .page {
-        padding-top: 12px;
-        padding-bottom: 12px;
-    }
-}
-
-/* 18. ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-    }
-}
+})();
