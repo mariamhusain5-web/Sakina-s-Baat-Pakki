@@ -3,6 +3,18 @@
    SAKINA & ABBAS
    DAWAT-E-BAAT PAKKI
    COMPLETE WEBSITE JAVASCRIPT
+
+   FEATURES:
+   1. Horizontal page navigation
+   2. Mobile left/right swipe
+   3. Laptop mouse drag
+   4. Trackpad navigation
+   5. Keyboard navigation
+   6. Childhood video playback
+   7. YouTube background music
+   8. Automatic music loop
+   9. Google Sheets RSVP
+   10. WhatsApp RSVP message
 ========================================= */
 
 (() => {
@@ -11,13 +23,29 @@
 
 
     /* =====================================
-       1. ELEMENTS
+       1. GOOGLE SHEETS + WHATSAPP SETTINGS
+    ===================================== */
+
+    const RSVP_GOOGLE_SCRIPT_URL =
+        "https://script.google.com/macros/s/AKfycbz6eTXzYCDh_tuwE7MSuslBfEv1-sSTkWdKgr2KtnmgD7jeHejbaVU7-2ss_KENvQdPOA/exec";
+
+    const RSVP_WHATSAPP_NUMBER = "919977246526";
+
+
+    /* =====================================
+       2. ELEMENTS
     ===================================== */
 
     const slider = document.getElementById("slider");
     const slides = document.getElementById("slides");
 
-    const startOverlay = document.getElementById("soundStartOverlay");
+    const pages = slides
+        ? Array.from(slides.querySelectorAll(".page"))
+        : [];
+
+    const dots = document.querySelectorAll(".page-dot");
+
+    const overlay = document.getElementById("soundStartOverlay");
     const startButton = document.getElementById("startExperienceBtn");
 
     const childhoodVideo = document.getElementById("childhoodVideo");
@@ -25,57 +53,32 @@
     const rsvpForm = document.getElementById("rsvpForm");
     const rsvpConfirmation = document.getElementById("rsvpConfirmation");
 
-    if (!slider || !slides) {
-        console.error("Slider or slides element was not found.");
-        return;
-    }
-
-    const pages = Array.from(
-        slides.querySelectorAll(".page")
-    );
-
-    const totalPages = pages.length;
-
-    if (totalPages === 0) {
-        console.error("No pages were found.");
-        return;
-    }
-
 
     /* =====================================
-       2. PAGE NAVIGATION
+       3. SLIDER SETTINGS
     ===================================== */
 
     let currentPage = 0;
 
+    const totalPages = pages.length;
+
     let navigationLocked = false;
+
+    const TRANSITION_DURATION = 1000;
+    const SWIPE_THRESHOLD = 65;
+
     let navigationTimer = null;
 
-    const TRANSITION_DURATION = 1050;
 
-    function updatePageIndicators() {
+    /* =====================================
+       4. PAGE NAVIGATION
+    ===================================== */
 
-        const pageDots = document.querySelectorAll(".page-dot");
+    function goToPage(index, force = false) {
 
-        pageDots.forEach((dot, index) => {
+        if (!slides || totalPages === 0) return;
 
-            dot.classList.toggle(
-                "active",
-                index === currentPage
-            );
-
-            dot.setAttribute(
-                "aria-current",
-                index === currentPage ? "page" : "false"
-            );
-
-        });
-
-    }
-
-    function goToPage(index) {
-
-        if (navigationLocked) return;
+        if (navigationLocked && !force) return;
 
         const nextPage = Math.max(
             0,
@@ -86,23 +89,29 @@
 
         currentPage = nextPage;
 
-        const position = currentPage * (100 / totalPages);
+        navigationLocked = true;
 
         slides.style.transform =
-            `translate3d(-${position}%, 0, 0)`;
+            `translate3d(-${currentPage * (100 / totalPages)}%, 0, 0)`;
 
-        updatePageIndicators();
+        // Update navigation dots
+        dots.forEach((dot, i) => {
 
-        // Reset the previous page's scroll position.
-        pages.forEach((page, pageIndex) => {
+            dot.classList.toggle(
+                "active",
+                i === currentPage
+            );
 
-            if (pageIndex !== currentPage) {
+        });
+
+        // Reset the scroll position of the page being left
+        pages.forEach((page, i) => {
+
+            if (i !== currentPage) {
                 page.scrollTop = 0;
             }
 
         });
-
-        navigationLocked = true;
 
         clearTimeout(navigationTimer);
 
@@ -110,39 +119,56 @@
 
             navigationLocked = false;
 
-        }, TRANSITION_DURATION);
+        }, TRANSITION_DURATION + 100);
 
     }
 
 
-    /* =====================================
-       3. PAGE DOT NAVIGATION
-    ===================================== */
+    function nextPage() {
+        goToPage(currentPage + 1);
+    }
 
-    document.querySelectorAll(".page-dot").forEach((dot, index) => {
+
+    function previousPage() {
+        goToPage(currentPage - 1);
+    }
+
+
+    // Navigation dots
+    dots.forEach((dot) => {
 
         dot.addEventListener("click", () => {
 
-            goToPage(index);
+            const pageIndex = Number(dot.dataset.page);
+
+            if (Number.isInteger(pageIndex)) {
+                goToPage(pageIndex);
+            }
 
         });
 
     });
 
-    updatePageIndicators();
+
+    // Initial slider position
+    if (slides) {
+
+        slides.style.transform =
+            `translate3d(0, 0, 0)`;
+
+    }
 
 
     /* =====================================
-       4. INTERACTIVE ELEMENT CHECK
+       5. INTERACTIVE ELEMENT DETECTION
     ===================================== */
 
     function isInteractiveElement(element) {
 
-        if (!element || !element.closest) return false;
-
         return Boolean(
+            element &&
             element.closest(
-                "a, button, input, textarea, select, label, video, audio"
+                "a, button, input, textarea, select, label, video, audio, form"
             )
         );
 
@@ -150,7 +176,7 @@
 
 
     /* =====================================
-       5. MOBILE TOUCH SWIPING
+       6. MOBILE TOUCH SWIPE
     ===================================== */
 
     let touchStartX = 0;
@@ -158,241 +184,227 @@
 
     let touchStartTime = 0;
 
-    let touchActive = false;
-    let touchDirection = null;
+    let touchTracking = false;
 
-    const MOBILE_SWIPE_DISTANCE = 65;
-    const MOBILE_MAX_VERTICAL_MOVEMENT = 85;
-    const MOBILE_MAX_SWIPE_TIME = 1500;
+    if (slider) {
 
-    slider.addEventListener("touchstart", (event) => {
+        slider.addEventListener(
+            "touchstart",
+            (event) => {
 
-        if (event.touches.length !== 1) {
+                if (event.touches.length !== 1) {
+                    touchTracking = false;
+                    return;
+                }
 
-            touchActive = false;
+                const target = event.target;
 
-            return;
-        }
+                if (isInteractiveElement(target)) {
+                    touchTracking = false;
+                    return;
+                }
 
-        if (isInteractiveElement(event.target)) {
+                const touch = event.touches[0];
 
-            touchActive = false;
+                touchStartX = touch.clientX;
+                touchStartY = touch.clientY;
 
-            return;
-        }
+                touchStartTime = Date.now();
 
-        const touch = event.touches[0];
+                touchTracking = true;
 
-        touchStartX = touch.clientX;
-        touchStartY = touch.clientY;
-
-        touchStartTime = Date.now();
-
-        touchActive = true;
-
-        touchDirection = null;
-
-    }, { passive: true });
+            },
+            { passive: true }
+        );
 
 
-    slider.addEventListener("touchmove", (event) => {
+        slider.addEventListener(
+            "touchend",
+            (event) => {
 
-        if (!touchActive) return;
+                if (!touchTracking || !event.changedTouches.length) {
+                    touchTracking = false;
+                    return;
+                }
 
-        if (event.touches.length !== 1) {
+                const touch = event.changedTouches[0];
 
-            touchActive = false;
+                const differenceX = touch.clientX - touchStartX;
 
-            return;
-        }
+                const differenceY = touch.clientY - touchStartY;
 
-        const touch = event.touches[0];
+                const elapsed = Date.now() - touchStartTime;
 
-        const differenceX = touch.clientX - touchStartX;
-        const differenceY = touch.clientY - touchStartY;
+                touchTracking = false;
 
-        if (!touchDirection) {
+                // Only respond to horizontal swipes
+                if (
+                    Math.abs(differenceX) > SWIPE_THRESHOLD &&
+                    Math.abs(differenceX) > Math.abs(differenceY) * 1.2 &&
+                    elapsed < 1200
+                ) {
+
+                    if (differenceX < 0) {
+                        nextPage();
+                    } else {
+                        previousPage();
+                    }
+
+                }
+
+            },
+            { passive: true }
+        );
+
+
+        slider.addEventListener(
+            "touchcancel",
+            () => {
+                touchTracking = false;
+            },
+            { passive: true }
+        );
+
+    }
+
+
+    /* =====================================
+       7. LAPTOP MOUSE DRAG
+    ===================================== */
+
+    let mouseDown = false;
+    let mouseStartX = 0;
+    let mouseStartY = 0;
+    let mouseDragged = false;
+
+    if (slider) {
+
+        slider.addEventListener("mousedown", (event) => {
+
+            if (event.button !== 0) return;
+
+            if (isInteractiveElement(event.target)) return;
+
+            mouseDown = true;
+
+            mouseDragged = false;
+
+            mouseStartX = event.clientX;
+            mouseStartY = event.clientY;
+
+        });
+
+
+        window.addEventListener("mouseup", (event) => {
+
+            if (!mouseDown) return;
+
+            const differenceX = event.clientX - mouseStartX;
+
+            const differenceY = event.clientY - mouseStartY;
+
+            mouseDown = false;
 
             if (
-                Math.abs(differenceX) > 12 ||
-                Math.abs(differenceY) > 12
+                Math.abs(differenceX) > 100 &&
+                Math.abs(differenceX) > Math.abs(differenceY)
             ) {
 
-                touchDirection =
-                    Math.abs(differenceX) > Math.abs(differenceY) * 1.2
-                        ? "horizontal"
-                        : "vertical";
+                mouseDragged = true;
+
+                if (differenceX < 0) {
+                    nextPage();
+                } else {
+                    previousPage();
+                }
+
+                setTimeout(() => {
+                    mouseDragged = false;
+                }, 100);
 
             }
 
-        }
-
-    }, { passive: true });
+        });
 
 
-    slider.addEventListener("touchend", (event) => {
+        slider.addEventListener("click", (event) => {
 
-        if (!touchActive) return;
+            if (mouseDragged) {
 
-        touchActive = false;
+                event.preventDefault();
+                event.stopPropagation();
 
-        if (!event.changedTouches.length) return;
+            }
 
-        const touch = event.changedTouches[0];
-
-        const differenceX = touch.clientX - touchStartX;
-        const differenceY = touch.clientY - touchStartY;
-
-        const elapsed = Date.now() - touchStartTime;
-
-        // Do not turn ordinary vertical scrolling into navigation.
-        if (touchDirection !== "horizontal") return;
-
-        if (Math.abs(differenceY) > MOBILE_MAX_VERTICAL_MOVEMENT) {
-            return;
-        }
-
-        if (Math.abs(differenceX) < MOBILE_SWIPE_DISTANCE) {
-            return;
-        }
-
-        if (elapsed > MOBILE_MAX_SWIPE_TIME) return;
-
-        if (navigationLocked) return;
-
-        if (differenceX < 0) {
-
-            // Swipe left = next page.
-            goToPage(currentPage + 1);
-
-        } else {
-
-            // Swipe right = previous page.
-            goToPage(currentPage - 1);
-
-        }
-
-    }, { passive: true });
+        }, true);
 
 
-    slider.addEventListener("touchcancel", () => {
+        window.addEventListener("blur", () => {
 
-        touchActive = false;
-        touchDirection = null;
+            mouseDown = false;
 
-    }, { passive: true });
+        });
+
+    }
 
 
     /* =====================================
-       6. LAPTOP MOUSE DRAGGING
+       8. TRACKPAD HORIZONTAL SCROLL
     ===================================== */
 
-    let mouseStartX = 0;
-    let mouseStartY = 0;
+    let lastWheelNavigation = 0;
 
-    let mouseDragging = false;
+    if (slider) {
 
-    const LAPTOP_DRAG_DISTANCE = 110;
+        slider.addEventListener(
+            "wheel",
+            (event) => {
 
-    slider.addEventListener("mousedown", (event) => {
+                const horizontalMovement = event.deltaX;
 
-        if (event.button !== 0) return;
+                const verticalMovement = event.deltaY;
 
-        if (isInteractiveElement(event.target)) return;
+                // Ignore ordinary vertical scrolling
+                if (
+                    Math.abs(horizontalMovement) <
+                    Math.abs(verticalMovement) ||
+                    Math.abs(horizontalMovement) < 30
+                ) {
+                    return;
+                }
 
-        mouseStartX = event.clientX;
-        mouseStartY = event.clientY;
+                event.preventDefault();
 
-        mouseDragging = true;
+                const now = Date.now();
 
-    });
+                if (now - lastWheelNavigation < 1100) {
+                    return;
+                }
 
+                lastWheelNavigation = now;
 
-    window.addEventListener("mouseup", (event) => {
+                if (horizontalMovement > 0) {
+                    nextPage();
+                } else {
+                    previousPage();
+                }
 
-        if (!mouseDragging) return;
+            },
+            { passive: false }
+        );
 
-        mouseDragging = false;
-
-        const differenceX = event.clientX - mouseStartX;
-        const differenceY = event.clientY - mouseStartY;
-
-        if (Math.abs(differenceX) < LAPTOP_DRAG_DISTANCE) {
-            return;
-        }
-
-        if (Math.abs(differenceX) <= Math.abs(differenceY)) {
-            return;
-        }
-
-        if (navigationLocked) return;
-
-        if (differenceX < 0) {
-
-            goToPage(currentPage + 1);
-
-        } else {
-
-            goToPage(currentPage - 1);
-
-        }
-
-    });
+    }
 
 
     /* =====================================
-       7. HORIZONTAL TRACKPAD SCROLL
-    ===================================== */
-
-    let lastWheelTime = 0;
-
-    slider.addEventListener("wheel", (event) => {
-
-        // Only horizontal trackpad movement navigates.
-        if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) {
-            return;
-        }
-
-        event.preventDefault();
-
-        const now = Date.now();
-
-        if (navigationLocked) return;
-
-        if (now - lastWheelTime < 1100) return;
-
-        if (Math.abs(event.deltaX) < 35) return;
-
-        lastWheelTime = now;
-
-        if (event.deltaX > 0) {
-
-            goToPage(currentPage + 1);
-
-        } else {
-
-            goToPage(currentPage - 1);
-
-        }
-
-    }, { passive: false });
-
-
-    /* =====================================
-       8. KEYBOARD NAVIGATION
+       9. KEYBOARD NAVIGATION
     ===================================== */
 
     document.addEventListener("keydown", (event) => {
 
-        const active = document.activeElement;
-
         if (
-            active &&
-            (
-                active.tagName === "INPUT" ||
-                active.tagName === "TEXTAREA" ||
-                active.tagName === "SELECT" ||
-                active.isContentEditable
+            event.target.matches(
+                "input, textarea, select, [contenteditable='true']"
             )
         ) {
             return;
@@ -400,13 +412,11 @@
 
         if (event.key === "ArrowRight") {
 
-            goToPage(currentPage + 1);
+            nextPage();
 
-        }
+        } else if (event.key === "ArrowLeft") {
 
-        if (event.key === "ArrowLeft") {
-
-            goToPage(currentPage - 1);
+            previousPage();
 
         }
 
@@ -414,146 +424,86 @@
 
 
     /* =====================================
-       9. CHILDHOOD VIDEO
+       10. CHILDHOOD VIDEO
     ===================================== */
 
-    function playChildhoodVideo() {
+    if (childhoodVideo) {
 
-        if (!childhoodVideo) return;
+        childhoodVideo.addEventListener("ended", () => {
 
-        const playPromise = childhoodVideo.play();
+            childhoodVideo.currentTime = 0;
 
-        if (playPromise !== undefined) {
+        });
 
-            playPromise.catch((error) => {
+        childhoodVideo.addEventListener("error", () => {
 
-                console.warn(
-                    "Childhood video could not start:",
-                    error
-                );
+            console.error(
+                "Childhood video could not be loaded. Check sakinaabbasnew.mp4."
+            );
 
-            });
-
-        }
-
-    }
-
-    function pauseChildhoodVideo() {
-
-        if (childhoodVideo) {
-
-            childhoodVideo.pause();
-
-        }
+        });
 
     }
 
 
     /* =====================================
-       10. YOUTUBE BACKGROUND MUSIC
+       11. YOUTUBE BACKGROUND MUSIC
     ===================================== */
 
-    const YOUTUBE_VIDEO_ID = "LJRA8UrlqCM";
+    const MUSIC_VIDEO_ID = "LJRA8UrlqCM";
 
     const MUSIC_START = 27.73;
+
     const MUSIC_END = 36.56;
+
+    const MUSIC_VOLUME = 55;
 
     let musicPlayer = null;
 
-    let youtubeAPIReady = false;
+    let youtubeReady = false;
 
     let musicRequested = false;
 
-    let musicLoopInterval = null;
-
-    let musicPlaying = false;
-
-    window.musicPlayer = null;
+    let musicLoopTimer = null;
 
 
+    // Load YouTube iframe API
     function loadYouTubeAPI() {
 
-        // API is already available.
-        if (window.YT && window.YT.Player) {
-
-            youtubeAPIReady = true;
-
-            createMusicPlayer();
-
-            return;
-        }
-
-        // Avoid adding the API script twice.
         if (
-            document.querySelector(
-                'script[src="https://www.youtube.com/iframe_api"]'
-            )
+            document.getElementById("youtube-iframe-api") ||
+            window.YT
         ) {
             return;
         }
 
-        const tag = document.createElement("script");
+        const script = document.createElement("script");
 
-        tag.src = "https://www.youtube.com/iframe_api";
+        script.id = "youtube-iframe-api";
 
-        const firstScript = document.querySelector("script");
+        script.src = "https://www.youtube.com/iframe_api";
 
-        if (firstScript) {
+        script.async = true;
 
-            firstScript.parentNode.insertBefore(tag, firstScript);
-
-        } else {
-
-            document.head.appendChild(tag);
-
-        }
+        document.head.appendChild(script);
 
     }
 
 
-    // YouTube calls this when its API is ready.
-    const previousYouTubeCallback =
-        window.onYouTubeIframeAPIReady;
-
+    // YouTube API callback
     window.onYouTubeIframeAPIReady = function () {
-
-        youtubeAPIReady = true;
-
-        createMusicPlayer();
-
-        if (typeof previousYouTubeCallback === "function") {
-
-            previousYouTubeCallback();
-
-        }
-
-    };
-
-
-    function createMusicPlayer() {
-
-        if (!youtubeAPIReady) return;
-
-        if (musicPlayer) return;
-
-        if (!window.YT || !window.YT.Player) return;
 
         const playerContainer =
             document.getElementById("youtube-player");
 
-        if (!playerContainer) {
-
-            console.error("YouTube player container was not found.");
-
-            return;
-        }
+        if (!playerContainer) return;
 
         musicPlayer = new YT.Player("youtube-player", {
 
-            height: "1",
             width: "1",
+            height: "1",
 
-            videoId: YOUTUBE_VIDEO_ID,
+            videoId: MUSIC_VIDEO_ID,
 
             playerVars: {
 
@@ -561,7 +511,8 @@
                 controls: 0,
                 disablekb: 1,
                 fs: 0,
-                modestbranding: 1,
+                loop: 1,
+                playlist: MUSIC_VIDEO_ID,
                 playsinline: 1,
                 rel: 0
 
@@ -569,54 +520,38 @@
 
             events: {
 
-                onReady: function (event) {
+                onReady: (event) => {
 
-                    window.musicPlayer = event.target;
+                    youtubeReady = true;
 
-                    event.target.setVolume(55);
+                    event.target.setVolume(MUSIC_VOLUME);
 
                     if (musicRequested) {
-
-                        startBackgroundMusic();
-
+                        startMusic();
                     }
 
                 },
 
-                onStateChange: function (event) {
+                onStateChange: (event) => {
 
                     if (
                         event.data === YT.PlayerState.PLAYING
                     ) {
 
-                        musicPlaying = true;
+                        startMusicLoop();
 
-                    }
+                    } else {
 
-                    if (
-                        event.data === YT.PlayerState.PAUSED ||
-                        event.data === YT.PlayerState.ENDED
-                    ) {
-
-                        musicPlaying = false;
-
-                    }
-
-                    if (
-                        event.data === YT.PlayerState.ENDED &&
-                        musicRequested
-                    ) {
-
-                        startBackgroundMusic();
+                        stopMusicLoop();
 
                     }
 
                 },
 
-                onError: function (event) {
+                onError: (event) => {
 
                     console.error(
-                        "YouTube music error:",
+                        "YouTube music player error:",
                         event.data
                     );
 
@@ -626,26 +561,22 @@
 
         });
 
-    }
+    };
 
-
-    /* =====================================
-       11. MUSIC LOOP
-    ===================================== */
 
     function startMusicLoop() {
 
-        if (musicLoopInterval) {
+        stopMusicLoop();
 
-            clearInterval(musicLoopInterval);
+        musicLoopTimer = setInterval(() => {
 
-        }
-
-        musicLoopInterval = setInterval(() => {
-
-            if (!musicPlayer || !musicRequested) return;
-
-            if (document.hidden) return;
+            if (
+                !musicPlayer ||
+                !youtubeReady ||
+                !musicRequested
+            ) {
+                return;
+            }
 
             try {
 
@@ -662,10 +593,7 @@
 
             } catch (error) {
 
-                console.warn(
-                    "Music loop error:",
-                    error
-                );
+                console.warn("Music loop check:", error);
 
             }
 
@@ -674,270 +602,349 @@
     }
 
 
-    function startBackgroundMusic() {
+    function stopMusicLoop() {
+
+        if (musicLoopTimer) {
+
+            clearInterval(musicLoopTimer);
+
+            musicLoopTimer = null;
+
+        }
+
+    }
+
+
+    function startMusic() {
+
+        if (!musicPlayer || !youtubeReady) {
+            return;
+        }
 
         musicRequested = true;
 
-        if (!musicPlayer) return;
-
         try {
 
-            musicPlayer.setVolume(55);
+            musicPlayer.setVolume(MUSIC_VOLUME);
 
-            musicPlayer.seekTo(MUSIC_START, true);
+            const currentTime =
+                musicPlayer.getCurrentTime();
+
+            if (
+                currentTime < MUSIC_START ||
+                currentTime >= MUSIC_END
+            ) {
+
+                musicPlayer.seekTo(MUSIC_START, true);
+
+            }
 
             musicPlayer.playVideo();
 
-            startMusicLoop();
-
         } catch (error) {
 
-            console.warn(
-                "Background music could not start:",
-                error
-            );
+            console.error("Music could not start:", error);
 
         }
 
     }
 
 
-    function pauseBackgroundMusic() {
+    function pauseMusic() {
 
-        if (!musicPlayer) return;
+        musicRequested = false;
 
-        try {
+        stopMusicLoop();
 
-            musicPlayer.pauseVideo();
+        if (musicPlayer && youtubeReady) {
 
-        } catch (error) {
+            try {
 
-            console.warn(error);
+                musicPlayer.pauseVideo();
+
+            } catch (error) {
+
+                console.warn("Music pause error:", error);
+
+            }
 
         }
 
     }
+
+
+    loadYouTubeAPI();
 
 
     /* =====================================
        12. START EXPERIENCE BUTTON
     ===================================== */
 
-    let experienceStarted = false;
-
-    function startExperience() {
-
-        if (experienceStarted) return;
-
-        experienceStarted = true;
-
-        // Remove the paused state.
-        document.body.classList.remove("experience-paused");
-
-        // Start the childhood video.
-        playChildhoodVideo();
-
-        // Request music after the visitor's click.
-        musicRequested = true;
-
-        if (musicPlayer) {
-
-            startBackgroundMusic();
-
-        }
-
-        // Hide the start overlay.
-        if (startOverlay) {
-
-            startOverlay.classList.add("hidden");
-
-            window.setTimeout(() => {
-
-                startOverlay.style.display = "none";
-
-            }, 650);
-
-        }
-
-        document.dispatchEvent(
-            new CustomEvent("invitationStarted")
-        );
-
-    }
-
-
     if (startButton) {
 
-        startButton.addEventListener(
-            "click",
-            startExperience
-        );
+        startButton.addEventListener("click", () => {
+
+            // Begin the video
+            if (childhoodVideo) {
+
+                childhoodVideo.muted = false;
+
+                const videoPromise = childhoodVideo.play();
+
+                if (videoPromise) {
+
+                    videoPromise.catch((error) => {
+
+                        console.warn(
+                            "Video playback was blocked:",
+                            error
+                        );
+
+                    });
+
+                }
+
+            }
+
+            // Start background music
+            musicRequested = true;
+
+            if (youtubeReady) {
+
+                startMusic();
+
+            }
+
+            // Hide the overlay
+            if (overlay) {
+
+                overlay.classList.add("overlay-hidden");
+
+                overlay.style.display = "none";
+
+            }
+
+        });
 
     }
 
 
     /* =====================================
-       13. SAFE HTML TEXT
+       13. PAUSE VIDEO AND MUSIC WHEN HIDDEN
     ===================================== */
 
-    function escapeHTML(value) {
+    document.addEventListener(
+        "visibilitychange",
+        () => {
 
-        return String(value).replace(/[&<>"']/g, (character) => {
+            if (document.hidden) {
 
-            const characters = {
+                if (
+                    childhoodVideo &&
+                    !childhoodVideo.paused
+                ) {
 
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#039;"
+                    childhoodVideo.pause();
 
-            };
+                }
 
-            return characters[character];
+                pauseMusic();
 
-        });
+            }
 
-    }
+        }
+    );
 
 
     /* =====================================
        14. RSVP FORM
+       GOOGLE SHEETS + WHATSAPP
     ===================================== */
 
     if (rsvpForm) {
 
-        rsvpForm.addEventListener("submit", (event) => {
+        rsvpForm.addEventListener(
+            "submit",
+            async (event) => {
 
-            event.preventDefault();
+                event.preventDefault();
 
-            const guestName =
-                document.getElementById("guestName").value.trim();
+                if (!rsvpForm.reportValidity()) {
+                    return;
+                }
 
-            const contactNumber =
-                document.getElementById("contactNumber").value.trim();
+                const submitButton =
+                    rsvpForm.querySelector(
+                        'button[type="submit"]'
+                    );
 
-            const attendance =
-                document.getElementById("attendance").value;
+                const formData =
+                    new FormData(rsvpForm);
 
-            const guestCount =
-                document.getElementById("guestCount").value;
+                const guestName =
+                    (formData.get("guestName") || "").trim();
 
-            const wishes =
-                document.getElementById("wishes").value.trim();
+                const contactNumber =
+                    (formData.get("contactNumber") || "").trim();
+
+                const attendance =
+                    formData.get("attendance") || "";
+
+                const numberOfGuests =
+                    formData.get("numberOfGuests") || "1";
+
+                const wishes =
+                    (formData.get("wishes") || "").trim();
 
 
-            if (!guestName || !contactNumber || !attendance) {
+                // Validate details
+                if (
+                    !guestName ||
+                    !contactNumber ||
+                    !attendance
+                ) {
 
-                alert("Please fill in all the required fields.");
+                    alert("Please complete all required fields.");
 
-                return;
+                    return;
+
+                }
+
+
+                if (!/^[0-9+\s()-]{7,20}$/.test(contactNumber)) {
+
+                    alert("Please enter a valid contact number.");
+
+                    return;
+
+                }
+
+
+                // Disable button during submission
+                if (submitButton) {
+
+                    submitButton.disabled = true;
+
+                    submitButton.textContent = "SUBMITTING...";
+
+                }
+
+
+                // Prepare data for Google Sheets
+                const sheetData = new URLSearchParams();
+
+                sheetData.append("guestName", guestName);
+
+                sheetData.append("contactNumber", contactNumber);
+
+                sheetData.append("attendance", attendance);
+
+                sheetData.append("numberOfGuests", numberOfGuests);
+
+                sheetData.append("wishes", wishes);
+
+
+                // Prepare WhatsApp message
+                const whatsappMessage = [
+                    "*SAKINA & ABBAS - DAWAT-E-BAAT PAKKI RSVP*",
+                    "",
+                    `*Guest Name:* ${guestName}`,
+                    `*Contact Number:* ${contactNumber}`,
+                    `*Attendance:* ${attendance}`,
+                    `*Number of Guests:* ${numberOfGuests}`,
+                    `*Wishes & Duas:* ${wishes || "Not provided"}`
+                ].join("\n");
+
+
+                const whatsappURL =
+                    "https://wa.me/" +
+                    RSVP_WHATSAPP_NUMBER +
+                    "?text=" +
+                    encodeURIComponent(whatsappMessage);
+
+
+                try {
+
+                    /*
+                     * SEND TO GOOGLE SHEETS
+                     *
+                     * no-cors means the browser cannot read
+                     * Google's response. A resolved fetch
+                     * does not independently confirm that
+                     * the spreadsheet row was saved.
+                     */
+
+                    await fetch(RSVP_GOOGLE_SCRIPT_URL, {
+
+                        method: "POST",
+
+                        mode: "no-cors",
+
+                        body: sheetData
+
+                    });
+
+
+                    // Show thank-you confirmation
+                    if (rsvpConfirmation) {
+
+                        rsvpConfirmation.hidden = false;
+
+                    }
+
+
+                    // Hide the form after submission
+                    rsvpForm.style.display = "none";
+
+
+                    // Open WhatsApp with prefilled message
+                    window.location.href = whatsappURL;
+
+
+                } catch (error) {
+
+                    console.error(
+                        "RSVP submission error:",
+                        error
+                    );
+
+                    alert(
+                        "Something went wrong while submitting your RSVP. Please try again."
+                    );
+
+
+                    if (submitButton) {
+
+                        submitButton.disabled = false;
+
+                        submitButton.textContent = "SEND RSVP ✧";
+
+                    }
+
+                }
 
             }
-
-
-            if (rsvpConfirmation) {
-
-                rsvpConfirmation.style.display = "block";
-
-                rsvpConfirmation.innerHTML = `
-                    <h3>Thank You, ${escapeHTML(guestName)}!</h3>
-                    <p>Your RSVP details have been received on this page.</p>
-                    <p>We look forward to celebrating with you!</p>
-                `;
-
-                rsvpConfirmation.scrollIntoView({
-
-                    behavior: "smooth",
-                    block: "nearest"
-
-                });
-
-            }
-
-
-            // Display the RSVP information in the browser console.
-            // This does not send the information to the hosts.
-
-            console.log("RSVP details:", {
-
-                guestName,
-                contactNumber,
-                attendance,
-                guestCount,
-                wishes
-
-            });
-
-
-            rsvpForm.reset();
-
-        });
+        );
 
     }
 
 
     /* =====================================
-       15. PAGE VISIBILITY
+       15. INITIAL PAGE STATE
     ===================================== */
 
-    document.addEventListener("visibilitychange", () => {
+    dots.forEach((dot, index) => {
 
-        if (document.hidden) {
-
-            pauseChildhoodVideo();
-
-            pauseBackgroundMusic();
-
-        } else if (experienceStarted) {
-
-            playChildhoodVideo();
-
-            if (musicRequested) {
-
-                startBackgroundMusic();
-
-            }
-
-        }
+        dot.classList.toggle(
+            "active",
+            index === 0
+        );
 
     });
 
 
-    /* =====================================
-       16. INITIAL SETTINGS
-    ===================================== */
-
-    document.body.classList.add("experience-paused");
-
-    currentPage = 0;
-
-    slides.style.transform =
-        "translate3d(0, 0, 0)";
-
-    updatePageIndicators();
-
-
-    // Do not autoplay the childhood video.
-    if (childhoodVideo) {
-
-        childhoodVideo.pause();
-
-        try {
-
-            childhoodVideo.currentTime = 0;
-
-        } catch (error) {
-
-            console.warn(error);
-
-        }
-
-    }
-
-
-    // Load YouTube in advance without playing music.
-    loadYouTubeAPI();
-
+    console.log(
+        "Sakina & Abbas invitation website loaded successfully."
+    );
 
 })();
