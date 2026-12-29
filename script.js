@@ -2,901 +2,617 @@
 /* =========================================
    SAKINA & ABBAS
    DAWAT-E-BAAT PAKKI
-   COMPLETE UPDATED JAVASCRIPT
-   3-PAGE HORIZONTAL SLIDER
-   PLAY BUTTON + MUSIC + VIDEO
+   COMPLETE WEBSITE JAVASCRIPT
 ========================================= */
 
+(() => {
+    "use strict";
 
-/* =========================================
-   1. ELEMENTS
-========================================= */
+    /* =====================================
+       1. ELEMENTS
+    ===================================== */
 
-const slider = document.getElementById("slider");
-const slides = document.getElementById("slides");
+    const slider = document.getElementById("slider");
+    const slides = document.getElementById("slides");
 
-const openingSwipeHint =
-    document.getElementById("openingSwipeHint");
+    const startOverlay = document.getElementById("soundStartOverlay");
+    const startButton = document.getElementById("startExperienceBtn");
 
-const childhoodVideo =
-    document.getElementById("childhoodVideo");
+    const childhoodVideo = document.getElementById("childhoodVideo");
 
-const soundStartOverlay =
-    document.getElementById("soundStartOverlay");
+    const rsvpForm = document.getElementById("rsvpForm");
+    const rsvpConfirmation = document.getElementById("rsvpConfirmation");
 
-const startExperienceBtn =
-    document.getElementById("startExperienceBtn");
-
-const rsvpForm =
-    document.getElementById("rsvpForm");
-
-const rsvpConfirmation =
-    document.getElementById("rsvpConfirmation");
-
-
-/* =========================================
-   2. PAGE SETTINGS
-========================================= */
-
-const totalPages = 3;
-
-let currentPage = 0;
-let navigationLocked = false;
-
-const SWIPE_THRESHOLD = 45;
-const TRANSITION_DURATION = 750;
-
-
-/* =========================================
-   3. MUSIC SETTINGS
-========================================= */
-
-const YOUTUBE_VIDEO_ID = "vGJTaP6anOU";
-
-let youtubePlayer = null;
-let youtubeReady = false;
-let musicRequested = false;
-let musicLoopTimer = null;
-
-const MUSIC_LOOP_START = 27.73;
-const MUSIC_LOOP_END = 36.56;
-
-
-/* =========================================
-   4. EXPERIENCE START
-========================================= */
-
-let experienceStarted = false;
-
-function startExperience() {
-
-    if (experienceStarted) return;
-
-    experienceStarted = true;
-
-    // Remove the welcome overlay
-
-    if (soundStartOverlay) {
-
-        soundStartOverlay.style.opacity = "0";
-        soundStartOverlay.style.visibility = "hidden";
-        soundStartOverlay.style.pointerEvents = "none";
-
-        setTimeout(function () {
-
-            soundStartOverlay.style.display = "none";
-
-        }, 550);
-
+    if (!slider || !slides) {
+        console.error("Slider or slides element was not found.");
+        return;
     }
 
 
-    // Allow background animations
+    /* =====================================
+       2. PAGE NAVIGATION
+    ===================================== */
 
-    document.body.classList.remove("experience-paused");
-
-
-    // Play childhood video
-
-    if (childhoodVideo) {
-
-        childhoodVideo.muted = false;
-        childhoodVideo.volume = 1;
-
-        const videoPromise = childhoodVideo.play();
-
-        if (videoPromise !== undefined) {
-
-            videoPromise.catch(function (error) {
-
-                console.log("Video playback:", error);
-
-                // Keep the video available with its controls.
-                // Some browsers may require another direct tap
-                // on the video to enable playback.
-
-            });
-
-        }
-
-    }
-
-
-    // Start background music
-
-    musicRequested = true;
-
-    startBackgroundMusic();
-
-
-    // Tell any other website scripts that playback has started
-
-    document.dispatchEvent(
-        new CustomEvent("invitationStarted")
+    const pages = Array.from(
+        slides.querySelectorAll(".page")
     );
 
-}
+    const totalPages = pages.length;
 
+    let currentPage = 0;
 
-// Play button
+    function goToPage(index) {
 
-if (startExperienceBtn) {
+        if (totalPages === 0) return;
 
-    startExperienceBtn.addEventListener(
-        "click",
-        startExperience
-    );
+        currentPage = Math.max(
+            0,
+            Math.min(index, totalPages - 1)
+        );
 
-}
+        const position = currentPage * (100 / totalPages);
 
+        slides.style.transform =
+            `translate3d(-${position}%, 0, 0)`;
 
-/* =========================================
-   5. LOAD YOUTUBE API
-========================================= */
+        updatePageIndicators();
 
-function loadYouTubeAPI() {
-
-    if (window.YT && window.YT.Player) {
-
-        createYouTubePlayer();
-        return;
-
-    }
-
-    if (document.getElementById("youtube-api-script")) {
-        return;
-    }
-
-    const script = document.createElement("script");
-
-    script.id = "youtube-api-script";
-
-    script.src =
-        "https://www.youtube.com/iframe_api";
-
-    document.head.appendChild(script);
-
-}
-
-
-window.onYouTubeIframeAPIReady = function () {
-
-    createYouTubePlayer();
-
-};
-
-
-/* =========================================
-   6. CREATE YOUTUBE PLAYER
-========================================= */
-
-function createYouTubePlayer() {
-
-    if (
-        youtubePlayer ||
-        !window.YT ||
-        !window.YT.Player
-    ) {
-        return;
-    }
-
-    youtubePlayer = new YT.Player("youtube-player", {
-
-        width: "200",
-        height: "200",
-
-        videoId: YOUTUBE_VIDEO_ID,
-
-        playerVars: {
-
-            autoplay: 0,
-            controls: 0,
-            loop: 0,
-            playsinline: 1,
-            rel: 0,
-            modestbranding: 1
-
-        },
-
-        events: {
-
-            onReady: function () {
-
-                youtubeReady = true;
-
-                // Make player accessible to other scripts
-
-                window.musicPlayer = youtubePlayer;
-
-                youtubePlayer.setVolume(70);
-
-                if (musicRequested) {
-
-                    startBackgroundMusic();
-
-                }
-
-            },
-
-            onStateChange: function (event) {
-
-                if (
-                    event.data === YT.PlayerState.ENDED &&
-                    musicRequested
-                ) {
-
-                    youtubePlayer.seekTo(
-                        MUSIC_LOOP_START,
-                        true
-                    );
-
-                    youtubePlayer.playVideo();
-
-                }
-
-            },
-
-            onError: function (event) {
-
-                console.log(
-                    "YouTube music error:",
-                    event.data
-                );
-
+        // Keep each page at the top when navigating.
+        pages.forEach((page, pageIndex) => {
+            if (pageIndex !== currentPage) {
+                page.scrollTop = 0;
             }
+        });
+    }
 
+
+    /* =====================================
+       3. PAGE INDICATORS
+    ===================================== */
+
+    let pageDots = Array.from(
+        document.querySelectorAll(".page-dot")
+    );
+
+    function updatePageIndicators() {
+
+        pageDots.forEach((dot, index) => {
+            dot.classList.toggle(
+                "active",
+                index === currentPage
+            );
+
+            dot.setAttribute(
+                "aria-current",
+                index === currentPage ? "page" : "false"
+            );
+        });
+    }
+
+    pageDots.forEach((dot, index) => {
+        dot.addEventListener("click", () => {
+            goToPage(index);
+        });
+    });
+
+    updatePageIndicators();
+
+
+    /* =====================================
+       4. SWIPE AND MOUSE DRAG
+    ===================================== */
+
+    const SWIPE_THRESHOLD = 35;
+
+    let pointerStartX = 0;
+    let pointerStartY = 0;
+
+    let pointerActive = false;
+    let pointerMoved = false;
+
+    let activePointerId = null;
+
+    function isInteractiveElement(element) {
+
+        return Boolean(
+            element.closest(
+                "a, button, input, textarea, select, label, video, audio"
+            )
+        );
+    }
+
+    slider.addEventListener("pointerdown", (event) => {
+
+        if (event.pointerType === "mouse" && event.button !== 0) {
+            return;
         }
+
+        if (isInteractiveElement(event.target)) {
+            return;
+        }
+
+        pointerStartX = event.clientX;
+        pointerStartY = event.clientY;
+
+        pointerActive = true;
+        pointerMoved = false;
+
+        activePointerId = event.pointerId;
 
     });
 
-}
+    window.addEventListener("pointerup", (event) => {
 
-
-/* =========================================
-   7. START BACKGROUND MUSIC
-========================================= */
-
-function startBackgroundMusic() {
-
-    musicRequested = true;
-
-    if (!youtubeReady || !youtubePlayer) {
-        return;
-    }
-
-    try {
-
-        youtubePlayer.unMute();
-
-        youtubePlayer.setVolume(70);
-
-        // Start from the selected music section
-        // when first played.
-
-        const currentTime =
-            youtubePlayer.getCurrentTime();
+        if (!pointerActive) return;
 
         if (
-            currentTime < MUSIC_LOOP_START ||
-            currentTime >= MUSIC_LOOP_END
-        ) {
-
-            youtubePlayer.seekTo(
-                MUSIC_LOOP_START,
-                true
-            );
-
-        }
-
-        youtubePlayer.playVideo();
-
-
-        // Start music loop checker only once
-
-        if (!musicLoopTimer) {
-
-            musicLoopTimer = setInterval(
-                checkMusicLoop,
-                150
-            );
-
-        }
-
-    } catch (error) {
-
-        console.log("Music playback error:", error);
-
-    }
-
-}
-
-
-/* =========================================
-   8. MUSIC LOOP
-========================================= */
-
-function checkMusicLoop() {
-
-    if (
-        !youtubeReady ||
-        !youtubePlayer ||
-        !musicRequested
-    ) {
-        return;
-    }
-
-    try {
-
-        if (
-            youtubePlayer.getPlayerState() !==
-            YT.PlayerState.PLAYING
+            activePointerId !== null &&
+            event.pointerId !== activePointerId
         ) {
             return;
         }
 
-        const currentTime =
-            youtubePlayer.getCurrentTime();
+        const differenceX = event.clientX - pointerStartX;
+        const differenceY = event.clientY - pointerStartY;
 
-        if (currentTime >= MUSIC_LOOP_END) {
+        pointerActive = false;
+        activePointerId = null;
 
-            youtubePlayer.seekTo(
-                MUSIC_LOOP_START,
-                true
-            );
-
-            youtubePlayer.playVideo();
-
+        // Ignore vertical scrolling gestures.
+        if (Math.abs(differenceY) > Math.abs(differenceX)) {
+            return;
         }
 
-    } catch (error) {
+        if (Math.abs(differenceX) < SWIPE_THRESHOLD) {
+            return;
+        }
 
-        console.log("Music loop error:", error);
+        pointerMoved = true;
 
-    }
+        // Swipe left = next page.
+        if (differenceX < 0) {
+            goToPage(currentPage + 1);
+        }
 
-}
+        // Swipe right = previous page.
+        else {
+            goToPage(currentPage - 1);
+        }
 
+    });
 
-/* =========================================
-   9. CHILDHOOD VIDEO
-========================================= */
+    window.addEventListener("pointercancel", () => {
+        pointerActive = false;
+        activePointerId = null;
+    });
 
-function playChildhoodVideo() {
 
-    if (!childhoodVideo) return;
-
-    // Before the visitor presses the big button,
-    // keep the video muted.
-
-    if (!experienceStarted) {
-
-        childhoodVideo.muted = true;
-
-    }
-
-    const playPromise = childhoodVideo.play();
-
-    if (playPromise !== undefined) {
-
-        playPromise.catch(function () {
-
-            console.log(
-                "Video will start after visitor interaction."
-            );
-
-        });
-
-    }
-
-}
-
-
-/* =========================================
-   10. PAGE NAVIGATION
-========================================= */
-
-function updateSlider() {
-
-    if (!slides) return;
-
-    const translateValue =
-        currentPage * (100 / totalPages);
-
-    slides.style.transform =
-        `translate3d(-${translateValue}%, 0, 0)`;
-
-}
-
-
-function goToPage(pageNumber) {
-
-    if (navigationLocked) return;
-
-    const newPage = Math.max(
-        0,
-        Math.min(totalPages - 1, pageNumber)
-    );
-
-    if (newPage === currentPage) return;
-
-    currentPage = newPage;
-
-    updateSlider();
-
-    navigationLocked = true;
-
-    setTimeout(function () {
-
-        navigationLocked = false;
-
-    }, TRANSITION_DURATION);
-
-}
-
-
-function nextPage() {
-
-    if (currentPage < totalPages - 1) {
-
-        goToPage(currentPage + 1);
-
-    }
-
-}
-
-
-function previousPage() {
-
-    if (currentPage > 0) {
-
-        goToPage(currentPage - 1);
-
-    }
-
-}
-
-
-/* =========================================
-   11. INTERACTIVE ELEMENT CHECK
-========================================= */
-
-function isInteractiveElement(target) {
-
-    if (!target || !target.closest) {
-        return false;
-    }
-
-    return Boolean(
-
-        target.closest(
-            "a, button, input, textarea, select, video, form, label, iframe"
-        )
-
-    );
-
-}
-
-
-/* =========================================
-   12. MOBILE SWIPE + DESKTOP DRAG
-   POINTER EVENTS
-========================================= */
-
-let pointerStartX = 0;
-let pointerStartY = 0;
-
-let pointerActive = false;
-let pointerStartedOnControl = false;
-
-let activePointerId = null;
-
-
-if (slider) {
-
-    slider.addEventListener(
-        "pointerdown",
-        function (event) {
-
-            // Only the main mouse button or one touch pointer
-
-            if (
-                event.pointerType === "mouse" &&
-                event.button !== 0
-            ) {
-                return;
-            }
-
-            if (pointerActive) return;
-
-            pointerStartX = event.clientX;
-            pointerStartY = event.clientY;
-
-            activePointerId = event.pointerId;
-
-            pointerStartedOnControl =
-                isInteractiveElement(event.target);
-
-            pointerActive = true;
-
-        },
-        { passive: true }
-    );
-
-
-    window.addEventListener(
-        "pointerup",
-        function (event) {
-
-            if (!pointerActive) return;
-
-            if (
-                activePointerId !== null &&
-                event.pointerId !== activePointerId
-            ) {
-                return;
-            }
-
-            const differenceX =
-                event.clientX - pointerStartX;
-
-            const differenceY =
-                event.clientY - pointerStartY;
-
-            const startedOnControl =
-                pointerStartedOnControl;
-
-            pointerActive = false;
-            pointerStartedOnControl = false;
-            activePointerId = null;
-
-
-            // Do not navigate when interacting with controls
-
-            if (startedOnControl) return;
-
-
-            // Ignore short movements
-
-            if (
-                Math.abs(differenceX) <
-                SWIPE_THRESHOLD
-            ) {
-                return;
-            }
-
-
-            // Ignore vertical movement
-
-            if (
-                Math.abs(differenceX) <=
-                Math.abs(differenceY)
-            ) {
-                return;
-            }
-
-
-            // Swipe left = next page
-
-            if (differenceX < 0) {
-
-                nextPage();
-
-            }
-
-            // Swipe right = previous page
-
-            else {
-
-                previousPage();
-
-            }
-
-        },
-        { passive: true }
-    );
-
-
-    window.addEventListener(
-        "pointercancel",
-        function () {
-
-            pointerActive = false;
-
-            pointerStartedOnControl = false;
-
-            activePointerId = null;
-
-        },
-        { passive: true }
-    );
-
-}
-
-
-/* =========================================
-   13. TRACKPAD NAVIGATION
-========================================= */
-
-let lastWheelNavigation = 0;
-
-if (slider) {
+    /* =====================================
+       5. TRACKPAD HORIZONTAL SCROLL
+    ===================================== */
 
     slider.addEventListener(
         "wheel",
-        function (event) {
+        (event) => {
 
-            if (isInteractiveElement(event.target)) {
-                return;
-            }
-
-            const horizontalMovement =
-                Math.abs(event.deltaX);
-
-            const verticalMovement =
-                Math.abs(event.deltaY);
-
-
-            // Only use horizontal trackpad movement
-
-            if (
-                horizontalMovement <= verticalMovement ||
-                horizontalMovement < 15
-            ) {
+            // Only use horizontal wheel movement.
+            if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) {
                 return;
             }
 
             event.preventDefault();
 
-            const now = Date.now();
-
-            if (now - lastWheelNavigation < 800) {
-                return;
-            }
-
-            lastWheelNavigation = now;
-
-            if (event.deltaX > 0) {
-
-                nextPage();
-
-            } else {
-
-                previousPage();
-
+            if (event.deltaX > 15) {
+                goToPage(currentPage + 1);
+            } else if (event.deltaX < -15) {
+                goToPage(currentPage - 1);
             }
 
         },
         { passive: false }
     );
 
-}
 
+    /* =====================================
+       6. KEYBOARD NAVIGATION
+    ===================================== */
 
-/* =========================================
-   14. KEYBOARD NAVIGATION
-========================================= */
+    document.addEventListener("keydown", (event) => {
 
-document.addEventListener(
-    "keydown",
-    function (event) {
+        const active = document.activeElement;
 
-        if (isInteractiveElement(event.target)) {
+        if (
+            active &&
+            ["INPUT", "TEXTAREA", "SELECT"].includes(active.tagName)
+        ) {
             return;
         }
 
-        if (event.key === "ArrowRight") {
-
-            event.preventDefault();
-
-            nextPage();
-
-        }
-
         if (event.key === "ArrowLeft") {
+            goToPage(currentPage - 1);
+        }
 
-            event.preventDefault();
+        if (event.key === "ArrowRight") {
+            goToPage(currentPage + 1);
+        }
 
-            previousPage();
+    });
+
+
+    /* =====================================
+       7. CHILDHOOD VIDEO
+    ===================================== */
+
+    function playChildhoodVideo() {
+
+        if (!childhoodVideo) return;
+
+        childhoodVideo.muted = true;
+
+        const playPromise = childhoodVideo.play();
+
+        if (playPromise !== undefined) {
+            playPromise.catch((error) => {
+                console.warn(
+                    "Childhood video could not start:",
+                    error
+                );
+            });
+        }
+    }
+
+
+    /* =====================================
+       8. BACKGROUND MUSIC - YOUTUBE
+    ===================================== */
+
+    const YOUTUBE_VIDEO_ID = "LJRA8UrlqCM";
+
+    const MUSIC_START = 27.73;
+    const MUSIC_END = 36.56;
+
+    let musicPlayer = null;
+    let youtubeAPIReady = false;
+    let musicRequested = false;
+    let musicLoopInterval = null;
+
+    window.musicPlayer = null;
+
+    function loadYouTubeAPI() {
+
+        if (
+            document.querySelector(
+                'script[src="https://www.youtube.com/iframe_api"]'
+            )
+        ) {
+            return;
+        }
+
+        const tag = document.createElement("script");
+
+        tag.src = "https://www.youtube.com/iframe_api";
+
+        const firstScript = document.getElementsByTagName("script")[0];
+
+        firstScript.parentNode.insertBefore(tag, firstScript);
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+
+        youtubeAPIReady = true;
+
+        createMusicPlayer();
+    };
+
+    function createMusicPlayer() {
+
+        if (!youtubeAPIReady) return;
+
+        if (musicPlayer) return;
+
+        const playerContainer = document.getElementById("youtube-player");
+
+        if (!playerContainer) {
+            console.error("YouTube player container was not found.");
+            return;
+        }
+
+        musicPlayer = new YT.Player("youtube-player", {
+
+            height: "1",
+            width: "1",
+
+            videoId: YOUTUBE_VIDEO_ID,
+
+            playerVars: {
+                autoplay: 0,
+                controls: 0,
+                disablekb: 1,
+                fs: 0,
+                modestbranding: 1,
+                playsinline: 1,
+                rel: 0,
+                loop: 1,
+                playlist: YOUTUBE_VIDEO_ID
+            },
+
+            events: {
+
+                onReady: function (event) {
+
+                    window.musicPlayer = event.target;
+
+                    event.target.setVolume(70);
+
+                    if (musicRequested) {
+                        startBackgroundMusic();
+                    }
+                },
+
+                onStateChange: function (event) {
+
+                    if (
+                        event.data === YT.PlayerState.ENDED &&
+                        musicRequested
+                    ) {
+                        startBackgroundMusic();
+                    }
+                },
+
+                onError: function (event) {
+                    console.error(
+                        "YouTube music error:",
+                        event.data
+                    );
+                }
+
+            }
+
+        });
+    }
+
+    function startMusicLoop() {
+
+        if (musicLoopInterval) {
+            clearInterval(musicLoopInterval);
+        }
+
+        musicLoopInterval = setInterval(() => {
+
+            if (!musicPlayer || !musicRequested) return;
+
+            try {
+
+                const currentTime = musicPlayer.getCurrentTime();
+
+                if (currentTime >= MUSIC_END) {
+                    musicPlayer.seekTo(MUSIC_START, true);
+                    musicPlayer.playVideo();
+                }
+
+            } catch (error) {
+                console.warn("Music loop error:", error);
+            }
+
+        }, 250);
+    }
+
+    function startBackgroundMusic() {
+
+        if (!musicPlayer) {
+            musicRequested = true;
+            return;
+        }
+
+        try {
+
+            musicRequested = true;
+
+            musicPlayer.setVolume(70);
+
+            musicPlayer.seekTo(MUSIC_START, true);
+
+            musicPlayer.playVideo();
+
+            startMusicLoop();
+
+        } catch (error) {
+
+            console.warn(
+                "Background music could not start:",
+                error
+            );
 
         }
+    }
+
+
+    /* =====================================
+       9. START EXPERIENCE BUTTON
+    ===================================== */
+
+    let experienceStarted = false;
+
+    function startExperience() {
+
+        if (experienceStarted) return;
+
+        experienceStarted = true;
+
+        // Start video after the visitor's click.
+        playChildhoodVideo();
+
+        // Start background music.
+        musicRequested = true;
+
+        if (musicPlayer) {
+            startBackgroundMusic();
+        }
+
+        // Hide the opening overlay.
+        if (startOverlay) {
+
+            startOverlay.classList.add("hidden");
+
+            setTimeout(() => {
+                startOverlay.style.display = "none";
+            }, 650);
+
+        }
+
+        // Allow page transitions and background animations.
+        document.body.classList.remove("experience-paused");
 
     }
-);
+
+    if (startButton) {
+
+        startButton.addEventListener(
+            "click",
+            startExperience
+        );
+
+    }
 
 
-/* =========================================
-   15. RSVP FORM
-========================================= */
+    /* =====================================
+       10. RSVP FORM
+    ===================================== */
 
-if (rsvpForm) {
+    if (rsvpForm) {
 
-    rsvpForm.addEventListener(
-        "submit",
-        function (event) {
+        rsvpForm.addEventListener("submit", (event) => {
 
             event.preventDefault();
 
             const guestName =
-                document.getElementById("guestName")
-                    ?.value.trim() || "";
+                document.getElementById("guestName")?.value.trim() || "";
 
             const contactNumber =
-                document.getElementById("contactNumber")
-                    ?.value.trim() || "";
+                document.getElementById("contactNumber")?.value.trim() || "";
 
             const attendance =
-                document.getElementById("attendance")
-                    ?.value || "";
+                document.getElementById("attendance")?.value || "";
 
             const guestCount =
-                document.getElementById("guestCount")
-                    ?.value || "";
+                document.getElementById("guestCount")?.value || "";
 
             const wishes =
-                document.getElementById("wishes")
-                    ?.value.trim() || "";
+                document.getElementById("wishes")?.value.trim() || "";
 
+            if (!guestName || !contactNumber || !attendance) {
 
-            const response = {
+                alert("Please fill in all the required fields.");
 
-                name: guestName,
-
-                contact: contactNumber,
-
-                attendance: attendance,
-
-                guests: guestCount,
-
-                wishes: wishes
-
-            };
-
-
-            console.log(
-                "RSVP Response:",
-                response
-            );
-
+                return;
+            }
 
             if (rsvpConfirmation) {
 
-                rsvpConfirmation.textContent =
-                    `Thank you, ${guestName}! Your RSVP details have been entered.`;
+                rsvpConfirmation.style.display = "block";
 
-                rsvpConfirmation.classList.add("show");
+                rsvpConfirmation.innerHTML = `
+                    <h3>Thank You, ${escapeHTML(guestName)}!</h3>
+                    <p>Your RSVP details have been received on this page.</p>
+                    <p>We look forward to celebrating with you!</p>
+                `;
+
+                rsvpConfirmation.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
 
             }
+
+            // This currently displays an on-page confirmation.
+            // It does not send or save the RSVP to a database.
+
+            console.log("RSVP details:", {
+                guestName,
+                contactNumber,
+                attendance,
+                guestCount,
+                wishes
+            });
 
             rsvpForm.reset();
 
-        }
-    );
+        });
 
-}
+    }
 
 
-/* =========================================
-   16. VIDEO EVENTS
-========================================= */
+    /* =====================================
+       11. SAFE TEXT DISPLAY
+    ===================================== */
 
-if (childhoodVideo) {
+    function escapeHTML(value) {
 
-    childhoodVideo.addEventListener(
-        "ended",
-        function () {
+        return String(value).replace(/[&<>"']/g, (character) => {
 
-            if (videoCaption) {
+            const characters = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            };
 
-                videoCaption.textContent =
-                    "And now, a beautiful new chapter begins...";
+            return characters[character];
 
+        });
+
+    }
+
+
+    /* =====================================
+       12. PAGE VISIBILITY
+    ===================================== */
+
+    document.addEventListener("visibilitychange", () => {
+
+        if (document.hidden) {
+
+            if (childhoodVideo && !childhoodVideo.paused) {
+                childhoodVideo.pause();
+            }
+
+            if (musicPlayer && musicRequested) {
+                try {
+                    musicPlayer.pauseVideo();
+                } catch (error) {
+                    console.warn(error);
+                }
+            }
+
+        } else if (experienceStarted) {
+
+            playChildhoodVideo();
+
+            if (musicPlayer && musicRequested) {
+                startBackgroundMusic();
             }
 
         }
-    );
 
-}
-
-
-/* =========================================
-   17. INITIALIZE WEBSITE
-========================================= */
-
-function initializeWebsite() {
-
-    currentPage = 0;
-
-    navigationLocked = false;
-
-    experienceStarted = false;
-
-    document.body.classList.add(
-        "experience-paused"
-    );
+    });
 
 
-    // Start at first page
+    /* =====================================
+       13. INITIAL SETTINGS
+    ===================================== */
 
-    updateSlider();
+    document.body.classList.add("experience-paused");
 
+    goToPage(0);
 
-    // Prepare childhood video
-
+    // Do not autoplay the childhood video.
     if (childhoodVideo) {
-
-        childhoodVideo.muted = true;
-
-        childhoodVideo.loop = true;
-
-        playChildhoodVideo();
-
+        childhoodVideo.pause();
+        childhoodVideo.currentTime = 0;
     }
 
-
-    // Load YouTube player in advance.
-    // Music will wait for the visitor's play-button tap.
-
+    // Load the music player in advance, but do not play it.
     loadYouTubeAPI();
 
-
-    // Make sure opening overlay is visible
-
-    if (soundStartOverlay) {
-
-        soundStartOverlay.style.display = "flex";
-
-        soundStartOverlay.style.opacity = "1";
-
-        soundStartOverlay.style.visibility = "visible";
-
-        soundStartOverlay.style.pointerEvents = "auto";
-
-    }
-
-
-    if (openingSwipeHint) {
-
-        openingSwipeHint.classList.add("visible");
-
-    }
-
-}
-
-
-if (document.readyState === "loading") {
-
-    document.addEventListener(
-        "DOMContentLoaded",
-        initializeWebsite
-    );
-
-} else {
-
-    initializeWebsite();
-
-}
-
-
-/* =========================================
-   END OF SCRIPT
-========================================= */
+})();
