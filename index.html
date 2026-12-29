@@ -12,32 +12,30 @@
 
     <title>Sakina & Abbas | Dawat-e-Baat Pakki</title>
 
-    <!-- STYLESHEET -->
-    <link rel="stylesheet" href="./style.css?v=2">
-
-    <!-- FONT PRECONNECT -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- FLORAL BACKGROUND -->
+    <!-- =====================================
+         FLORAL SILVER BACKGROUND
+    ====================================== -->
 
     <div class="sparkle-background"></div>
 
 
-    <!-- MAIN HORIZONTAL SLIDER -->
+    <!-- =====================================
+         MAIN THREE-PAGE SLIDER
+    ====================================== -->
 
     <main class="slider" id="slider">
 
         <div class="slides" id="slides">
 
 
-            <!-- =================================
-                 PAGE 1 - OPENING INVITATION
-            ================================== -->
+            <!-- =====================================
+                 PAGE 1 - VIDEO INVITATION
+            ====================================== -->
 
             <section class="slide opening-page" id="openingPage">
 
@@ -51,94 +49,44 @@
                         A Beautiful Beginning
                     </h1>
 
-                    <h2 class="opening-heading">
-                        Sakina & Abbas
-                    </h2>
+                    <p class="opening-subheading">
+                        Celebrating the happiness of Sakina & Abbas
+                    </p>
 
 
-                    <!-- ENVELOPE AND INVITATION GATE -->
+                    <!-- VIDEO DISPLAY -->
 
-                    <div class="invitation-gate" id="invitationGate">
+                    <div class="video-reveal-card">
 
+                        <div class="video-decorative-border">
 
-                        <!-- MEMORY CARD -->
+                            <h2 class="memory-heading">
+                                A Little Memory, A Beautiful Beginning
+                            </h2>
 
-                        <div class="memory-card" id="memoryCard">
+                            <div class="video-frame">
 
-                            <div class="memory-card-inner">
+                                <video
+                                    id="childhoodVideo"
+                                    autoplay
+                                    muted
+                                    loop
+                                    playsinline
+                                    controls
+                                    preload="auto">
 
-                                <h2 class="memory-card-names">
-                                    Sakina & Abbas
-                                </h2>
+                                    <source
+                                        src="./sakinaabbasnew.mp4"
+                                        type="video/mp4">
 
+                                    Your browser does not support video playback.
 
-                                <!-- CHILDHOOD VIDEO -->
-
-                                <div class="video-frame">
-
-                                    <video
-                                        id="childhoodVideo"
-                                        playsinline
-                                        preload="auto"
-                                        controls
-                                    >
-
-                                        <source
-                                            src="./Sakina-Abbas-Childhood-Animation.mp4"
-                                            type="video/mp4"
-                                        >
-
-                                        Your browser does not support HTML video.
-
-                                    </video>
-
-                                </div>
-
-
-                                <p class="video-caption" id="videoCaption">
-                                    A glimpse of beautiful memories
-                                </p>
+                                </video>
 
                             </div>
 
-                        </div>
-
-
-                        <!-- ENVELOPE -->
-
-                        <div class="envelope" id="envelope">
-
-                            <div class="envelope-back"></div>
-
-                            <div class="envelope-left"></div>
-
-                            <div class="envelope-right"></div>
-
-                            <div class="envelope-bottom"></div>
-
-                            <div class="envelope-front"></div>
-
-                            <div class="envelope-flap"></div>
-
-                        </div>
-
-
-                        <!-- PULL ROPE -->
-
-                        <div class="rope-area" id="ropeArea">
-
-                            <div class="rope-line" id="ropeLine"></div>
-
-                            <button
-                                type="button"
-                                id="pullRope"
-                                aria-label="Pull the rope to open the invitation"
-                            >
-                                ✧
-                            </button>
-
-                            <p id="ropeInstruction">
-                                PULL TO OPEN YOUR INVITATION
+                            <p class="video-caption">
+                                Every beautiful journey begins with a special moment.
                             </p>
 
                         </div>
@@ -146,10 +94,8 @@
                     </div>
 
 
-                    <!-- SWIPE INSTRUCTION -->
-
                     <p id="openingSwipeHint">
-                        SWIPE LEFT TO CONTINUE
+                        SWIPE LEFT TO EXPLORE THE INVITATION
                     </p>
 
                 </div>
@@ -158,75 +104,81 @@
 
 
 
-            <!-- =================================
+            <!-- =====================================
                  PAGE 2 - INVITATION DETAILS
-            ================================== -->
+            ====================================== -->
 
-            <section class="slide invitation-page" id="detailsPage">
+            <section class="slide invitation-page" id="invitationPage">
 
                 <div class="invitation-card">
 
-                    <p class="bismillah" dir="rtl">
+                    <p class="bismillah">
                         بسم الله الرحمن الرحيم
                     </p>
 
+
                     <p class="religious-line">
-                        Under the Saya of Panjetan Pak
-                        <br>
-                        & Duas of Dai al-Mutlaq (T.U.S.)
+                        Under the Saya of Panjetan Pak & Duas of Dai al-Mutlaq (T.U.S.)
                     </p>
 
+
                     <p class="family-line">
-                        THE AHMED's WARMLY INVITE YOU TO
+                        THE AHMED'S WARMLY INVITE YOU TO
                     </p>
+
 
                     <h1 class="couple-names">
                         Sakina
-                        <br>
-                        &
-                        <br>
+                        <span>&</span>
                         Abbas
                     </h1>
+
 
                     <h2 class="event-title">
                         DAWAT-E-BAAT PAKKI
                     </h2>
 
 
-                    <!-- EVENT INFORMATION -->
+                    <!-- DATE | TIME | VENUE -->
 
                     <div class="event-info-row">
+
 
                         <div class="event-info-item">
 
                             <span>DATE</span>
 
                             <p>
-                                17th January 2027
+                                17th January<br>
+                                2027
                             </p>
 
                         </div>
+
 
                         <div class="event-info-item">
 
                             <span>TIME</span>
 
                             <p>
-                                7:30 PM onwards
+                                7:30 PM<br>
+                                Onwards
                             </p>
 
                         </div>
+
 
                         <div class="event-info-item">
 
                             <span>VENUE</span>
 
                             <p>
-                                Shambhala Resort,
-                                Bhopal
+                                Shambhala<br>
+                                Resort, Bhopal
                             </p>
 
                         </div>
+
 
                     </div>
 
@@ -234,20 +186,20 @@
                     <!-- GOOGLE MAPS -->
 
                     <a
-                        class="map-link"
                         href="https://maps.app.goo.gl/D11fhfDGgMqX3Abf6"
                         target="_blank"
                         rel="noopener noreferrer"
-                    >
-                        ✧ VIEW LOCATION
+                        class="map-link">
+
+                        View Location
+
                     </a>
 
 
-                    <!-- FAMILY FOOTER -->
-
                     <p class="invitation-footer">
-                        With love,
-                        <br>
+                        Do join us for the celebration and shower the couple with your duas.
+                        <br><br>
+                        With love,<br>
                         The Ahmed Family
                     </p>
 
@@ -257,20 +209,20 @@
 
 
 
-            <!-- =================================
+            <!-- =====================================
                  PAGE 3 - RSVP
-            ================================== -->
+            ====================================== -->
 
             <section class="slide rsvp-page" id="rsvpPage">
 
                 <div class="rsvp-card">
 
-                    <h1 class="rsvp-heading">
+                    <h2 class="rsvp-heading">
                         RSVP
-                    </h1>
+                    </h2>
 
                     <p class="rsvp-subheading">
-                        We would be delighted to have you with us.
+                        Kindly let us know if you will be joining us.
                     </p>
 
 
@@ -278,38 +230,58 @@
 
                     <form id="rsvpForm">
 
+
+                        <!-- GUEST NAME -->
+
                         <label for="guestName">
+
                             Your Name
 
                             <input
                                 type="text"
                                 id="guestName"
                                 name="guestName"
-                                placeholder="Enter your name"
-                                required
-                            >
+                                placeholder="Enter your full name"
+                                required>
 
                         </label>
 
 
+                        <!-- CONTACT NUMBER -->
+
+                        <label for="contactNumber">
+
+                            Contact Number
+
+                            <input
+                                type="tel"
+                                id="contactNumber"
+                                name="contactNumber"
+                                placeholder="Enter your contact number">
+
+                        </label>
+
+
+                        <!-- ATTENDANCE -->
+
                         <label for="attendance">
+
                             Will you be joining us?
 
                             <select
                                 id="attendance"
                                 name="attendance"
-                                required
-                            >
+                                required>
 
-                                <option value="">
+                                <option value="" disabled selected>
                                     Select your response
                                 </option>
 
-                                <option value="Yes">
+                                <option value="Joyfully Accept">
                                     Joyfully Accept
                                 </option>
 
-                                <option value="No">
+                                <option value="Regretfully Decline">
                                     Regretfully Decline
                                 </option>
 
@@ -318,51 +290,71 @@
                         </label>
 
 
-                        <label for="guestCount">
+                        <!-- NUMBER OF GUESTS -->
+
+                        <label for="numberOfGuests">
+
                             Number of Guests
 
-                            <input
-                                type="number"
-                                id="guestCount"
-                                name="guestCount"
-                                min="1"
-                                max="20"
-                                value="1"
-                                required
-                            >
+                            <select
+                                id="numberOfGuests"
+                                name="numberOfGuests">
+
+                                <option value="1">1 Guest</option>
+                                <option value="2">2 Guests</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4">4 Guests</option>
+                                <option value="5">5 Guests</option>
+                                <option value="6">6 Guests</option>
+                                <option value="7">7 Guests</option>
+                                <option value="8">8 Guests</option>
+                                <option value="9">9 Guests</option>
+                                <option value="10">10 Guests</option>
+
+                            </select>
 
                         </label>
 
 
+                        <!-- MESSAGE -->
+
                         <label for="guestMessage">
-                            A Message for the Couple (Optional)
+
+                            Your Wishes & Duas
 
                             <textarea
                                 id="guestMessage"
                                 name="guestMessage"
-                                placeholder="Write your wishes..."
-                            ></textarea>
+                                placeholder="Write your wishes and duas here..."></textarea>
 
                         </label>
 
 
+                        <!-- SUBMIT -->
+
                         <button type="submit">
-                            SEND RESPONSE
+                            Submit RSVP
                         </button>
+
 
                     </form>
 
 
-                    <!-- CONFIRMATION -->
+                    <!-- CONFIRMATION MESSAGE -->
 
-                    <div
-                        id="rsvpConfirmation"
-                        aria-live="polite"
-                    >
+                    <div id="rsvpConfirmation">
 
-                        Thank you for your response!
+                        <h3>
+                            Thank You!
+                        </h3>
+
+                        <p>
+                            Your response means a lot to us.
+                            We look forward to celebrating together!
+                        </p>
 
                     </div>
+
 
                 </div>
 
@@ -374,14 +366,18 @@
     </main>
 
 
-    <!-- YOUTUBE MUSIC PLAYER -->
+    <!-- =====================================
+         YOUTUBE BACKGROUND MUSIC
+    ====================================== -->
 
     <div id="youtube-player"></div>
 
 
-    <!-- JAVASCRIPT -->
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
 
-    <script src="./script.js"></script>
+    <script src="script.js"></script>
 
 </body>
 
