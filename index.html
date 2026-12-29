@@ -13,15 +13,23 @@
 
     <title>Sakina & Abbas | Dawat-e-Baat Pakki</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body class="experience-paused">
 
     <!-- BACKGROUND -->
-    <div class="sparkle-background"></div>
+    <div class="sparkle-background" aria-hidden="true"></div>
 
-    <!-- PLAY TO START OVERLAY -->
+
+    <!-- START EXPERIENCE OVERLAY -->
     <div id="soundStartOverlay" class="sound-start-overlay">
 
         <div class="sound-start-content">
@@ -30,14 +38,13 @@
                 A LITTLE SURPRISE AWAITS...
             </p>
 
-            <h1>
-                Play to see the cutest video
-            </h1>
+            <h1>Play to see the cutest video</h1>
 
             <button
                 id="startExperienceBtn"
                 class="big-play-button"
-                aria-label="Play video and turn on sound">
+                type="button"
+                aria-label="Play video and start the invitation">
 
                 <span>▶</span>
 
@@ -52,15 +59,15 @@
     </div>
 
 
-    <!-- MAIN SLIDER -->
+    <!-- MAIN HORIZONTAL SLIDER -->
     <main class="slider" id="slider">
 
         <div class="slides" id="slides">
 
 
-            <!-- =====================================
-                 PAGE 1 - OPENING VIDEO
-            ====================================== -->
+            <!-- =================================
+                 PAGE 1: OPENING
+            ================================== -->
 
             <section class="page opening-page" id="openingPage">
 
@@ -80,8 +87,6 @@
                     </p>
 
 
-                    <!-- VIDEO CARD -->
-
                     <div class="video-reveal-card">
 
                         <div class="video-decorative-border">
@@ -98,7 +103,7 @@
                                     loop
                                     playsinline
                                     controls
-                                    preload="auto">
+                                    preload="metadata">
 
                                     <source
                                         src="./sakinaabbasnew.mp4"
@@ -120,8 +125,10 @@
                         and memories to cherish forever.
                     </p>
 
+
                     <p class="opening-swipe-hint" id="openingSwipeHint">
                         SWIPE LEFT TO EXPLORE THE INVITATION
+                        <span>←</span>
                     </p>
 
                 </div>
@@ -130,9 +137,9 @@
 
 
 
-            <!-- =====================================
-                 PAGE 2 - INVITATION DETAILS
-            ====================================== -->
+            <!-- =================================
+                 PAGE 2: INVITATION DETAILS
+            ================================== -->
 
             <section class="page details-page" id="detailsPage">
 
@@ -144,10 +151,12 @@
                             بسم الله الرحمن الرحيم
                         </p>
 
+
                         <p class="religious-line">
-                            Under the Saya of Panjetan Pak
-                            & Duas of Dai al-Mutlaq (T.U.S.)
+                            Under the Saya of Panjetan Pak &
+                            Duas of Dai al-Mutlaq (T.U.S.)
                         </p>
+
 
                         <p class="family-invitation">
                             THE AHMED'S WARMLY INVITE YOU TO
@@ -169,12 +178,11 @@
                             DAWAT-E-BAAT PAKKI
                         </p>
 
+
                         <div class="ornamental-divider">
                             ❧ ❧ ❧
                         </div>
 
-
-                        <!-- EVENT DETAILS -->
 
                         <div class="event-info-row">
 
@@ -225,15 +233,15 @@
                         </div>
 
 
-                        <!-- GOOGLE MAPS -->
-
                         <a
                             class="location-link"
                             href="https://maps.app.goo.gl/D11fhfDGgMqX3Abf6"
                             target="_blank"
                             rel="noopener noreferrer">
 
-                            <span>VIEW LOCATION ON GOOGLE MAPS</span>
+                            <span>
+                                VIEW LOCATION ON GOOGLE MAPS
+                            </span>
 
                         </a>
 
@@ -244,9 +252,10 @@
 
 
                         <p class="invitation-footer">
-                            Do join us for the celebration and
-                            shower the couple with your duas.
+                            Do join us for the celebration and shower
+                            the couple with your duas.
                         </p>
+
 
                         <p class="family-footer">
                             With love,<br>
@@ -261,9 +270,9 @@
 
 
 
-            <!-- =====================================
-                 PAGE 3 - RSVP
-            ====================================== -->
+            <!-- =================================
+                 PAGE 3: RSVP
+            ================================== -->
 
             <section class="page rsvp-page" id="rsvpPage">
 
@@ -275,9 +284,11 @@
                             WE WOULD LOVE TO HAVE YOU
                         </p>
 
+
                         <h1 class="rsvp-title">
                             RSVP
                         </h1>
+
 
                         <p class="rsvp-subtitle">
                             Kindly let us know if you can join us
@@ -286,8 +297,6 @@
 
 
                         <form id="rsvpForm">
-
-                            <!-- GUEST NAME -->
 
                             <div class="form-group">
 
@@ -300,12 +309,11 @@
                                     id="guestName"
                                     name="guestName"
                                     placeholder="Enter your name"
+                                    autocomplete="name"
                                     required>
 
                             </div>
 
-
-                            <!-- CONTACT NUMBER -->
 
                             <div class="form-group">
 
@@ -318,12 +326,11 @@
                                     id="contactNumber"
                                     name="contactNumber"
                                     placeholder="Enter your contact number"
+                                    autocomplete="tel"
                                     required>
 
                             </div>
 
-
-                            <!-- ATTENDANCE -->
 
                             <div class="form-group">
 
@@ -353,8 +360,6 @@
                             </div>
 
 
-                            <!-- NUMBER OF GUESTS -->
-
                             <div class="form-group">
 
                                 <label for="guestCount">
@@ -371,8 +376,6 @@
 
                             </div>
 
-
-                            <!-- WISHES -->
 
                             <div class="form-group">
 
@@ -404,7 +407,6 @@
                             id="rsvpConfirmation"
                             class="rsvp-confirmation"
                             aria-live="polite">
-
                         </div>
 
 
@@ -425,120 +427,14 @@
 
 
     <!-- HIDDEN YOUTUBE MUSIC PLAYER -->
-
     <div
         id="youtube-player"
-        aria-hidden="true"
-        style="position: fixed; width: 1px; height: 1px; opacity: 0; pointer-events: none; overflow: hidden;">
-
+        aria-hidden="true">
     </div>
 
 
-    <!-- START EXPERIENCE AND ENABLE SOUND -->
-
-    <script>
-
-        let experienceStarted = false;
-
-        const startButton =
-            document.getElementById("startExperienceBtn");
-
-        const startOverlay =
-            document.getElementById("soundStartOverlay");
-
-        const childhoodVideo =
-            document.getElementById("childhoodVideo");
-
-
-        startButton.addEventListener("click", function () {
-
-            if (experienceStarted) return;
-
-            experienceStarted = true;
-
-            // Remove the opening overlay
-
-            startOverlay.style.opacity = "0";
-            startOverlay.style.transition = "opacity 0.5s ease";
-
-            setTimeout(function () {
-
-                startOverlay.style.display = "none";
-
-            }, 500);
-
-
-            // Enable website animations
-
-            document.body.classList.remove("experience-paused");
-
-
-            // Play childhood video with sound
-
-            childhoodVideo.muted = false;
-
-            childhoodVideo.volume = 1;
-
-            const videoPromise = childhoodVideo.play();
-
-            if (videoPromise !== undefined) {
-
-                videoPromise.catch(function () {
-
-                    childhoodVideo.muted = true;
-                    childhoodVideo.play();
-
-                });
-
-            }
-
-
-            // Start YouTube background music if player is ready
-
-            if (window.musicPlayer &&
-                typeof window.musicPlayer.playVideo === "function") {
-
-                window.musicPlayer.unMute();
-
-                window.musicPlayer.setVolume(55);
-
-                window.musicPlayer.playVideo();
-
-            }
-
-
-            // Notify the existing script
-
-            document.dispatchEvent(
-                new CustomEvent("invitationStarted")
-            );
-
-        });
-
-
-        // Pause the video if the page is not visible
-
-        document.addEventListener("visibilitychange", function () {
-
-            if (document.hidden && experienceStarted) {
-
-                childhoodVideo.pause();
-
-            } else if (experienceStarted) {
-
-                childhoodVideo.play().catch(function () {});
-
-            }
-
-        });
-
-    </script>
-
-
-    <!-- EXISTING WEBSITE JAVASCRIPT -->
-
+    <!-- MAIN JAVASCRIPT -->
     <script src="script.js"></script>
 
 </body>
-
 </html>
