@@ -1,14 +1,10 @@
-
 /* =========================================
    SAKINA & ABBAS
    DAWAT-E-BAAT PAKKI
-   SILVER WHITE GLITTERY GYPSY FLOWERS THEME
+   SILVER • WHITE • GLITTERY GYPSY FLOWERS
 ========================================= */
 
-
-/* =========================================
-   1. GENERAL SETTINGS
-========================================= */
+/* 1. RESET */
 
 * {
     margin: 0;
@@ -20,24 +16,138 @@ html {
     width: 100%;
     height: 100%;
     scroll-behavior: smooth;
+    touch-action: pan-y;
 }
 
 body {
     width: 100%;
-    min-height: 100vh;
+    min-height: 100%;
     overflow: hidden;
     font-family: "Cormorant Garamond", Georgia, serif;
     color: #55545a;
+    background: #f5f4f5;
+    touch-action: pan-y;
+}
 
-    background-color: #f7f7f7;
-    background-image: url("./silver-gypsy-flowers.webp.png");
-    background-size: cover;
+/* 2. FIXED FLORAL BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-image:
+        url("./silver-gypsy-flowers.webp.png");
     background-position: center center;
+    background-size: cover;
     background-repeat: no-repeat;
-    background-attachment: fixed;
+    pointer-events: none;
+}
+
+/* Silver glitter overlay */
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,.95) 1px, transparent 2px),
+        radial-gradient(circle, rgba(220,220,225,.8) 1px, transparent 2px),
+        radial-gradient(circle, rgba(255,255,255,.7) 1.5px, transparent 3px);
+
+    background-size:
+        110px 110px,
+        160px 160px,
+        220px 220px;
+
+    background-position:
+        0 0,
+        45px 70px,
+        90px 30px;
+
+    animation: glitterDrift 18s linear infinite;
+}
+
+@keyframes glitterDrift {
+    from {
+        background-position:
+            0 0,
+            45px 70px,
+            90px 30px;
+    }
+
+    to {
+        background-position:
+            110px 220px,
+            205px 230px,
+            310px 250px;
+    }
+}
+
+/* 3. MAIN SLIDER */
+
+#slider {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    touch-action: pan-y;
+}
+
+#slides {
+    display: flex;
+    width: 300%;
+    height: 100%;
+    transform: translate3d(0, 0, 0);
+    transition: transform 1s cubic-bezier(.22, .75, .25, 1);
+    will-change: transform;
+    touch-action: pan-y;
+}
+
+.page {
+    position: relative;
+    flex: 0 0 33.333333%;
+    width: 33.333333%;
+    height: 100%;
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    touch-action: pan-y;
+
+    padding: 35px 22px;
+}
+
+/* 4. GENERAL TYPOGRAPHY */
+
+.opening-small-text,
+.rsvp-small-heading {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: #85848a;
+}
+
+.opening-title,
+.rsvp-title {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 500;
+    color: #55545a;
 }
 
 button,
+a,
 input,
 textarea,
 select {
@@ -48,423 +158,117 @@ button {
     cursor: pointer;
 }
 
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-
-/* =========================================
-   2. BACKGROUND IMAGE
-========================================= */
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: -100%;
-    width: 300%;
-    height: 300%;
-    z-index: 20;
-    pointer-events: none;
-
-    background-image:
-        radial-gradient(2px 2px at 10% 20%, #ffffff 99%, transparent),
-        radial-gradient(2px 2px at 30% 60%, #ffffff 99%, transparent),
-        radial-gradient(3px 3px at 50% 30%, #dedede 99%, transparent),
-        radial-gradient(2px 2px at 70% 80%, #ffffff 99%, transparent),
-        radial-gradient(3px 3px at 85% 15%, #ffffff 99%, transparent),
-        radial-gradient(2px 2px at 20% 90%, #c9c9c9 99%, transparent),
-        radial-gradient(2px 2px at 90% 50%, #ffffff 99%, transparent);
-
-    background-size: 260px 260px;
-    opacity: 0.75;
-
-    animation: silverGlitter 18s linear infinite;
-}
-
-body::after {
-    content: "✧  ✦  ✧  ✨  ✦  ✧  ✦  ✧  ✨";
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 21;
-    pointer-events: none;
-
-    color: rgba(255, 255, 255, 0.95);
-    font-size: 17px;
-    letter-spacing: 55px;
-    line-height: 110px;
-    overflow: hidden;
-
-    text-shadow:
-        0 0 5px #ffffff,
-        0 0 12px #d8d8d8,
-        0 0 20px #ffffff;
-
-    animation: twinkleSilver 3s ease-in-out infinite alternate;
-}
-
-@keyframes silverGlitter {
-    0% {
-        transform: translate3d(0, 0, 0);
-    }
-
-    50% {
-        transform: translate3d(-100px, -100px, 0);
-    }
-
-    100% {
-        transform: translate3d(0, 0, 0);
-    }
-}
-
-@keyframes twinkleSilver {
-    from {
-        opacity: 0.2;
-    }
-
-    to {
-        opacity: 0.9;
-    }
-}
-
-
-/* =========================================
-   3. SLIDER STRUCTURE
-========================================= */
-
-#slider {
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-    overflow: hidden;
-    position: relative;
-    background: transparent !important;
-}
-
-#slides {
-    display: flex;
-    width: 300%;
-    height: 100%;
-    transform: translateX(0);
-    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
-    background: transparent !important;
-}
-
-.page {
-    width: 33.333333%;
-    min-width: 33.333333%;
-    height: 100%;
-    min-height: 0;
-    position: relative;
-    overflow-y: auto;
-    overflow-x: hidden;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    padding: 25px;
-    background: transparent !important;
-}
-
-
-/* =========================================
-   4. DECORATIVE FLORAL ELEMENTS
-========================================= */
-
-.floral-decoration {
-    position: fixed;
-    z-index: 1;
-    pointer-events: none;
-
-    color: rgba(255, 255, 255, 0.8);
-    font-size: 55px;
-
-    text-shadow:
-        0 0 8px #ffffff,
-        0 0 18px #c8c8c8,
-        2px 2px 10px #b5b5b5;
-
-    animation: floralFloat 6s ease-in-out infinite;
-}
-
-.floral-decoration.top-left {
-    top: 25px;
-    left: 25px;
-}
-
-.floral-decoration.top-right {
-    top: 25px;
-    right: 25px;
-}
-
-.floral-decoration.bottom-left {
-    bottom: 25px;
-    left: 25px;
-}
-
-.floral-decoration.bottom-right {
-    bottom: 25px;
-    right: 25px;
-}
-
-@keyframes floralFloat {
-    0%, 100% {
-        transform: translateY(0) rotate(0deg);
-    }
-
-    50% {
-        transform: translateY(-8px) rotate(5deg);
-    }
-}
-
-
-/* =========================================
-   5. SOUND START OVERLAY
-========================================= */
-
-.sound-start-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    padding: 20px;
-
-    background:
-        linear-gradient(
-            rgba(255, 255, 255, 0.42),
-            rgba(235, 235, 235, 0.55)
-        ),
-        url("./silver-gypsy-flowers.webp.png");
-
-    background-size: cover;
-    background-position: center;
-
-    transition:
-        opacity 0.8s ease,
-        visibility 0.8s ease;
-}
-
-.sound-start-overlay.hidden {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-
-.sound-start-content {
-    width: min(440px, 92%);
-    padding: 45px 28px;
-
-    text-align: center;
-
-    background: rgba(255, 255, 255, 0.84);
-    border: 1px solid rgba(255, 255, 255, 0.95);
-    outline: 1px solid rgba(170, 170, 170, 0.5);
-    outline-offset: 7px;
-
-    box-shadow:
-        0 15px 45px rgba(90, 90, 90, 0.16),
-        inset 0 0 25px rgba(255, 255, 255, 0.8);
-}
-
-.sound-small-heading {
-    font-size: 12px;
-    letter-spacing: 5px;
-    color: #85858a;
-    margin-bottom: 22px;
-    text-transform: uppercase;
-}
-
-.big-play-button {
-    width: 95px;
-    height: 95px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    margin: 25px auto;
-
-    border-radius: 50%;
-    border: 1px solid #b8b8bc;
-
-    color: #ffffff;
-    background: linear-gradient(
-        145deg,
-        #d7d7d7,
-        #85858a,
-        #c9c9c9
-    );
-
-    font-size: 32px;
-
-    box-shadow:
-        0 0 0 8px rgba(255, 255, 255, 0.65),
-        0 0 25px rgba(150, 150, 150, 0.4);
-
-    transition: 0.3s ease;
-    animation: playPulse 2s infinite;
-}
-
-.big-play-button:hover {
-    transform: scale(1.1);
-}
-
-@keyframes playPulse {
-    0%, 100% {
-        box-shadow:
-            0 0 0 8px rgba(255, 255, 255, 0.65),
-            0 0 20px rgba(150, 150, 150, 0.35);
-    }
-
-    50% {
-        box-shadow:
-            0 0 0 14px rgba(255, 255, 255, 0.35),
-            0 0 35px rgba(150, 150, 150, 0.55);
-    }
-}
-
-.sound-tap-text {
-    font-size: 16px;
-    letter-spacing: 1.5px;
-    color: #68686d;
-    line-height: 1.8;
-}
-
-
-/* =========================================
-   6. OPENING PAGE
-========================================= */
+/* 5. OPENING PAGE */
 
 .opening-page {
-    position: relative;
     text-align: center;
 }
 
 .opening-content {
-    position: relative;
-    z-index: 3;
-    width: min(650px, 100%);
-    padding: 25px 20px;
+    width: min(100%, 620px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    touch-action: pan-y;
 }
 
 .opening-small-text {
-    font-size: 12px;
-    letter-spacing: 6px;
-    color: #77777c;
-    text-transform: uppercase;
-    margin-bottom: 14px;
+    margin-bottom: 2px;
 }
 
 .opening-title {
-    font-size: clamp(32px, 5vw, 58px);
-    font-weight: 400;
+    font-size: clamp(34px, 6vw, 65px);
+    line-height: 1.05;
     letter-spacing: 2px;
-    color: #68686e;
-
-    text-shadow:
-        1px 1px 1px #ffffff,
-        0 0 12px rgba(255, 255, 255, 0.9);
-
-    margin-bottom: 12px;
+    text-shadow: 0 2px 12px rgba(255,255,255,.9);
 }
 
 .opening-subtitle {
     font-size: clamp(15px, 2vw, 21px);
-    color: #77777c;
-    letter-spacing: 1.5px;
-    margin-bottom: 25px;
+    color: #77747a;
+    letter-spacing: 1px;
+    line-height: 1.5;
 }
 
-
-/* =========================================
-   7. CHILDHOOD VIDEO CARD
-========================================= */
+/* 6. VIDEO CARD */
 
 .video-reveal-card {
-    width: min(390px, 90%);
-    margin: 0 auto;
-    padding: 13px;
+    width: min(100%, 430px);
+    padding: 12px;
+    margin: 8px auto;
 
-    background: rgba(255, 255, 255, 0.82);
-
-    border: 1px solid #ffffff;
-    outline: 1px solid rgba(160, 160, 165, 0.55);
-    outline-offset: 5px;
+    background: rgba(255,255,255,.68);
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 5px;
 
     box-shadow:
-        0 15px 40px rgba(70, 70, 70, 0.18),
-        inset 0 0 15px rgba(255, 255, 255, 0.9);
+        0 10px 35px rgba(80,80,90,.13),
+        inset 0 0 15px rgba(255,255,255,.9);
+
+    touch-action: pan-y;
 }
 
 .video-decorative-border {
     padding: 7px;
-    border: 1px solid #c5c5c9;
+    border: 1px solid #c8c7cc;
+    outline: 1px solid rgba(255,255,255,.9);
+    outline-offset: 3px;
 }
 
 .memory-heading {
-    font-size: 15px;
+    margin-bottom: 10px;
+    font-size: 13px;
     letter-spacing: 3px;
-    color: #77777c;
-    margin: 12px 0;
+    text-transform: uppercase;
+    color: #85838a;
 }
 
 .video-frame {
     width: 100%;
+    aspect-ratio: 439 / 387;
     overflow: hidden;
-    position: relative;
-    background: #eeeeee;
-    aspect-ratio: 16 / 9;
+    background: rgba(255,255,255,.8);
+    border: 1px solid rgba(190,190,195,.7);
 }
 
 .video-frame video {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    background: transparent;
 }
 
 .opening-caption {
     font-size: 15px;
-    color: #77777c;
+    color: #77747a;
     letter-spacing: 1px;
-    margin-top: 18px;
-    line-height: 1.6;
+    line-height: 1.5;
+    margin-top: 2px;
 }
 
 .opening-swipe-hint {
-    margin-top: 25px;
-    font-size: 11px;
+    margin-top: 10px;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
     letter-spacing: 3px;
-    color: #77777c;
-    text-transform: uppercase;
-
-    animation: swipeHint 2s ease-in-out infinite;
+    color: #85838a;
+    animation: hintPulse 2s ease-in-out infinite;
 }
 
-@keyframes swipeHint {
+@keyframes hintPulse {
     0%, 100% {
-        opacity: 0.5;
-        transform: translateX(0);
+        opacity: .55;
     }
 
     50% {
         opacity: 1;
-        transform: translateX(-5px);
     }
 }
 
-
-/* =========================================
-   8. INVITATION DETAILS PAGE
-========================================= */
+/* 7. INVITATION DETAILS PAGE */
 
 .details-page {
     text-align: center;
@@ -472,480 +276,417 @@ body::after {
 
 .invitation-card {
     position: relative;
-    z-index: 3;
-
-    width: min(720px, 100%);
+    width: min(100%, 760px);
     max-height: 94%;
     overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
 
-    padding: 35px 40px;
+    padding: clamp(24px, 4vw, 48px);
 
-    background: rgba(255, 255, 255, 0.88);
-
-    border: 1px solid rgba(255, 255, 255, 0.95);
-    outline: 1px solid rgba(170, 170, 175, 0.6);
-    outline-offset: 6px;
+    background: rgba(255,255,255,.76);
+    border: 1px solid rgba(255,255,255,.98);
+    outline: 1px solid rgba(180,180,188,.65);
+    outline-offset: -9px;
 
     box-shadow:
-        0 15px 45px rgba(70, 70, 70, 0.15),
-        inset 0 0 25px rgba(255, 255, 255, 0.8);
+        0 12px 45px rgba(70,70,80,.13),
+        inset 0 0 35px rgba(255,255,255,.75);
 
-    backdrop-filter: blur(4px);
+    touch-action: pan-y;
 }
 
 .invitation-inner {
-    border: 1px solid rgba(190, 190, 195, 0.7);
-    padding: 25px 20px;
+    position: relative;
+    width: 100%;
+    padding: 10px;
+    touch-action: pan-y;
 }
 
 .bismillah {
-    font-size: clamp(25px, 4vw, 36px);
-    color: #77777d;
-    margin-bottom: 18px;
-    line-height: 1.8;
+    font-family: serif;
+    font-size: clamp(27px, 4vw, 40px);
+    color: #77747b;
+    margin-bottom: 22px;
+    direction: rtl;
 }
 
 .religious-line {
-    font-size: 14px;
-    letter-spacing: 1px;
-    line-height: 1.8;
-    color: #77777c;
-    margin-bottom: 22px;
+    font-size: clamp(13px, 1.8vw, 17px);
+    line-height: 1.7;
+    letter-spacing: .5px;
+    color: #77747b;
+    margin-bottom: 18px;
 }
 
 .family-invitation {
-    font-size: 12px;
-    letter-spacing: 4px;
-    color: #89898e;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #89868c;
     margin-bottom: 20px;
 }
 
 .couple-names {
-    margin: 15px 0;
-    color: #68686e;
-}
-
-.couple-names h1 {
     font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: clamp(45px, 7vw, 68px);
-    font-weight: 400;
+    font-size: clamp(43px, 7vw, 75px);
+    font-weight: 500;
     line-height: 1.05;
-    letter-spacing: 3px;
-
-    text-shadow:
-        1px 1px 0 #ffffff,
-        2px 2px 3px rgba(120, 120, 120, 0.2);
+    color: #55545a;
+    text-shadow: 0 2px 8px rgba(255,255,255,.9);
 }
 
 .and-symbol {
-    display: block;
-    font-family: Georgia, serif;
-    font-size: 25px;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 29px;
     font-style: italic;
-    color: #a2a2a7;
+    color: #aaa7ad;
     margin: 8px 0;
 }
 
 .event-heading {
-    font-size: clamp(17px, 2.5vw, 23px);
-    letter-spacing: 5px;
+    margin-top: 20px;
+    font-family: Arial, sans-serif;
+    font-size: clamp(12px, 1.7vw, 15px);
     font-weight: 500;
-    color: #77777d;
-    margin: 22px 0 15px;
+    letter-spacing: 4px;
+    color: #77747a;
 }
 
 .ornamental-divider {
-    width: 65%;
+    width: 100px;
     height: 1px;
-    margin: 20px auto;
-
+    margin: 22px auto;
     background: linear-gradient(
         to right,
         transparent,
-        #aaaab0,
-        #ffffff,
-        #aaaab0,
+        #aaa8ae,
         transparent
     );
-
-    position: relative;
 }
 
-.ornamental-divider::after {
-    content: "✧";
-    position: absolute;
-    top: -13px;
-    left: 50%;
-    transform: translateX(-50%);
-
-    padding: 0 12px;
-    background: #ffffff;
-    color: #99999e;
-    font-size: 18px;
-}
+/* 8. EVENT INFORMATION */
 
 .event-info-row {
     display: flex;
-    justify-content: center;
     align-items: stretch;
-    gap: 15px;
-
-    margin: 22px auto;
+    justify-content: center;
+    gap: 18px;
+    margin: 20px auto;
 }
 
 .event-info-item {
     flex: 1;
-    padding: 8px 5px;
     min-width: 0;
+    text-align: center;
 }
 
 .event-label {
     display: block;
-    font-size: 11px;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
     letter-spacing: 3px;
-    text-transform: uppercase;
-    color: #99999e;
+    color: #96939a;
     margin-bottom: 8px;
 }
 
 .event-value {
     display: block;
-    font-size: 17px;
-    color: #66666c;
+    font-size: clamp(15px, 2vw, 19px);
     line-height: 1.5;
+    color: #5f5d64;
 }
 
 .event-separator {
     width: 1px;
-    background: linear-gradient(
-        transparent,
-        #bcbcc1,
-        transparent
-    );
+    background: #d1cfd3;
+    align-self: stretch;
 }
 
 .location-link {
     display: inline-block;
-    margin-top: 9px;
-    padding: 9px 20px;
-
-    border: 1px solid #bcbcc1;
-    color: #66666c;
-    background: rgba(255, 255, 255, 0.7);
-
-    font-size: 12px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-
-    transition: 0.3s ease;
+    color: #68666d;
+    text-decoration: none;
+    border-bottom: 1px solid #aaa8ae;
+    padding-bottom: 3px;
+    transition: color .3s ease, border-color .3s ease;
 }
 
 .location-link:hover {
-    background: #e7e7e9;
-    border-color: #88888e;
+    color: #25242a;
+    border-color: #55545a;
 }
 
 .invitation-footer {
-    margin-top: 25px;
-    font-size: 15px;
-    line-height: 1.8;
-    color: #77777c;
+    margin-top: 24px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #77747a;
 }
 
 .family-footer {
     margin-top: 12px;
-    font-size: 12px;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
     letter-spacing: 3px;
-    color: #85858a;
-    text-transform: uppercase;
+    color: #85828a;
 }
 
-
-/* =========================================
-   9. RSVP PAGE
-========================================= */
+/* 9. RSVP PAGE */
 
 .rsvp-page {
     text-align: center;
 }
 
 .rsvp-card {
-    position: relative;
-    z-index: 3;
-
-    width: min(540px, 100%);
+    width: min(100%, 560px);
     max-height: 94%;
     overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
 
-    padding: 35px 38px;
+    padding: clamp(24px, 4vw, 42px);
 
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(255,255,255,.8);
+    border: 1px solid rgba(255,255,255,.98);
+    outline: 1px solid rgba(180,180,188,.6);
+    outline-offset: -8px;
 
-    border: 1px solid #ffffff;
-    outline: 1px solid rgba(170, 170, 175, 0.6);
-    outline-offset: 6px;
-
-    box-shadow:
-        0 15px 45px rgba(70, 70, 70, 0.15),
-        inset 0 0 25px rgba(255, 255, 255, 0.8);
-
-    backdrop-filter: blur(4px);
+    box-shadow: 0 12px 40px rgba(70,70,80,.13);
+    touch-action: pan-y;
 }
 
 .rsvp-inner {
-    border: 1px solid #d0d0d4;
-    padding: 25px 22px;
+    width: 100%;
+    touch-action: pan-y;
 }
 
 .rsvp-small-heading {
-    font-size: 11px;
-    letter-spacing: 5px;
-    color: #96969b;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
 }
 
 .rsvp-title {
-    font-size: clamp(35px, 5vw, 48px);
-    font-weight: 400;
-    color: #69696f;
-    letter-spacing: 2px;
+    font-size: clamp(37px, 6vw, 55px);
+    line-height: 1.1;
     margin-bottom: 10px;
 }
 
 .rsvp-subtitle {
-    font-size: 15px;
-    line-height: 1.7;
-    color: #85858a;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #85828a;
     margin-bottom: 25px;
 }
 
-
-/* =========================================
-   10. RSVP FORM
-========================================= */
+/* 10. RSVP FORM */
 
 #rsvpForm {
+    width: 100%;
     text-align: left;
 }
 
 .form-group {
-    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 17px;
 }
 
 .form-group label {
-    display: block;
-    font-size: 13px;
-    letter-spacing: 1px;
-    color: #69696f;
-    margin-bottom: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #77747a;
 }
 
 .form-group input,
-.form-group textarea,
-.form-group select {
-    display: block;
+.form-group select,
+.form-group textarea {
     width: 100%;
+    min-height: 43px;
+    padding: 11px 13px;
 
-    padding: 12px 14px;
+    color: #55545a;
+    background: rgba(255,255,255,.85);
 
-    border: 1px solid #d0d0d4;
-    border-radius: 0;
-
+    border: 1px solid #d2d0d5;
+    border-radius: 2px;
     outline: none;
-    background: rgba(255, 255, 255, 0.9);
 
-    color: #55555b;
-    font-size: 15px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
 
-    transition: 0.3s ease;
-}
-
-.form-group input:focus,
-.form-group textarea:focus,
-.form-group select:focus {
-    border-color: #929298;
-    box-shadow: 0 0 8px rgba(150, 150, 155, 0.2);
+    transition: border-color .25s ease, box-shadow .25s ease;
+    touch-action: pan-y;
 }
 
 .form-group textarea {
-    resize: vertical;
     min-height: 90px;
+    resize: vertical;
 }
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #99969f;
+    box-shadow: 0 0 0 3px rgba(180,178,186,.16);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #aaa7ae;
+}
+
+/* 11. SUBMIT BUTTON */
 
 .rsvp-submit-button {
     display: block;
     width: 100%;
+    min-height: 48px;
+    margin-top: 10px;
+    padding: 13px 20px;
 
-    padding: 14px 20px;
-    margin-top: 22px;
-
-    border: 1px solid #99999f;
-
-    color: #ffffff;
+    color: #fff;
     background: linear-gradient(
         135deg,
-        #c8c8cc,
-        #85858b,
-        #bdbdc2
+        #aaa9b0,
+        #777780,
+        #aaa9b0
     );
 
-    font-size: 13px;
-    letter-spacing: 3px;
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 2px;
+
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
     text-transform: uppercase;
 
-    box-shadow: 0 5px 15px rgba(100, 100, 100, 0.18);
-
-    transition: 0.3s ease;
+    box-shadow: 0 5px 15px rgba(80,80,90,.18);
+    transition: transform .25s ease, filter .25s ease;
 }
 
 .rsvp-submit-button:hover {
+    filter: brightness(1.08);
     transform: translateY(-2px);
-    background: linear-gradient(
-        135deg,
-        #b5b5ba,
-        #77777d,
-        #b0b0b5
-    );
 }
 
+.rsvp-submit-button:active {
+    transform: scale(.98);
+}
 
-/* =========================================
-   11. RSVP CONFIRMATION
-========================================= */
+/* 12. RSVP CONFIRMATION */
 
 .rsvp-thank-you {
     display: none;
-    padding: 25px 10px;
+    margin-top: 22px;
+    padding: 18px;
+
+    background: rgba(245,245,247,.9);
+    border: 1px solid #d5d3d8;
+
+    color: #66636b;
+    font-size: 17px;
+    line-height: 1.6;
     text-align: center;
-    color: #69696f;
 }
 
 .rsvp-thank-you.show {
     display: block;
 }
 
-.rsvp-thank-you h2 {
-    font-size: 30px;
-    font-weight: 400;
-    margin-bottom: 15px;
+/* 13. PAGE DOTS, IF PRESENT */
+
+.page-dot {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    margin: 0 5px;
+
+    background: rgba(130,128,137,.35);
+    border: none;
+    border-radius: 50%;
 }
 
-.rsvp-thank-you p {
-    font-size: 16px;
-    line-height: 1.8;
+.page-dot.active {
+    background: #77747d;
+    transform: scale(1.25);
 }
 
-
-/* =========================================
-   12. HIDDEN YOUTUBE MUSIC PLAYER
-========================================= */
+/* 14. HIDDEN YOUTUBE PLAYER */
 
 #youtube-player {
     position: fixed;
     width: 1px;
     height: 1px;
-    left: -9999px;
-    top: -9999px;
+    left: -10px;
+    bottom: -10px;
+    opacity: 0;
     overflow: hidden;
     pointer-events: none;
 }
 
+/* 15. DECORATIVE ELEMENTS */
 
-/* =========================================
-   13. SCROLLBAR STYLING
-========================================= */
-
-.invitation-card::-webkit-scrollbar,
-.rsvp-card::-webkit-scrollbar,
-.page::-webkit-scrollbar {
-    width: 4px;
+.floral-decoration {
+    pointer-events: none !important;
+    user-select: none;
 }
 
-.invitation-card::-webkit-scrollbar-thumb,
-.rsvp-card::-webkit-scrollbar-thumb,
-.page::-webkit-scrollbar-thumb {
-    background: #c2c2c7;
-    border-radius: 10px;
+button,
+a,
+input,
+textarea,
+select,
+video {
+    -webkit-tap-highlight-color: transparent;
 }
 
-.invitation-card::-webkit-scrollbar-track,
-.rsvp-card::-webkit-scrollbar-track,
-.page::-webkit-scrollbar-track {
-    background: transparent;
-}
+/* 16. MOBILE RESPONSIVENESS */
 
+@media (max-width: 700px) {
 
-/* =========================================
-   14. TABLET RESPONSIVENESS
-========================================= */
-
-@media screen and (max-width: 900px) {
-
-    .page {
-        padding: 22px;
-    }
-
-    .invitation-card {
-        width: min(680px, 100%);
-        padding: 28px;
-    }
-
-    .rsvp-card {
-        padding: 28px;
-    }
-
-    .opening-content {
-        padding: 20px;
-    }
-}
-
-
-/* =========================================
-   15. MOBILE RESPONSIVENESS
-========================================= */
-
-@media screen and (max-width: 600px) {
-
-    body {
-        background-size: cover;
-        background-position: center center;
-        background-attachment: scroll;
+    #slider {
+        height: 100vh;
+        height: 100dvh;
     }
 
     .page {
-        padding: 15px;
-        align-items: center;
+        align-items: flex-start;
         justify-content: center;
+        padding: 18px 12px;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .opening-page {
+        align-items: center;
     }
 
     .opening-content {
-        padding: 12px 5px;
-    }
-
-    .opening-small-text {
-        font-size: 10px;
-        letter-spacing: 4px;
-        margin-bottom: 10px;
+        margin: auto;
+        gap: 11px;
+        padding: 8px 5px;
     }
 
     .opening-title {
-        font-size: 36px;
-        line-height: 1.15;
+        font-size: clamp(34px, 10vw, 48px);
     }
 
     .opening-subtitle {
-        font-size: 15px;
-        margin-bottom: 20px;
+        font-size: 14px;
     }
 
     .video-reveal-card {
-        width: min(330px, 88%);
+        width: min(100%, 360px);
         padding: 9px;
+        margin: 5px auto;
     }
 
     .memory-heading {
-        font-size: 12px;
-        letter-spacing: 2px;
+        font-size: 11px;
+        margin-bottom: 8px;
     }
 
     .opening-caption {
@@ -953,269 +694,134 @@ body::after {
     }
 
     .opening-swipe-hint {
-        font-size: 9px;
+        font-size: 8px;
         letter-spacing: 2px;
-        margin-top: 20px;
     }
 
-    .invitation-card {
+    .invitation-card,
+    .rsvp-card {
         width: 100%;
-        max-height: 92%;
-        padding: 16px;
+        max-height: none;
+        margin: auto 0;
+        padding: 25px 17px;
+        overflow: visible;
     }
 
-    .invitation-inner {
-        padding: 20px 12px;
+    .invitation-inner,
+    .rsvp-inner {
+        padding: 4px;
     }
 
     .bismillah {
-        font-size: 27px;
-        margin-bottom: 12px;
+        margin-bottom: 16px;
     }
 
     .religious-line {
-        font-size: 12px;
-        line-height: 1.7;
-        margin-bottom: 15px;
-    }
-
-    .family-invitation {
-        font-size: 10px;
-        letter-spacing: 2.5px;
+        font-size: 13px;
         margin-bottom: 14px;
     }
 
-    .couple-names h1 {
-        font-size: 47px;
+    .family-invitation {
+        font-size: 9px;
+        letter-spacing: 2px;
+        line-height: 1.7;
     }
 
-    .and-symbol {
-        font-size: 21px;
-        margin: 5px 0;
+    .couple-names {
+        font-size: clamp(43px, 12vw, 60px);
     }
 
     .event-heading {
-        font-size: 17px;
+        font-size: 11px;
         letter-spacing: 3px;
-        margin: 17px 0 12px;
-    }
-
-    .ornamental-divider {
-        margin: 17px auto;
     }
 
     .event-info-row {
-        gap: 5px;
-        margin: 16px auto;
-    }
-
-    .event-info-item {
-        padding: 5px 2px;
+        gap: 8px;
+        margin: 17px auto;
     }
 
     .event-label {
-        font-size: 9px;
+        font-size: 8px;
         letter-spacing: 1.5px;
     }
 
     .event-value {
-        font-size: 13px;
-    }
-
-    .location-link {
-        padding: 8px 13px;
-        font-size: 10px;
-        letter-spacing: 1.5px;
+        font-size: 14px;
     }
 
     .invitation-footer {
-        font-size: 13px;
-        margin-top: 17px;
+        font-size: 14px;
     }
 
     .family-footer {
-        font-size: 10px;
+        font-size: 9px;
         letter-spacing: 2px;
-    }
-
-    .rsvp-card {
-        width: 100%;
-        max-height: 92%;
-        padding: 16px;
-    }
-
-    .rsvp-inner {
-        padding: 20px 13px;
     }
 
     .rsvp-title {
-        font-size: 36px;
+        font-size: 42px;
     }
 
     .rsvp-subtitle {
-        font-size: 13px;
+        font-size: 14px;
     }
 
-    .form-group label {
-        font-size: 12px;
+    .form-group {
+        margin-bottom: 14px;
     }
 
     .form-group input,
-    .form-group textarea,
-    .form-group select {
-        font-size: 14px;
-        padding: 11px;
-    }
-
-    .rsvp-submit-button {
-        font-size: 11px;
-        letter-spacing: 2px;
-    }
-
-    .floral-decoration {
-        font-size: 30px;
-    }
-
-    .floral-decoration.top-left {
-        top: 10px;
-        left: 10px;
-    }
-
-    .floral-decoration.top-right {
-        top: 10px;
-        right: 10px;
-    }
-
-    .floral-decoration.bottom-left {
-        bottom: 10px;
-        left: 10px;
-    }
-
-    .floral-decoration.bottom-right {
-        bottom: 10px;
-        right: 10px;
-    }
-
-    body::after {
-        font-size: 12px;
-        letter-spacing: 28px;
-        line-height: 85px;
+    .form-group select,
+    .form-group textarea {
+        font-size: 16px;
     }
 }
 
+/* 17. SHORT MOBILE SCREENS */
 
-/* =========================================
-   16. SMALL MOBILE SCREENS
-========================================= */
+@media (max-width: 700px) and (max-height: 700px) {
 
-@media screen and (max-width: 380px) {
+    .opening-content {
+        gap: 7px;
+    }
 
     .opening-title {
-        font-size: 30px;
+        font-size: 35px;
+    }
+
+    .opening-subtitle {
+        font-size: 12px;
     }
 
     .video-reveal-card {
-        width: 85%;
+        width: min(75vw, 280px);
+        padding: 7px;
     }
 
-    .couple-names h1 {
-        font-size: 40px;
+    .opening-caption {
+        font-size: 11px;
     }
 
-    .invitation-card {
-        padding: 12px;
+    .opening-swipe-hint {
+        margin-top: 3px;
     }
 
-    .invitation-inner {
-        padding: 15px 9px;
-    }
-
-    .event-value {
-        font-size: 12px;
-    }
-
-    .rsvp-card {
-        padding: 12px;
+    .page {
+        padding-top: 12px;
+        padding-bottom: 12px;
     }
 }
 
-
-/* =========================================
-   17. REDUCED MOTION ACCESSIBILITY
-========================================= */
+/* 18. ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
-
-    body::before,
-    body::after,
-    .floral-decoration,
-    .opening-swipe-hint,
-    .big-play-button {
-        animation: none !important;
-    }
-
-    #slides {
-        transition: none !important;
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
     }
 }
-
-/* =========================================
-   FIX: MOBILE SWIPE AND PAGE SCROLLING
-========================================= */
-
-/* Allow touch gestures throughout the website */
-html,
-body {
-    touch-action: pan-y;
-    overscroll-behavior: none;
-}
-
-/* Keep glitter layers from capturing touch */
-body::before,
-body::after,
-.floral-decoration {
-    pointer-events: none !important;
-}
-
-/* Allow vertical scrolling inside individual pages */
-#slider {
-    overflow: hidden;
-    touch-action: pan-y;
-}
-
-#slides {
-    touch-action: pan-y;
-}
-
-.page {
-    overflow-x: hidden;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    touch-action: pan-y;
-    overscroll-behavior-y: contain;
-}
-
-/* Allow scrolling over cards and their contents */
-.invitation-card,
-.invitation-inner,
-.rsvp-card,
-.rsvp-inner,
-.opening-content,
-.video-reveal-card {
-    touch-action: pan-y;
-}
-
-/* Keep form controls interactive */
-input,
-textarea,
-select,
-button,
-a {
-    touch-action: manipulation;
-}
-
-/* Keep video controls usable */
-video {
-    touch-action: pan-y;
-}
-
