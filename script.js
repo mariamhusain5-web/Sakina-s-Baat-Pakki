@@ -92,20 +92,7 @@
     });
 
     /* =====================================
-       4. CHECK INTERACTIVE PHOTO AREA
-    ===================================== */
-
-    function isInsidePhotoFrame(target) {
-
-        return Boolean(
-            target.closest &&
-            target.closest("#functionPhotosFrame")
-        );
-
-    }
-
-    /* =====================================
-       5. MOBILE SWIPE NAVIGATION
+       4. MOBILE SWIPE NAVIGATION
     ===================================== */
 
     let touchStartX = 0;
@@ -116,8 +103,6 @@
 
         slider.addEventListener("touchstart", (event) => {
 
-            if (isInsidePhotoFrame(event.target)) return;
-
             if (event.touches.length !== 1) return;
 
             touchStartX = event.touches[0].clientX;
@@ -127,9 +112,8 @@
 
         }, { passive: true });
 
-        slider.addEventListener("touchend", (event) => {
 
-            if (isInsidePhotoFrame(event.target)) return;
+        slider.addEventListener("touchend", (event) => {
 
             if (event.changedTouches.length !== 1) return;
 
@@ -161,7 +145,7 @@
     }
 
     /* =====================================
-       6. LAPTOP MOUSE DRAG
+       5. LAPTOP MOUSE DRAG
     ===================================== */
 
     let mouseStartX = 0;
@@ -170,8 +154,6 @@
     if (slider) {
 
         slider.addEventListener("mousedown", (event) => {
-
-            if (isInsidePhotoFrame(event.target)) return;
 
             if (event.button !== 0) return;
 
@@ -204,7 +186,7 @@
     }
 
     /* =====================================
-       7. TRACKPAD / MOUSE WHEEL
+       6. TRACKPAD / MOUSE WHEEL
     ===================================== */
 
     let lastWheelTime = 0;
@@ -212,8 +194,6 @@
     if (slider) {
 
         slider.addEventListener("wheel", (event) => {
-
-            if (isInsidePhotoFrame(event.target)) return;
 
             const horizontal = Math.abs(event.deltaX);
             const vertical = Math.abs(event.deltaY);
@@ -244,15 +224,14 @@
     }
 
     /* =====================================
-       8. KEYBOARD NAVIGATION
+       7. KEYBOARD NAVIGATION
     ===================================== */
 
     document.addEventListener("keydown", (event) => {
 
         if (
             event.target.matches("input, textarea, select") ||
-            event.target.isContentEditable ||
-            isInsidePhotoFrame(event.target)
+            event.target.isContentEditable
         ) {
             return;
         }
@@ -268,7 +247,7 @@
     });
 
     /* =====================================
-       9. CHILDHOOD VIDEO
+       8. CHILDHOOD VIDEO
     ===================================== */
 
     function playChildhoodVideo() {
@@ -297,7 +276,7 @@
     }
 
     /* =====================================
-       10. YOUTUBE MUSIC
+       9. YOUTUBE MUSIC
        START AT 1:27 UNTIL END
        THEN REPEAT FROM 1:27
     ===================================== */
@@ -451,6 +430,7 @@
                     const duration =
                         musicPlayer.getDuration();
 
+                    // Restart from 1:27 at the end of the song
                     if (
                         duration > MUSIC_START &&
                         currentTime >= duration - 0.5
@@ -490,7 +470,7 @@
     loadYouTubeAPI();
 
     /* =====================================
-       11. START EXPERIENCE
+       10. START EXPERIENCE
     ===================================== */
 
     if (startButton) {
@@ -514,7 +494,7 @@
     }
 
     /* =====================================
-       12. TAB VISIBILITY
+       11. TAB VISIBILITY
     ===================================== */
 
     document.addEventListener(
@@ -535,7 +515,7 @@
     );
 
     /* =====================================
-       13. RSVP SUBMISSION
+       12. RSVP SUBMISSION
        GOOGLE SHEETS + WHATSAPP
     ===================================== */
 
@@ -647,6 +627,11 @@
 
                 try {
 
+                    /*
+                       SUBMIT TO GOOGLE SHEETS
+                       USING A HIDDEN IFRAME
+                    */
+
                     let iframe =
                         document.getElementById(
                             "rsvp-hidden-iframe"
@@ -714,6 +699,11 @@
 
                     hiddenForm.remove();
 
+                    /*
+                       WAIT FOR THE POST REQUEST TO BE SENT
+                       BEFORE OPENING WHATSAPP.
+                    */
+
                     if (rsvpConfirmation) {
 
                         rsvpConfirmation.hidden = false;
@@ -761,7 +751,7 @@
     }
 
     /* =====================================
-       14. INITIAL PAGE
+       13. INITIAL PAGE
     ===================================== */
 
     goToPage(0);
