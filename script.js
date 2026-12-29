@@ -1,36 +1,25 @@
-
 /* =========================================
    SAKINA & ABBAS
    DAWAT-E-BAAT PAKKI
    COMPLETE WEBSITE JAVASCRIPT
-
-   FEATURES:
-   1. Horizontal page navigation
-   2. Mobile left/right swipe
-   3. Laptop mouse drag
-   4. Trackpad navigation
-   5. Keyboard navigation
-   6. Childhood video playback
-   7. YouTube background music
-   8. Automatic music loop
-   9. Google Sheets RSVP
-   10. WhatsApp RSVP message
 ========================================= */
 
 (() => {
-
     "use strict";
 
-
     /* =====================================
-       1. GOOGLE SHEETS + WHATSAPP SETTINGS
+       1. CONFIGURATION
     ===================================== */
 
     const RSVP_GOOGLE_SCRIPT_URL =
-        "https://script.google.com/macros/s/AKfycbz6eTXzYCDh_tuwE7MSuslBfEv1-sSTkWdKgr2KtnmgD7jeHejbaVU7-2ss_KENvQdPOA/exec";
+        "https://script.google.com/macros/s/AKfycbz6eTXzYCDh_tuwE7MSuslBfEv1-sSTkWdKgr2KtnmgD7jeHejbaVU-2ss_KENvQdPOA/exec";
 
     const RSVP_WHATSAPP_NUMBER = "919977246526";
 
+    const MUSIC_VIDEO_ID = "LJRA8UrlqCM";
+    const MUSIC_START = 27.73;
+    const MUSIC_END = 36.56;
+    const MUSIC_VOLUME = 55;
 
     /* =====================================
        2. ELEMENTS
@@ -39,474 +28,233 @@
     const slider = document.getElementById("slider");
     const slides = document.getElementById("slides");
 
-    const pages = slides
-        ? Array.from(slides.querySelectorAll(".page"))
-        : [];
-
+    const pages = document.querySelectorAll(".page");
     const dots = document.querySelectorAll(".page-dot");
 
-    const overlay = document.getElementById("soundStartOverlay");
-    const startButton = document.getElementById("startExperienceBtn");
+    const video = document.getElementById("childhoodVideo");
 
-    const childhoodVideo = document.getElementById("childhoodVideo");
+    const startOverlay = document.getElementById("soundStartOverlay");
+    const startButton = document.getElementById("startExperienceBtn");
 
     const rsvpForm = document.getElementById("rsvpForm");
     const rsvpConfirmation = document.getElementById("rsvpConfirmation");
 
-
-    /* =====================================
-       3. SLIDER SETTINGS
-    ===================================== */
-
     let currentPage = 0;
-
-    const totalPages = pages.length;
-
-    let navigationLocked = false;
-
-    const TRANSITION_DURATION = 1000;
-    const SWIPE_THRESHOLD = 65;
-
-    let navigationTimer = null;
-
+    let musicPlayer = null;
+    let musicReady = false;
+    let musicRequested = false;
+    let musicLoopTimer = null;
 
     /* =====================================
-       4. PAGE NAVIGATION
+       3. PAGE NAVIGATION
     ===================================== */
 
-    function goToPage(index, force = false) {
+    function goToPage(index) {
+        if (!slides || !pages.length) return;
 
-        if (!slides || totalPages === 0) return;
-
-        if (navigationLocked && !force) return;
-
-        const nextPage = Math.max(
+        const newIndex = Math.max(
             0,
-            Math.min(index, totalPages - 1)
+            Math.min(index, pages.length - 1)
         );
 
-        if (nextPage === currentPage) return;
-
-        currentPage = nextPage;
-
-        navigationLocked = true;
+        currentPage = newIndex;
 
         slides.style.transform =
-            `translate3d(-${currentPage * (100 / totalPages)}%, 0, 0)`;
+            `translateX(-${currentPage * (100 / pages.length)}%)`;
 
-        // Update navigation dots
         dots.forEach((dot, i) => {
-
-            dot.classList.toggle(
-                "active",
-                i === currentPage
+            dot.classList.toggle("active", i === currentPage);
+            dot.setAttribute(
+                "aria-current",
+                i === currentPage ? "page" : "false"
             );
-
         });
-
-        // Reset the scroll position of the page being left
-        pages.forEach((page, i) => {
-
-            if (i !== currentPage) {
-                page.scrollTop = 0;
-            }
-
-        });
-
-        clearTimeout(navigationTimer);
-
-        navigationTimer = setTimeout(() => {
-
-            navigationLocked = false;
-
-        }, TRANSITION_DURATION + 100);
-
     }
 
-
-    function nextPage() {
-        goToPage(currentPage + 1);
-    }
-
-
-    function previousPage() {
-        goToPage(currentPage - 1);
-    }
-
-
-    // Navigation dots
-    dots.forEach((dot) => {
-
-        dot.addEventListener("click", () => {
-
-            const pageIndex = Number(dot.dataset.page);
-
-            if (Number.isInteger(pageIndex)) {
-                goToPage(pageIndex);
-            }
-
-        });
-
+    dots.forEach((dot, index) => {
+        dot.addEventListener("click", () => goToPage(index));
     });
 
-
-    // Initial slider position
-    if (slides) {
-
-        slides.style.transform =
-            `translate3d(0, 0, 0)`;
-
-    }
-
-
     /* =====================================
-       5. INTERACTIVE ELEMENT DETECTION
-    ===================================== */
-
-    function isInteractiveElement(element) {
-
-        return Boolean(
-            element &&
-            element.closest(
-                "a, button, input, textarea, select, label, video, audio, form"
-            )
-        );
-
-    }
-
-
-    /* =====================================
-       6. MOBILE TOUCH SWIPE
+       4. TOUCH SWIPE NAVIGATION
     ===================================== */
 
     let touchStartX = 0;
     let touchStartY = 0;
-
     let touchStartTime = 0;
 
-    let touchTracking = false;
-
     if (slider) {
+        slider.addEventListener("touchstart", (event) => {
+            if (event.touches.length !== 1) return;
 
-        slider.addEventListener(
-            "touchstart",
-            (event) => {
+            touchStartX = event.touches[0].clientX;
+            touchStartY = event.touches[0].clientY;
+            touchStartTime = Date.now();
+        }, { passive: true });
 
-                if (event.touches.length !== 1) {
-                    touchTracking = false;
-                    return;
-                }
+        slider.addEventListener("touchend", (event) => {
+            if (event.changedTouches.length !== 1) return;
 
-                const target = event.target;
+            const differenceX =
+                event.changedTouches[0].clientX - touchStartX;
 
-                if (isInteractiveElement(target)) {
-                    touchTracking = false;
-                    return;
-                }
+            const differenceY =
+                event.changedTouches[0].clientY - touchStartY;
 
-                const touch = event.touches[0];
-
-                touchStartX = touch.clientX;
-                touchStartY = touch.clientY;
-
-                touchStartTime = Date.now();
-
-                touchTracking = true;
-
-            },
-            { passive: true }
-        );
-
-
-        slider.addEventListener(
-            "touchend",
-            (event) => {
-
-                if (!touchTracking || !event.changedTouches.length) {
-                    touchTracking = false;
-                    return;
-                }
-
-                const touch = event.changedTouches[0];
-
-                const differenceX = touch.clientX - touchStartX;
-
-                const differenceY = touch.clientY - touchStartY;
-
-                const elapsed = Date.now() - touchStartTime;
-
-                touchTracking = false;
-
-                // Only respond to horizontal swipes
-                if (
-                    Math.abs(differenceX) > SWIPE_THRESHOLD &&
-                    Math.abs(differenceX) > Math.abs(differenceY) * 1.2 &&
-                    elapsed < 1200
-                ) {
-
-                    if (differenceX < 0) {
-                        nextPage();
-                    } else {
-                        previousPage();
-                    }
-
-                }
-
-            },
-            { passive: true }
-        );
-
-
-        slider.addEventListener(
-            "touchcancel",
-            () => {
-                touchTracking = false;
-            },
-            { passive: true }
-        );
-
-    }
-
-
-    /* =====================================
-       7. LAPTOP MOUSE DRAG
-    ===================================== */
-
-    let mouseDown = false;
-    let mouseStartX = 0;
-    let mouseStartY = 0;
-    let mouseDragged = false;
-
-    if (slider) {
-
-        slider.addEventListener("mousedown", (event) => {
-
-            if (event.button !== 0) return;
-
-            if (isInteractiveElement(event.target)) return;
-
-            mouseDown = true;
-
-            mouseDragged = false;
-
-            mouseStartX = event.clientX;
-            mouseStartY = event.clientY;
-
-        });
-
-
-        window.addEventListener("mouseup", (event) => {
-
-            if (!mouseDown) return;
-
-            const differenceX = event.clientX - mouseStartX;
-
-            const differenceY = event.clientY - mouseStartY;
-
-            mouseDown = false;
+            const duration = Date.now() - touchStartTime;
 
             if (
-                Math.abs(differenceX) > 100 &&
-                Math.abs(differenceX) > Math.abs(differenceY)
+                Math.abs(differenceX) > 65 &&
+                Math.abs(differenceX) > Math.abs(differenceY) * 1.2 &&
+                duration < 1200
             ) {
-
-                mouseDragged = true;
-
-                if (differenceX < 0) {
-                    nextPage();
-                } else {
-                    previousPage();
-                }
-
-                setTimeout(() => {
-                    mouseDragged = false;
-                }, 100);
-
+                goToPage(
+                    differenceX < 0
+                        ? currentPage + 1
+                        : currentPage - 1
+                );
             }
-
-        });
-
-
-        slider.addEventListener("click", (event) => {
-
-            if (mouseDragged) {
-
-                event.preventDefault();
-                event.stopPropagation();
-
-            }
-
-        }, true);
-
-
-        window.addEventListener("blur", () => {
-
-            mouseDown = false;
-
-        });
-
+        }, { passive: true });
     }
 
-
     /* =====================================
-       8. TRACKPAD HORIZONTAL SCROLL
+       5. MOUSE DRAG NAVIGATION
     ===================================== */
 
-    let lastWheelNavigation = 0;
+    let mouseStartX = 0;
+    let mouseDragging = false;
 
     if (slider) {
+        slider.addEventListener("mousedown", (event) => {
+            if (event.button !== 0) return;
 
-        slider.addEventListener(
-            "wheel",
-            (event) => {
+            mouseStartX = event.clientX;
+            mouseDragging = true;
+        });
 
-                const horizontalMovement = event.deltaX;
+        window.addEventListener("mouseup", (event) => {
+            if (!mouseDragging) return;
 
-                const verticalMovement = event.deltaY;
+            const difference = event.clientX - mouseStartX;
+            mouseDragging = false;
 
-                // Ignore ordinary vertical scrolling
-                if (
-                    Math.abs(horizontalMovement) <
-                    Math.abs(verticalMovement) ||
-                    Math.abs(horizontalMovement) < 30
-                ) {
-                    return;
-                }
-
-                event.preventDefault();
-
-                const now = Date.now();
-
-                if (now - lastWheelNavigation < 1100) {
-                    return;
-                }
-
-                lastWheelNavigation = now;
-
-                if (horizontalMovement > 0) {
-                    nextPage();
-                } else {
-                    previousPage();
-                }
-
-            },
-            { passive: false }
-        );
-
+            if (Math.abs(difference) > 100) {
+                goToPage(
+                    difference < 0
+                        ? currentPage + 1
+                        : currentPage - 1
+                );
+            }
+        });
     }
 
+    /* =====================================
+       6. TRACKPAD / MOUSE WHEEL
+    ===================================== */
+
+    let lastWheelTime = 0;
+
+    if (slider) {
+        slider.addEventListener("wheel", (event) => {
+            const horizontal = Math.abs(event.deltaX);
+            const vertical = Math.abs(event.deltaY);
+
+            if (horizontal < 30 && vertical < 30) return;
+
+            event.preventDefault();
+
+            const now = Date.now();
+
+            if (now - lastWheelTime < 1100) return;
+
+            lastWheelTime = now;
+
+            const direction =
+                horizontal > vertical
+                    ? event.deltaX
+                    : event.deltaY;
+
+            goToPage(
+                direction > 0
+                    ? currentPage + 1
+                    : currentPage - 1
+            );
+        }, { passive: false });
+    }
 
     /* =====================================
-       9. KEYBOARD NAVIGATION
+       7. KEYBOARD NAVIGATION
     ===================================== */
 
     document.addEventListener("keydown", (event) => {
-
         if (
-            event.target.matches(
-                "input, textarea, select, [contenteditable='true']"
-            )
+            event.target.matches("input, textarea, select") ||
+            event.target.isContentEditable
         ) {
             return;
         }
 
         if (event.key === "ArrowRight") {
-
-            nextPage();
-
-        } else if (event.key === "ArrowLeft") {
-
-            previousPage();
-
+            goToPage(currentPage + 1);
         }
 
+        if (event.key === "ArrowLeft") {
+            goToPage(currentPage - 1);
+        }
     });
 
-
     /* =====================================
-       10. CHILDHOOD VIDEO
+       8. CHILDHOOD VIDEO
     ===================================== */
 
-    if (childhoodVideo) {
+    function playChildhoodVideo() {
+        if (!video) return;
 
-        childhoodVideo.addEventListener("ended", () => {
+        video.muted = false;
+        video.volume = 1;
 
-            childhoodVideo.currentTime = 0;
+        const playPromise = video.play();
 
-        });
-
-        childhoodVideo.addEventListener("error", () => {
-
-            console.error(
-                "Childhood video could not be loaded. Check sakinaabbasnew.mp4."
-            );
-
-        });
-
+        if (playPromise && typeof playPromise.catch === "function") {
+            playPromise.catch((error) => {
+                console.warn("Childhood video could not play:", error);
+            });
+        }
     }
 
-
     /* =====================================
-       11. YOUTUBE BACKGROUND MUSIC
+       9. YOUTUBE MUSIC PLAYER
     ===================================== */
 
-    const MUSIC_VIDEO_ID = "LJRA8UrlqCM";
-
-    const MUSIC_START = 27.73;
-
-    const MUSIC_END = 36.56;
-
-    const MUSIC_VOLUME = 55;
-
-    let musicPlayer = null;
-
-    let youtubeReady = false;
-
-    let musicRequested = false;
-
-    let musicLoopTimer = null;
-
-
-    // Load YouTube iframe API
     function loadYouTubeAPI() {
-
-        if (
-            document.getElementById("youtube-iframe-api") ||
-            window.YT
-        ) {
+        if (window.YT && window.YT.Player) {
+            createMusicPlayer();
             return;
         }
 
-        const script = document.createElement("script");
+        if (document.getElementById("youtube-iframe-api")) return;
 
-        script.id = "youtube-iframe-api";
+        const tag = document.createElement("script");
 
-        script.src = "https://www.youtube.com/iframe_api";
+        tag.id = "youtube-iframe-api";
+        tag.src = "https://www.youtube.com/iframe_api";
 
-        script.async = true;
-
-        document.head.appendChild(script);
-
+        document.head.appendChild(tag);
     }
 
-
-    // YouTube API callback
     window.onYouTubeIframeAPIReady = function () {
+        createMusicPlayer();
+    };
 
-        const playerContainer =
-            document.getElementById("youtube-player");
-
-        if (!playerContainer) return;
+    function createMusicPlayer() {
+        if (musicPlayer || !window.YT || !window.YT.Player) return;
 
         musicPlayer = new YT.Player("youtube-player", {
-
-            width: "1",
-            height: "1",
-
+            height: "0",
+            width: "0",
             videoId: MUSIC_VIDEO_ID,
 
             playerVars: {
-
                 autoplay: 0,
                 controls: 0,
                 disablekb: 1,
@@ -514,437 +262,248 @@
                 loop: 1,
                 playlist: MUSIC_VIDEO_ID,
                 playsinline: 1,
-                rel: 0
-
+                start: Math.floor(MUSIC_START)
             },
 
             events: {
-
                 onReady: (event) => {
-
-                    youtubeReady = true;
-
+                    musicReady = true;
                     event.target.setVolume(MUSIC_VOLUME);
 
                     if (musicRequested) {
                         startMusic();
                     }
-
                 },
 
                 onStateChange: (event) => {
-
                     if (
-                        event.data === YT.PlayerState.PLAYING
+                        event.data === YT.PlayerState.PLAYING &&
+                        musicRequested
                     ) {
-
                         startMusicLoop();
-
-                    } else {
-
-                        stopMusicLoop();
-
                     }
-
                 },
 
                 onError: (event) => {
-
-                    console.error(
-                        "YouTube music player error:",
-                        event.data
-                    );
-
+                    console.warn("YouTube music error:", event.data);
                 }
-
             }
-
         });
-
-    };
-
-
-    function startMusicLoop() {
-
-        stopMusicLoop();
-
-        musicLoopTimer = setInterval(() => {
-
-            if (
-                !musicPlayer ||
-                !youtubeReady ||
-                !musicRequested
-            ) {
-                return;
-            }
-
-            try {
-
-                const currentTime =
-                    musicPlayer.getCurrentTime();
-
-                if (currentTime >= MUSIC_END) {
-
-                    musicPlayer.seekTo(MUSIC_START, true);
-
-                    musicPlayer.playVideo();
-
-                }
-
-            } catch (error) {
-
-                console.warn("Music loop check:", error);
-
-            }
-
-        }, 250);
-
     }
-
-
-    function stopMusicLoop() {
-
-        if (musicLoopTimer) {
-
-            clearInterval(musicLoopTimer);
-
-            musicLoopTimer = null;
-
-        }
-
-    }
-
 
     function startMusic() {
-
-        if (!musicPlayer || !youtubeReady) {
-            return;
-        }
-
-        musicRequested = true;
+        if (!musicReady || !musicPlayer) return;
 
         try {
-
             musicPlayer.setVolume(MUSIC_VOLUME);
-
-            const currentTime =
-                musicPlayer.getCurrentTime();
-
-            if (
-                currentTime < MUSIC_START ||
-                currentTime >= MUSIC_END
-            ) {
-
-                musicPlayer.seekTo(MUSIC_START, true);
-
-            }
-
+            musicPlayer.seekTo(MUSIC_START, true);
             musicPlayer.playVideo();
 
+            musicRequested = true;
+            startMusicLoop();
         } catch (error) {
-
-            console.error("Music could not start:", error);
-
+            console.warn("Music could not start:", error);
         }
-
     }
 
+    function startMusicLoop() {
+        clearInterval(musicLoopTimer);
 
-    function pauseMusic() {
-
-        musicRequested = false;
-
-        stopMusicLoop();
-
-        if (musicPlayer && youtubeReady) {
+        musicLoopTimer = setInterval(() => {
+            if (!musicPlayer || !musicRequested) return;
 
             try {
+                if (
+                    musicPlayer.getPlayerState() ===
+                    YT.PlayerState.PLAYING
+                ) {
+                    const currentTime = musicPlayer.getCurrentTime();
 
-                musicPlayer.pauseVideo();
-
+                    if (currentTime >= MUSIC_END) {
+                        musicPlayer.seekTo(MUSIC_START, true);
+                    }
+                }
             } catch (error) {
-
-                console.warn("Music pause error:", error);
-
+                console.warn("Music loop error:", error);
             }
-
-        }
-
+        }, 250);
     }
 
+    function pauseMusic() {
+        musicRequested = false;
+        clearInterval(musicLoopTimer);
+
+        if (musicPlayer && musicReady) {
+            musicPlayer.pauseVideo();
+        }
+    }
 
     loadYouTubeAPI();
 
-
     /* =====================================
-       12. START EXPERIENCE BUTTON
+       10. START EXPERIENCE BUTTON
     ===================================== */
 
     if (startButton) {
-
         startButton.addEventListener("click", () => {
+            playChildhoodVideo();
 
-            // Begin the video
-            if (childhoodVideo) {
-
-                childhoodVideo.muted = false;
-
-                const videoPromise = childhoodVideo.play();
-
-                if (videoPromise) {
-
-                    videoPromise.catch((error) => {
-
-                        console.warn(
-                            "Video playback was blocked:",
-                            error
-                        );
-
-                    });
-
-                }
-
-            }
-
-            // Start background music
             musicRequested = true;
 
-            if (youtubeReady) {
-
+            if (musicReady) {
                 startMusic();
-
             }
 
-            // Hide the overlay
-            if (overlay) {
-
-                overlay.classList.add("overlay-hidden");
-
-                overlay.style.display = "none";
-
+            if (startOverlay) {
+                startOverlay.style.display = "none";
             }
-
         });
-
     }
 
-
     /* =====================================
-       13. PAUSE VIDEO AND MUSIC WHEN HIDDEN
+       11. TAB VISIBILITY
     ===================================== */
 
-    document.addEventListener(
-        "visibilitychange",
-        () => {
-
-            if (document.hidden) {
-
-                if (
-                    childhoodVideo &&
-                    !childhoodVideo.paused
-                ) {
-
-                    childhoodVideo.pause();
-
-                }
-
-                pauseMusic();
-
-            }
-
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+            if (video) video.pause();
+            pauseMusic();
         }
-    );
-
+    });
 
     /* =====================================
-       14. RSVP FORM
-       GOOGLE SHEETS + WHATSAPP
+       12. RSVP SUBMISSION
     ===================================== */
 
     if (rsvpForm) {
+        rsvpForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
 
-        rsvpForm.addEventListener(
-            "submit",
-            async (event) => {
+            const submitButton = rsvpForm.querySelector(
+                'button[type="submit"], input[type="submit"]'
+            );
 
-                event.preventDefault();
-
-                if (!rsvpForm.reportValidity()) {
-                    return;
-                }
-
-                const submitButton =
-                    rsvpForm.querySelector(
-                        'button[type="submit"]'
-                    );
-
-                const formData =
-                    new FormData(rsvpForm);
-
-                const guestName =
-                    (formData.get("guestName") || "").trim();
-
-                const contactNumber =
-                    (formData.get("contactNumber") || "").trim();
-
-                const attendance =
-                    formData.get("attendance") || "";
-
-                const numberOfGuests =
-                    formData.get("numberOfGuests") || "1";
-
-                const wishes =
-                    (formData.get("wishes") || "").trim();
-
-
-                // Validate details
-                if (
-                    !guestName ||
-                    !contactNumber ||
-                    !attendance
-                ) {
-
-                    alert("Please complete all required fields.");
-
-                    return;
-
-                }
-
-
-                if (!/^[0-9+\s()-]{7,20}$/.test(contactNumber)) {
-
-                    alert("Please enter a valid contact number.");
-
-                    return;
-
-                }
-
-
-                // Disable button during submission
-                if (submitButton) {
-
-                    submitButton.disabled = true;
-
-                    submitButton.textContent = "SUBMITTING...";
-
-                }
-
-
-                // Prepare data for Google Sheets
-                const sheetData = new URLSearchParams();
-
-                sheetData.append("guestName", guestName);
-
-                sheetData.append("contactNumber", contactNumber);
-
-                sheetData.append("attendance", attendance);
-
-                sheetData.append("numberOfGuests", numberOfGuests);
-
-                sheetData.append("wishes", wishes);
-
-
-                // Prepare WhatsApp message
-                const whatsappMessage = [
-                    "*SAKINA & ABBAS - DAWAT-E-BAAT PAKKI RSVP*",
-                    "",
-                    `*Guest Name:* ${guestName}`,
-                    `*Contact Number:* ${contactNumber}`,
-                    `*Attendance:* ${attendance}`,
-                    `*Number of Guests:* ${numberOfGuests}`,
-                    `*Wishes & Duas:* ${wishes || "Not provided"}`
-                ].join("\n");
-
-
-                const whatsappURL =
-                    "https://wa.me/" +
-                    RSVP_WHATSAPP_NUMBER +
-                    "?text=" +
-                    encodeURIComponent(whatsappMessage);
-
-
-                try {
-
-                    /*
-                     * SEND TO GOOGLE SHEETS
-                     *
-                     * no-cors means the browser cannot read
-                     * Google's response. A resolved fetch
-                     * does not independently confirm that
-                     * the spreadsheet row was saved.
-                     */
-
-                    await fetch(RSVP_GOOGLE_SCRIPT_URL, {
-
-                        method: "POST",
-
-                        mode: "no-cors",
-
-                        body: sheetData
-
-                    });
-
-
-                    // Show thank-you confirmation
-                    if (rsvpConfirmation) {
-
-                        rsvpConfirmation.hidden = false;
-
-                    }
-
-
-                    // Hide the form after submission
-                    rsvpForm.style.display = "none";
-
-
-                    // Open WhatsApp with prefilled message
-                    window.location.href = whatsappURL;
-
-
-                } catch (error) {
-
-                    console.error(
-                        "RSVP submission error:",
-                        error
-                    );
-
-                    alert(
-                        "Something went wrong while submitting your RSVP. Please try again."
-                    );
-
-
-                    if (submitButton) {
-
-                        submitButton.disabled = false;
-
-                        submitButton.textContent = "SEND RSVP ✧";
-
-                    }
-
-                }
-
+            if (submitButton) {
+                submitButton.disabled = true;
+                submitButton.textContent = "Submitting...";
             }
-        );
 
+            const formData = new FormData(rsvpForm);
+
+            const guestName = String(
+                formData.get("guestName") || ""
+            ).trim();
+
+            const contactNumber = String(
+                formData.get("contactNumber") || ""
+            ).trim();
+
+            const attendance = String(
+                formData.get("attendance") || ""
+            ).trim();
+
+            const numberOfGuests = String(
+                formData.get("numberOfGuests") || "1"
+            ).trim();
+
+            const wishes = String(
+                formData.get("wishes") || ""
+            ).trim();
+
+            const contactPattern = /^[0-9+\s()-]{7,20}$/;
+
+            if (!guestName || !contactNumber || !attendance) {
+                alert("Please fill in your name, contact number and attendance.");
+
+                if (submitButton) {
+                    submitButton.disabled = false;
+                    submitButton.textContent = "Submit RSVP";
+                }
+
+                return;
+            }
+
+            if (!contactPattern.test(contactNumber)) {
+                alert("Please enter a valid contact number.");
+
+                if (submitButton) {
+                    submitButton.disabled = false;
+                    submitButton.textContent = "Submit RSVP";
+                }
+
+                return;
+            }
+
+            const data = new URLSearchParams();
+
+            data.append("guestName", guestName);
+            data.append("contactNumber", contactNumber);
+            data.append("attendance", attendance);
+            data.append("numberOfGuests", numberOfGuests);
+            data.append("wishes", wishes);
+
+            const whatsappMessage =
+                "Sakina & Abbas - Dawat-e-Baat Pakki RSVP\n\n" +
+                "Guest Name: " + guestName + "\n" +
+                "Contact Number: " + contactNumber + "\n" +
+                "Attendance: " + attendance + "\n" +
+                "Number of Guests: " + numberOfGuests + "\n" +
+                "Wishes & Duas: " + (wishes || "None") + "\n\n" +
+                "Date: 17th January 2027\n" +
+                "Time: 7:30 PM onwards\n" +
+                "Venue: Shambhala Resort, Bhopal";
+
+            const whatsappURL =
+                "https://wa.me/" +
+                RSVP_WHATSAPP_NUMBER +
+                "?text=" +
+                encodeURIComponent(whatsappMessage);
+
+            try {
+                /*
+                  Google Apps Script is called using no-cors.
+                  The browser cannot read its response in this mode.
+                  Therefore, this confirms only that the request was
+                  sent, not independently that the row was saved.
+                */
+
+                await fetch(RSVP_GOOGLE_SCRIPT_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    body: data
+                });
+
+                if (rsvpConfirmation) {
+                    rsvpConfirmation.hidden = false;
+                    rsvpConfirmation.textContent =
+                        "Your RSVP has been submitted. Please complete the WhatsApp message to confirm.";
+                }
+
+                rsvpForm.reset();
+
+                rsvpForm.style.display = "none";
+
+                window.location.href = whatsappURL;
+
+            } catch (error) {
+                console.error("RSVP submission error:", error);
+
+                alert(
+                    "We could not send your RSVP. Please check your internet connection and try again."
+                );
+
+                if (submitButton) {
+                    submitButton.disabled = false;
+                    submitButton.textContent = "Submit RSVP";
+                }
+            }
+        });
     }
 
-
     /* =====================================
-       15. INITIAL PAGE STATE
+       13. INITIAL PAGE
     ===================================== */
 
-    dots.forEach((dot, index) => {
-
-        dot.classList.toggle(
-            "active",
-            index === 0
-        );
-
-    });
-
-
-    console.log(
-        "Sakina & Abbas invitation website loaded successfully."
-    );
+    goToPage(0);
 
 })();
