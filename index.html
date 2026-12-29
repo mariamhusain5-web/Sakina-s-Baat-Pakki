@@ -1,29 +1,31 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
     <meta name="description" content="A special invitation celebrating Sakina and Abbas. Join us for their Dawat-e-Baat Pakki.">
     <meta name="theme-color" content="#eeeeef">
 
     <title>Sakina & Abbas | Dawat-e-Baat Pakki</title>
 
-    <link rel="stylesheet" href="./style.css">
+    <!-- ONLY ONE STYLESHEET -->
+    <link rel="stylesheet" href="./style.css?v=20261230">
 </head>
 
 <body>
 
-    <!-- DECORATIVE GLITTER -->
+    <!-- GLITTER EFFECT -->
     <div class="glitter-layer" aria-hidden="true"></div>
 
-    <!-- MAIN HORIZONTAL SLIDER -->
+    <!-- MAIN SLIDER -->
     <main class="slider" id="slider">
 
         <div class="slides" id="slides">
 
-            <!-- PAGE 1: OPENING VIDEO -->
+            <!-- PAGE 1: OPENING PAGE -->
             <section class="page opening-page" id="openingPage">
 
                 <div class="opening-content">
@@ -40,14 +42,12 @@
                     </p>
 
                     <div class="video-frame">
-                        <video
-                            id="childhoodVideo"
-                            playsinline
-                            preload="metadata"
-                        >
+
+                        <video id="childhoodVideo" playsinline preload="metadata">
                             <source src="./sakinaabbasnew.mp4" type="video/mp4">
                             Your browser does not support video playback.
                         </video>
+
                     </div>
 
                     <p class="swipe-hint">
@@ -56,7 +56,7 @@
 
                 </div>
 
-                <!-- START EXPERIENCE OVERLAY -->
+                <!-- PLAY OVERLAY -->
                 <div class="sound-start-overlay" id="soundStartOverlay">
 
                     <div class="start-card">
@@ -73,9 +73,10 @@
                             type="button"
                             class="start-button"
                             id="startExperienceBtn"
-                            aria-label="Play invitation video"
-                        >
+                            aria-label="Play invitation video">
+
                             <span class="play-icon">▶</span>
+
                         </button>
 
                         <p class="start-caption">
@@ -122,11 +123,13 @@
                         </p>
 
                         <div class="couple-names">
+
                             <h1>SAKINA</h1>
 
                             <span class="ampersand">&</span>
 
                             <h1>ABBAS</h1>
+
                         </div>
 
                         <p class="groom-surname">
@@ -140,24 +143,35 @@
                         <div class="event-details">
 
                             <div class="detail-item">
+
                                 <span class="detail-icon">✧</span>
+
                                 <p class="detail-heading">DATE</p>
+
                                 <p class="detail-value">
                                     17th January 2027
                                 </p>
+
                             </div>
 
                             <div class="detail-item">
+
                                 <span class="detail-icon">✧</span>
+
                                 <p class="detail-heading">TIME</p>
+
                                 <p class="detail-value">
                                     7:30 PM onwards
                                 </p>
+
                             </div>
 
                             <div class="detail-item">
+
                                 <span class="detail-icon">✧</span>
+
                                 <p class="detail-heading">VENUE</p>
+
                                 <p class="detail-value">
                                     Shambhala Resort, Bhopal
                                 </p>
@@ -166,10 +180,12 @@
                                     class="map-link"
                                     href="https://maps.app.goo.gl/D11fhfDGgMqX3Abf6"
                                     target="_blank"
-                                    rel="noopener noreferrer"
-                                >
+                                    rel="noopener noreferrer">
+
                                     VIEW LOCATION
+
                                 </a>
+
                             </div>
 
                         </div>
@@ -210,7 +226,9 @@
                             ✧ ❀ ✧
                         </div>
 
-                        <p class="eyebrow">WE WOULD LOVE TO HAVE YOU</p>
+                        <p class="eyebrow">
+                            WE WOULD LOVE TO HAVE YOU
+                        </p>
 
                         <h1 class="rsvp-title">
                             Kindly RSVP
@@ -224,6 +242,7 @@
                         <form id="rsvpForm">
 
                             <div class="form-group">
+
                                 <label for="guestName">
                                     Your Name
                                 </label>
@@ -233,11 +252,13 @@
                                     id="guestName"
                                     name="guestName"
                                     placeholder="Enter your name"
-                                    required
-                                >
+                                    required>
+
                             </div>
 
+
                             <div class="form-group">
+
                                 <label for="contactNumber">
                                     Contact Number
                                 </label>
@@ -247,11 +268,13 @@
                                     id="contactNumber"
                                     name="contactNumber"
                                     placeholder="Enter your contact number"
-                                    required
-                                >
+                                    required>
+
                             </div>
 
+
                             <div class="form-group">
+
                                 <label for="attendance">
                                     Will you be joining us?
                                 </label>
@@ -259,19 +282,27 @@
                                 <select
                                     id="attendance"
                                     name="attendance"
-                                    required
-                                >
-                                    <option value="">Please select</option>
+                                    required>
+
+                                    <option value="">
+                                        Please select
+                                    </option>
+
                                     <option value="Joyfully Accept">
                                         Joyfully Accept
                                     </option>
+
                                     <option value="Regretfully Decline">
                                         Regretfully Decline
                                     </option>
+
                                 </select>
+
                             </div>
 
+
                             <div class="form-group">
+
                                 <label for="guestCount">
                                     Number of Guests
                                 </label>
@@ -283,11 +314,13 @@
                                     min="1"
                                     max="50"
                                     value="1"
-                                    required
-                                >
+                                    required>
+
                             </div>
 
+
                             <div class="form-group">
+
                                 <label for="wishes">
                                     Wishes & Duas
                                 </label>
@@ -296,24 +329,28 @@
                                     id="wishes"
                                     name="wishes"
                                     rows="3"
-                                    placeholder="Share your wishes and duas..."
-                                ></textarea>
+                                    placeholder="Share your wishes and duas..."></textarea>
+
                             </div>
+
 
                             <button
                                 type="submit"
-                                class="submit-button"
-                            >
+                                class="submit-button">
+
                                 SEND RSVP ✧
+
                             </button>
 
                         </form>
 
+
+                        <!-- RSVP CONFIRMATION -->
                         <div
                             class="rsvp-thank-you"
                             id="rsvpConfirmation"
-                            hidden
-                        >
+                            hidden>
+
                             <span class="thank-you-icon">✧</span>
 
                             <h2>Thank You!</h2>
@@ -322,7 +359,9 @@
                                 Your response means a lot to us.
                                 We look forward to celebrating together.
                             </p>
+
                         </div>
+
 
                         <p class="rsvp-footer">
                             With love, The Ahmed Family
@@ -339,38 +378,39 @@
     </main>
 
 
-    <!-- PAGE NAVIGATION DOTS -->
+    <!-- PAGE NAVIGATION -->
     <nav class="page-navigation" aria-label="Invitation pages">
 
         <button
             type="button"
             class="page-dot active"
             data-page="0"
-            aria-label="Opening page"
-        ></button>
+            aria-label="Opening page">
+        </button>
 
         <button
             type="button"
             class="page-dot"
             data-page="1"
-            aria-label="Invitation details"
-        ></button>
+            aria-label="Invitation details">
+        </button>
 
         <button
             type="button"
             class="page-dot"
             data-page="2"
-            aria-label="RSVP page"
-        ></button>
+            aria-label="RSVP page">
+        </button>
 
     </nav>
 
 
-    <!-- HIDDEN YOUTUBE MUSIC PLAYER -->
+    <!-- YOUTUBE MUSIC PLAYER -->
     <div id="youtube-player" aria-hidden="true"></div>
 
 
-    <script src="./script.js"></script>
+    <!-- JAVASCRIPT -->
+    <script src="./script.js?v=20261230"></script>
 
 </body>
 </html>
