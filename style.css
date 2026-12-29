@@ -1,807 +1,1010 @@
+
 /* =========================================
    SAKINA & ABBAS
    DAWAT-E-BAAT PAKKI
-   COMPLETE WEBSITE JAVASCRIPT
+   SILVER WHITE GYPSY FLOWERS THEME
 ========================================= */
 
-(() => {
-    "use strict";
 
-    /* =====================================
-       1. ELEMENTS
-    ===================================== */
+/* GENERAL SETTINGS */
 
-    const slider = document.getElementById("slider");
-    const slides = document.getElementById("slides");
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    const soundStartOverlay =
-        document.getElementById("soundStartOverlay");
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #424248;
+    background: #e9e9eb;
+}
 
-    const startExperienceBtn =
-        document.getElementById("startExperienceBtn");
+body {
+    position: relative;
+    isolation: isolate;
+}
 
-    const childhoodVideo =
-        document.getElementById("childhoodVideo");
 
-    const rsvpForm =
-        document.getElementById("rsvpForm");
+/* =========================================
+   BACKGROUND IMAGE
+========================================= */
 
-    const rsvpConfirmation =
-        document.getElementById("rsvpConfirmation");
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -3;
 
-    if (!slider || !slides) {
-        console.error("Slider or slides element was not found.");
-        return;
+    background-image: url("./silver-gypsy-flowers.webp.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    pointer-events: none;
+}
+
+
+/* SOFT SILVER OVERLAY */
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.24),
+            rgba(210,210,216,0.18),
+            rgba(255,255,255,0.25)
+        );
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   GLITTER LAYER
+========================================= */
+
+.glitter-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,0.95) 1px, transparent 2px),
+        radial-gradient(circle, rgba(255,255,255,0.75) 1px, transparent 2px),
+        radial-gradient(circle, rgba(190,190,200,0.7) 1px, transparent 2px);
+
+    background-size:
+        90px 110px,
+        150px 170px,
+        210px 190px;
+
+    background-position:
+        10px 20px,
+        50px 80px,
+        90px 30px;
+
+    animation: glitterMove 16s linear infinite;
+}
+
+@keyframes glitterMove {
+    from {
+        background-position:
+            10px 20px,
+            50px 80px,
+            90px 30px;
     }
 
-    const pages = Array.from(
-        slides.querySelectorAll(".page")
+    to {
+        background-position:
+            100px 160px,
+            180px 250px,
+            260px 180px;
+    }
+}
+
+
+/* =========================================
+   MAIN SLIDER
+========================================= */
+
+.slider {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+.slides {
+    display: flex;
+    width: 300%;
+    height: 100%;
+
+    transform: translate3d(0, 0, 0);
+    transition: transform 1s cubic-bezier(0.22, 0.61, 0.36, 1);
+
+    will-change: transform;
+}
+
+.page {
+    position: relative;
+
+    flex: 0 0 33.333333%;
+    width: 33.333333%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 45px 25px;
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    touch-action: pan-y;
+}
+
+
+/* =========================================
+   OPENING PAGE
+========================================= */
+
+.opening-page {
+    text-align: center;
+}
+
+.opening-content {
+    width: min(680px, 100%);
+    margin: auto;
+    padding: 25px 15px;
+}
+
+.eyebrow {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #777780;
+    margin-bottom: 20px;
+}
+
+.opening-title {
+    font-size: clamp(32px, 5vw, 58px);
+    font-weight: normal;
+    font-style: italic;
+    color: #45454d;
+    text-shadow: 1px 2px 5px rgba(255,255,255,0.9);
+    margin-bottom: 15px;
+}
+
+.opening-subtitle {
+    font-size: clamp(15px, 2vw, 20px);
+    color: #686870;
+    margin-bottom: 28px;
+}
+
+.opening-subtitle span {
+    display: block;
+    margin-top: 7px;
+    font-size: 25px;
+    font-style: italic;
+    color: #505058;
+}
+
+.video-frame {
+    width: min(500px, 90%);
+    margin: 0 auto;
+
+    padding: 8px;
+
+    border: 1px solid rgba(255,255,255,0.95);
+    outline: 1px solid rgba(135,135,145,0.55);
+    outline-offset: 4px;
+
+    background: rgba(255,255,255,0.35);
+
+    box-shadow:
+        0 12px 35px rgba(40,40,50,0.18),
+        inset 0 0 15px rgba(255,255,255,0.8);
+}
+
+.video-frame video {
+    display: block;
+    width: 100%;
+    max-height: 48vh;
+    object-fit: contain;
+    background: #d9d9dc;
+}
+
+.swipe-hint {
+    margin-top: 28px;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #666670;
+}
+
+
+/* =========================================
+   PLAY OVERLAY
+========================================= */
+
+.sound-start-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: rgba(235,235,238,0.91);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.start-card {
+    width: min(390px, 100%);
+    padding: 38px 25px;
+
+    text-align: center;
+
+    background: rgba(255,255,255,0.82);
+
+    border: 1px solid #ffffff;
+    outline: 1px solid rgba(150,150,160,0.5);
+    outline-offset: 5px;
+
+    box-shadow: 0 15px 40px rgba(40,40,50,0.14);
+}
+
+.start-sparkle {
+    font-size: 35px;
+    color: #9999a3;
+    margin-bottom: 15px;
+}
+
+.start-small {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #888892;
+    margin-bottom: 15px;
+}
+
+.start-card h2 {
+    font-size: clamp(22px, 4vw, 29px);
+    font-weight: normal;
+    font-style: italic;
+    color: #4a4a52;
+    margin-bottom: 25px;
+}
+
+.start-button {
+    width: 76px;
+    height: 76px;
+
+    border-radius: 50%;
+    border: 1px solid #ffffff;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #bfc0c8,
+        #f7f7f8
     );
 
-    const totalPages = pages.length;
+    color: #51515a;
+    font-size: 24px;
 
-    if (totalPages === 0) {
-        console.error("No pages were found inside #slides.");
-        return;
-    }
+    box-shadow:
+        0 7px 20px rgba(60,60,70,0.2),
+        inset 0 2px 5px #ffffff;
 
-    /* =====================================
-       2. NAVIGATION SETTINGS
-    ===================================== */
+    cursor: pointer;
+    transition: transform 0.25s ease;
+}
 
-    let currentPage = 0;
-    let navigationLocked = false;
-    let navigationTimer = null;
+.start-button:hover {
+    transform: scale(1.08);
+}
 
-    const TRANSITION_DURATION = 1050;
+.play-icon {
+    display: inline-block;
+    transform: translateX(2px);
+}
 
-    /* =====================================
-       3. PAGE NAVIGATION
-    ===================================== */
+.start-caption {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    color: #888892;
+    margin-top: 20px;
+}
 
-    function updatePageDots() {
-        const dots = document.querySelectorAll(".page-dot");
 
-        dots.forEach((dot, index) => {
-            dot.classList.toggle(
-                "active",
-                index === currentPage
-            );
-        });
-    }
+/* =========================================
+   INVITATION DETAILS PAGE
+========================================= */
 
-    function goToPage(index) {
-        if (navigationLocked) return;
+.details-page {
+    padding-top: 35px;
+    padding-bottom: 35px;
+}
 
-        const nextPage = Math.max(
-            0,
-            Math.min(index, totalPages - 1)
-        );
+.invitation-card {
+    width: min(760px, 100%);
+    margin: auto;
 
-        if (nextPage === currentPage) return;
+    padding: 12px;
 
-        currentPage = nextPage;
+    background: rgba(255,255,255,0.64);
 
-        const percentage = (100 / totalPages) * currentPage;
+    border: 1px solid rgba(255,255,255,0.95);
+    outline: 1px solid rgba(145,145,155,0.55);
+    outline-offset: 4px;
 
-        slides.style.transform =
-            `translate3d(-${percentage}%, 0, 0)`;
+    box-shadow:
+        0 15px 45px rgba(50,50,60,0.15),
+        inset 0 0 25px rgba(255,255,255,0.6);
+}
 
-        updatePageDots();
+.invitation-inner {
+    padding: 30px 35px;
 
-        pages.forEach((page, index) => {
-            if (index !== currentPage) {
-                page.scrollTop = 0;
-            }
-        });
+    text-align: center;
 
-        navigationLocked = true;
+    border: 1px solid rgba(160,160,170,0.45);
+    background: rgba(255,255,255,0.35);
+}
 
-        clearTimeout(navigationTimer);
+.floral-decoration {
+    color: #9999a2;
+    font-size: 22px;
+    letter-spacing: 8px;
+    text-align: center;
+}
 
-        navigationTimer = setTimeout(() => {
-            navigationLocked = false;
-        }, TRANSITION_DURATION);
-    }
+.top-floral {
+    margin-bottom: 20px;
+}
 
-    /* =====================================
-       4. PAGE DOT CLICK
-    ===================================== */
+.bottom-floral {
+    margin-top: 22px;
+}
 
-    document.querySelectorAll(".page-dot").forEach(
-        (dot, index) => {
-            dot.addEventListener("click", () => {
-                goToPage(index);
-            });
-        }
+.bismillah {
+    font-size: clamp(25px, 3vw, 34px);
+    color: #55555e;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.religious-line {
+    max-width: 520px;
+    margin: 0 auto;
+
+    font-size: 14px;
+    line-height: 1.8;
+    font-style: italic;
+    color: #73737c;
+}
+
+.silver-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    margin: 20px auto;
+    color: #9a9aa4;
+    font-size: 18px;
+}
+
+.silver-divider::before,
+.silver-divider::after {
+    content: "";
+    width: 75px;
+    height: 1px;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        #a7a7b0,
+        transparent
+    );
+}
+
+.family-intro {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #777780;
+    margin-bottom: 16px;
+}
+
+.invitation-label {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #777780;
+    margin-bottom: 18px;
+}
+
+.couple-names {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.couple-names h1 {
+    font-size: clamp(37px, 6vw, 64px);
+    font-weight: normal;
+    font-style: italic;
+    letter-spacing: 3px;
+    color: #55555e;
+
+    text-shadow:
+        1px 1px 0 #ffffff,
+        2px 3px 5px rgba(80,80,90,0.18);
+}
+
+.ampersand {
+    font-size: 30px;
+    font-style: italic;
+    color: #a0a0a9;
+}
+
+.groom-surname {
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: #777780;
+    margin-top: 5px;
+}
+
+.event-details {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 35px;
+
+    margin: 25px auto 15px;
+}
+
+.detail-item {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+}
+
+.detail-icon {
+    font-size: 17px;
+    color: #9999a3;
+}
+
+.detail-heading {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #888892;
+    margin: 8px 0;
+}
+
+.detail-value {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #50505a;
+}
+
+.map-link {
+    display: inline-block;
+    margin-top: 9px;
+
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    color: #666670;
+    text-decoration: none;
+
+    border-bottom: 1px solid #aaaab3;
+    padding-bottom: 4px;
+}
+
+.map-link:hover {
+    color: #22222a;
+}
+
+.closing-message {
+    max-width: 470px;
+    margin: 0 auto;
+
+    font-size: 14px;
+    line-height: 1.8;
+    font-style: italic;
+    color: #686872;
+}
+
+.family-signature {
+    margin-top: 15px;
+    font-size: 15px;
+    line-height: 1.7;
+    font-style: italic;
+    color: #55555e;
+}
+
+
+/* =========================================
+   RSVP PAGE
+========================================= */
+
+.rsvp-page {
+    padding-top: 35px;
+    padding-bottom: 35px;
+}
+
+.rsvp-card {
+    width: min(540px, 100%);
+    margin: auto;
+
+    padding: 12px;
+
+    background: rgba(255,255,255,0.68);
+
+    border: 1px solid #ffffff;
+    outline: 1px solid rgba(145,145,155,0.55);
+    outline-offset: 4px;
+
+    box-shadow: 0 15px 40px rgba(40,40,50,0.14);
+}
+
+.rsvp-inner {
+    padding: 30px 35px;
+    text-align: center;
+
+    border: 1px solid rgba(160,160,170,0.4);
+    background: rgba(255,255,255,0.35);
+}
+
+.rsvp-title {
+    font-size: clamp(35px, 5vw, 48px);
+    font-weight: normal;
+    font-style: italic;
+    color: #51515a;
+    margin: 10px 0;
+}
+
+.rsvp-subtitle {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #777780;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 17px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #62626b;
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    display: block;
+    width: 100%;
+
+    padding: 12px 13px;
+
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #4d4d56;
+
+    background: rgba(255,255,255,0.78);
+
+    border: 1px solid #c7c7ce;
+    border-radius: 2px;
+
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #858590;
+    box-shadow: 0 0 0 2px rgba(160,160,170,0.13);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+.submit-button {
+    display: block;
+    width: 100%;
+
+    margin-top: 22px;
+    padding: 14px;
+
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+
+    color: #4e4e58;
+
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #c5c5cd,
+        #f8f8f9
     );
 
-    /* =====================================
-       5. INTERACTIVE ELEMENT CHECK
-    ===================================== */
+    border: 1px solid #ffffff;
+    box-shadow: 0 5px 15px rgba(60,60,70,0.15);
 
-    function isInteractiveElement(element) {
-        if (!element || !element.closest) return false;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
 
-        return Boolean(
-            element.closest(
-                "a, button, input, textarea, select, label, video, audio"
-            )
-        );
+.submit-button:hover {
+    transform: translateY(-2px);
+}
+
+.rsvp-thank-you {
+    padding: 25px 10px;
+    text-align: center;
+}
+
+.rsvp-thank-you[hidden] {
+    display: none !important;
+}
+
+.thank-you-icon {
+    display: block;
+    font-size: 35px;
+    color: #9999a3;
+    margin-bottom: 10px;
+}
+
+.rsvp-thank-you h2 {
+    font-size: 32px;
+    font-weight: normal;
+    font-style: italic;
+    color: #55555e;
+    margin-bottom: 12px;
+}
+
+.rsvp-thank-you p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #777780;
+}
+
+.rsvp-footer {
+    margin-top: 25px;
+    font-size: 13px;
+    font-style: italic;
+    color: #777780;
+}
+
+
+/* =========================================
+   PAGE NAVIGATION DOTS
+========================================= */
+
+.page-navigation {
+    position: fixed;
+    z-index: 30;
+
+    bottom: 18px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 9px 15px;
+
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 30px;
+
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.page-dot {
+    width: 8px;
+    height: 8px;
+
+    border: 1px solid #85858f;
+    border-radius: 50%;
+
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+}
+
+.page-dot.active {
+    width: 19px;
+    border-radius: 10px;
+    background: #888892;
+}
+
+
+/* =========================================
+   HIDDEN YOUTUBE PLAYER
+========================================= */
+
+#youtube-player {
+    position: fixed;
+    width: 1px;
+    height: 1px;
+    left: -10px;
+    top: -10px;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .page {
+        padding: 35px 22px;
     }
 
-    /* =====================================
-       6. MOBILE TOUCH SWIPING
-       VERTICAL SCROLL WORKS EVERYWHERE
-    ===================================== */
-
-    let touchStartX = 0;
-    let touchStartY = 0;
-    let touchStartTime = 0;
-
-    let touchActive = false;
-    let touchDirection = null;
-    let touchStartedOnInteractive = false;
-
-    const MOBILE_SWIPE_DISTANCE = 65;
-    const MOBILE_MAX_VERTICAL_MOVEMENT = 85;
-    const MOBILE_MAX_SWIPE_TIME = 1500;
-
-    slider.addEventListener("touchstart", (event) => {
-        if (event.touches.length !== 1) {
-            touchActive = false;
-            return;
-        }
-
-        const touch = event.touches[0];
-
-        touchStartX = touch.clientX;
-        touchStartY = touch.clientY;
-        touchStartTime = Date.now();
-
-        touchActive = true;
-        touchDirection = null;
-
-        touchStartedOnInteractive =
-            isInteractiveElement(event.target);
-
-    }, { passive: true });
-
-    slider.addEventListener("touchmove", (event) => {
-        if (!touchActive) return;
-
-        if (event.touches.length !== 1) {
-            touchActive = false;
-            return;
-        }
-
-        const touch = event.touches[0];
-
-        const differenceX =
-            touch.clientX - touchStartX;
-
-        const differenceY =
-            touch.clientY - touchStartY;
-
-        if (!touchDirection) {
-            if (
-                Math.abs(differenceX) > 12 ||
-                Math.abs(differenceY) > 12
-            ) {
-                touchDirection =
-                    Math.abs(differenceX) >
-                    Math.abs(differenceY) * 1.2
-                        ? "horizontal"
-                        : "vertical";
-            }
-        }
-
-        // Native vertical scrolling is never prevented.
-
-    }, { passive: true });
-
-    slider.addEventListener("touchend", (event) => {
-        if (!touchActive) return;
-
-        touchActive = false;
-
-        if (!event.changedTouches.length) return;
-
-        const touch = event.changedTouches[0];
-
-        const differenceX =
-            touch.clientX - touchStartX;
-
-        const differenceY =
-            touch.clientY - touchStartY;
-
-        const elapsed = Date.now() - touchStartTime;
-
-        if (touchDirection !== "horizontal") return;
-
-        if (touchStartedOnInteractive) return;
-
-        if (
-            Math.abs(differenceY) >
-            MOBILE_MAX_VERTICAL_MOVEMENT
-        ) return;
-
-        if (
-            Math.abs(differenceX) <
-            MOBILE_SWIPE_DISTANCE
-        ) return;
-
-        if (elapsed > MOBILE_MAX_SWIPE_TIME) return;
-
-        if (navigationLocked) return;
-
-        if (differenceX < 0) {
-            goToPage(currentPage + 1);
-        } else {
-            goToPage(currentPage - 1);
-        }
-
-    }, { passive: true });
-
-    slider.addEventListener("touchcancel", () => {
-        touchActive = false;
-        touchDirection = null;
-        touchStartedOnInteractive = false;
-    }, { passive: true });
-
-    /* =====================================
-       7. LAPTOP / DESKTOP MOUSE DRAG
-    ===================================== */
-
-    let mouseStartX = 0;
-    let mouseStartY = 0;
-    let mouseDragging = false;
-    let mouseStartedOnInteractive = false;
-
-    const DESKTOP_SWIPE_DISTANCE = 110;
-
-    slider.addEventListener("mousedown", (event) => {
-        if (event.button !== 0) return;
-
-        mouseStartX = event.clientX;
-        mouseStartY = event.clientY;
-
-        mouseDragging = true;
-
-        mouseStartedOnInteractive =
-            isInteractiveElement(event.target);
-    });
-
-    window.addEventListener("mouseup", (event) => {
-        if (!mouseDragging) return;
-
-        mouseDragging = false;
-
-        if (mouseStartedOnInteractive) return;
-
-        const differenceX =
-            event.clientX - mouseStartX;
-
-        const differenceY =
-            event.clientY - mouseStartY;
-
-        if (
-            Math.abs(differenceX) <
-            DESKTOP_SWIPE_DISTANCE
-        ) return;
-
-        if (
-            Math.abs(differenceX) <
-            Math.abs(differenceY) * 1.2
-        ) return;
-
-        if (differenceX < 0) {
-            goToPage(currentPage + 1);
-        } else {
-            goToPage(currentPage - 1);
-        }
-    });
-
-    /* =====================================
-       8. TRACKPAD HORIZONTAL SCROLL
-    ===================================== */
-
-    let lastWheelNavigation = 0;
-
-    slider.addEventListener("wheel", (event) => {
-        const horizontalMovement =
-            Math.abs(event.deltaX);
-
-        const verticalMovement =
-            Math.abs(event.deltaY);
-
-        if (horizontalMovement <= verticalMovement) {
-            return;
-        }
-
-        if (horizontalMovement < 35) return;
-
-        const now = Date.now();
-
-        if (now - lastWheelNavigation < 1100) {
-            return;
-        }
-
-        if (navigationLocked) return;
-
-        event.preventDefault();
-
-        lastWheelNavigation = now;
-
-        if (event.deltaX > 0) {
-            goToPage(currentPage + 1);
-        } else {
-            goToPage(currentPage - 1);
-        }
-
-    }, { passive: false });
-
-    /* =====================================
-       9. KEYBOARD NAVIGATION
-    ===================================== */
-
-    document.addEventListener("keydown", (event) => {
-        const activeElement = document.activeElement;
-
-        const isTyping =
-            activeElement &&
-            (
-                activeElement.tagName === "INPUT" ||
-                activeElement.tagName === "TEXTAREA" ||
-                activeElement.tagName === "SELECT" ||
-                activeElement.isContentEditable
-            );
-
-        if (isTyping) return;
-
-        if (event.key === "ArrowRight") {
-            event.preventDefault();
-            goToPage(currentPage + 1);
-        }
-
-        if (event.key === "ArrowLeft") {
-            event.preventDefault();
-            goToPage(currentPage - 1);
-        }
-    });
-
-    /* =====================================
-       10. CHILDHOOD VIDEO
-    ===================================== */
-
-    if (childhoodVideo) {
-        childhoodVideo.muted = true;
-        childhoodVideo.loop = true;
-        childhoodVideo.playsInline = true;
-
-        const playChildhoodVideo = () => {
-            const playPromise = childhoodVideo.play();
-
-            if (playPromise !== undefined) {
-                playPromise.catch(() => {
-                    console.log(
-                        "Childhood video will play after user interaction."
-                    );
-                });
-            }
-        };
-
-        playChildhoodVideo();
-
-        document.addEventListener(
-            "visibilitychange",
-            () => {
-                if (document.hidden) {
-                    childhoodVideo.pause();
-                } else {
-                    playChildhoodVideo();
-                }
-            }
-        );
+    .invitation-inner {
+        padding: 25px 22px;
     }
 
-    /* =====================================
-       11. YOUTUBE MUSIC SETTINGS
-    ===================================== */
-
-    const YOUTUBE_VIDEO_ID = "LJRA8UrlqCM";
-
-    const MUSIC_START = 27.73;
-    const MUSIC_END = 36.56;
-
-    const MUSIC_VOLUME = 55;
-
-    let youtubePlayer = null;
-    let youtubeReady = false;
-    let musicStarted = false;
-    let musicLoopTimer = null;
-
-    /* =====================================
-       12. LOAD YOUTUBE API
-    ===================================== */
-
-    function loadYouTubeAPI() {
-        if (window.YT && window.YT.Player) {
-            createYouTubePlayer();
-            return;
-        }
-
-        if (
-            document.querySelector(
-                'script[src="https://www.youtube.com/iframe_api"]'
-            )
-        ) {
-            return;
-        }
-
-        const script = document.createElement("script");
-
-        script.src =
-            "https://www.youtube.com/iframe_api";
-
-        document.head.appendChild(script);
+    .event-details {
+        gap: 20px;
     }
 
-    window.onYouTubeIframeAPIReady = function () {
-        createYouTubePlayer();
-    };
+}
 
-    /* =====================================
-       13. CREATE YOUTUBE PLAYER
-    ===================================== */
 
-    function createYouTubePlayer() {
-        if (youtubePlayer || !window.YT) return;
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
 
-        const playerContainer =
-            document.getElementById("youtube-player");
+@media (max-width: 600px) {
 
-        if (!playerContainer) {
-            console.warn("YouTube player container missing.");
-            return;
-        }
-
-        youtubePlayer = new YT.Player(
-            "youtube-player",
-            {
-                width: "1",
-                height: "1",
-
-                videoId: YOUTUBE_VIDEO_ID,
-
-                playerVars: {
-                    autoplay: 0,
-                    controls: 0,
-                    disablekb: 1,
-                    fs: 0,
-                    modestbranding: 1,
-                    playsinline: 1,
-                    rel: 0
-                },
-
-                events: {
-                    onReady: (event) => {
-                        youtubeReady = true;
-
-                        event.target.setVolume(
-                            MUSIC_VOLUME
-                        );
-
-                        if (musicStarted) {
-                            startMusic();
-                        }
-                    },
-
-                    onStateChange: (event) => {
-                        if (
-                            event.data === YT.PlayerState.ENDED
-                        ) {
-                            restartMusicSegment();
-                        }
-                    },
-
-                    onError: (event) => {
-                        console.warn(
-                            "YouTube music error:",
-                            event.data
-                        );
-                    }
-                }
-            }
-        );
+    .slider {
+        height: 100vh;
+        height: 100dvh;
     }
 
-    /* =====================================
-       14. START MUSIC
-    ===================================== */
+    .page {
+        align-items: flex-start;
+        justify-content: flex-start;
 
-    function startMusic() {
-        musicStarted = true;
+        padding: 24px 16px 65px;
 
-        if (!youtubeReady || !youtubePlayer) {
-            return;
-        }
-
-        try {
-            youtubePlayer.setVolume(MUSIC_VOLUME);
-
-            const currentTime =
-                youtubePlayer.getCurrentTime();
-
-            if (
-                currentTime < MUSIC_START ||
-                currentTime >= MUSIC_END
-            ) {
-                youtubePlayer.seekTo(
-                    MUSIC_START,
-                    true
-                );
-            }
-
-            youtubePlayer.playVideo();
-
-            startMusicLoop();
-
-        } catch (error) {
-            console.warn("Music could not start:", error);
-        }
+        overflow-y: auto;
+        overflow-x: hidden;
     }
 
-    /* =====================================
-       15. MUSIC LOOP
-       REPEATS ONLY THE SELECTED SECTION
-    ===================================== */
-
-    function startMusicLoop() {
-        clearInterval(musicLoopTimer);
-
-        musicLoopTimer = setInterval(() => {
-            if (!youtubeReady || !youtubePlayer) return;
-
-            try {
-                const playerState =
-                    youtubePlayer.getPlayerState();
-
-                if (
-                    playerState !==
-                    YT.PlayerState.PLAYING
-                ) return;
-
-                const currentTime =
-                    youtubePlayer.getCurrentTime();
-
-                if (currentTime >= MUSIC_END) {
-                    youtubePlayer.seekTo(
-                        MUSIC_START,
-                        true
-                    );
-
-                    youtubePlayer.playVideo();
-                }
-
-            } catch (error) {
-                console.warn(
-                    "Music loop check failed:",
-                    error
-                );
-            }
-
-        }, 250);
+    .opening-content {
+        margin: auto;
+        padding: 20px 5px;
     }
 
-    /* =====================================
-       16. RESTART MUSIC SEGMENT
-    ===================================== */
-
-    function restartMusicSegment() {
-        if (!youtubeReady || !youtubePlayer) return;
-
-        try {
-            youtubePlayer.seekTo(
-                MUSIC_START,
-                true
-            );
-
-            youtubePlayer.playVideo();
-
-        } catch (error) {
-            console.warn(error);
-        }
+    .eyebrow {
+        font-size: 9px;
+        letter-spacing: 3px;
+        margin-bottom: 15px;
     }
 
-    /* =====================================
-       17. PAUSE MUSIC
-    ===================================== */
-
-    function pauseMusic() {
-        musicStarted = false;
-
-        clearInterval(musicLoopTimer);
-
-        if (youtubeReady && youtubePlayer) {
-            try {
-                youtubePlayer.pauseVideo();
-            } catch (error) {
-                console.warn(error);
-            }
-        }
+    .opening-title {
+        font-size: 34px;
     }
 
-    /* =====================================
-       18. START EXPERIENCE BUTTON
-    ===================================== */
-
-    function startExperience() {
-        if (startExperienceBtn) {
-            startExperienceBtn.disabled = true;
-        }
-
-        if (childhoodVideo) {
-            const playPromise = childhoodVideo.play();
-
-            if (playPromise !== undefined) {
-                playPromise.catch(() => {});
-            }
-        }
-
-        startMusic();
-
-        if (soundStartOverlay) {
-            soundStartOverlay.classList.add("hidden");
-
-            setTimeout(() => {
-                soundStartOverlay.style.display = "none";
-            }, 700);
-        }
-
-        document.dispatchEvent(
-            new CustomEvent("invitationStarted")
-        );
+    .opening-subtitle {
+        font-size: 14px;
+        margin-bottom: 22px;
     }
 
-    if (startExperienceBtn) {
-        startExperienceBtn.addEventListener(
-            "click",
-            startExperience
-        );
+    .opening-subtitle span {
+        font-size: 22px;
     }
 
-    /* =====================================
-       19. RSVP FORM
-    ===================================== */
-
-    function escapeHTML(value) {
-        return String(value).replace(
-            /[&<>"']/g,
-            (character) => {
-                const characters = {
-                    "&": "&amp;",
-                    "<": "&lt;",
-                    ">": "&gt;",
-                    '"': "&quot;",
-                    "'": "&#039;"
-                };
-
-                return characters[character];
-            }
-        );
+    .video-frame {
+        width: 94%;
+        padding: 5px;
     }
 
-    if (rsvpForm) {
-        rsvpForm.addEventListener(
-            "submit",
-            (event) => {
-                event.preventDefault();
-
-                const formData =
-                    new FormData(rsvpForm);
-
-                const guestName = String(
-                    formData.get("guestName") || ""
-                ).trim();
-
-                const contactNumber = String(
-                    formData.get("contactNumber") || ""
-                ).trim();
-
-                const attendance = String(
-                    formData.get("attendance") || ""
-                ).trim();
-
-                const numberOfGuests = String(
-                    formData.get("numberOfGuests") || ""
-                ).trim();
-
-                const wishes = String(
-                    formData.get("wishes") || ""
-                ).trim();
-
-                if (
-                    !guestName ||
-                    !contactNumber ||
-                    !attendance
-                ) {
-                    alert(
-                        "Please complete the required RSVP details."
-                    );
-
-                    return;
-                }
-
-                const response = {
-                    guestName,
-                    contactNumber,
-                    attendance,
-                    numberOfGuests,
-                    wishes,
-                    submittedAt: new Date().toISOString()
-                };
-
-                console.log(
-                    "RSVP response:",
-                    response
-                );
-
-                if (rsvpConfirmation) {
-                    rsvpConfirmation.innerHTML =
-                        `Thank you, ${escapeHTML(guestName)}!<br>
-                        Your response has been prepared.`;
-
-                    rsvpConfirmation.classList.add("show");
-                }
-
-                rsvpForm.reset();
-            }
-        );
+    .video-frame video {
+        max-height: 40vh;
     }
 
-    /* =====================================
-       20. VISIBILITY CHANGE
-    ===================================== */
+    .swipe-hint {
+        font-size: 8px;
+        letter-spacing: 2px;
+        line-height: 1.7;
+        margin-top: 22px;
+    }
 
-    document.addEventListener(
-        "visibilitychange",
-        () => {
-            if (document.hidden) {
-                pauseMusic();
+    .start-card {
+        padding: 30px 18px;
+    }
 
-                if (childhoodVideo) {
-                    childhoodVideo.pause();
-                }
-            } else {
-                if (musicStarted) {
-                    startMusic();
-                }
+    .start-card h2 {
+        font-size: 24px;
+    }
 
-                if (childhoodVideo) {
-                    const playPromise =
-                        childhoodVideo.play();
+    .start-button {
+        width: 68px;
+        height: 68px;
+    }
 
-                    if (playPromise !== undefined) {
-                        playPromise.catch(() => {});
-                    }
-                }
-            }
-        }
-    );
+    .invitation-card,
+    .rsvp-card {
+        width: 100%;
+        margin: auto;
+        padding: 7px;
+    }
 
-    /* =====================================
-       21. INITIAL SETTINGS
-    ===================================== */
+    .invitation-inner,
+    .rsvp-inner {
+        padding: 24px 15px;
+    }
 
-    slides.style.transform = "translate3d(0, 0, 0)";
+    .bismillah {
+        font-size: 26px;
+    }
 
-    updatePageDots();
+    .religious-line {
+        font-size: 12px;
+    }
 
-    loadYouTubeAPI();
+    .family-intro {
+        font-size: 9px;
+        letter-spacing: 2px;
+        line-height: 1.8;
+    }
 
-    console.log(
-        "Sakina & Abbas invitation website loaded."
-    );
+    .invitation-label {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
 
-})();
+    .couple-names {
+        gap: 7px;
+    }
+
+    .couple-names h1 {
+        font-size: 40px;
+        letter-spacing: 1px;
+    }
+
+    .ampersand {
+        font-size: 24px;
+    }
+
+    .groom-surname {
+        font-size: 10px;
+        letter-spacing: 4px;
+    }
+
+    .event-details {
+        flex-direction: column;
+        gap: 18px;
+        margin-top: 20px;
+    }
+
+    .detail-item {
+        width: 100%;
+    }
+
+    .detail-value {
+        font-size: 14px;
+    }
+
+    .silver-divider {
+        margin: 16px auto;
+    }
+
+    .closing-message {
+        font-size: 12px;
+    }
+
+    .family-signature {
+        font-size: 14px;
+    }
+
+    .rsvp-title {
+        font-size: 36px;
+    }
+
+    .rsvp-subtitle {
+        font-size: 12px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        font-size: 16px;
+    }
+
+    .page-navigation {
+        bottom: 10px;
+    }
+
+}
+
+
+/* =========================================
+   SHORT SCREEN / LANDSCAPE SUPPORT
+========================================= */
+
+@media (max-height: 650px) and (min-width: 601px) {
+
+    .page {
+        padding-top: 18px;
+        padding-bottom: 45px;
+    }
+
+    .invitation-inner {
+        padding-top: 18px;
+        padding-bottom: 18px;
+    }
+
+    .top-floral,
+    .bottom-floral {
+        margin: 8px 0;
+    }
+
+    .silver-divider {
+        margin: 12px auto;
+    }
+
+    .event-details {
+        margin: 15px auto 10px;
+    }
+
+}
+
+
+/* =========================================
+   REDUCE MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
