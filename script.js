@@ -18,8 +18,7 @@
     const RSVP_WHATSAPP_NUMBER = "919977246526";
 
     const MUSIC_VIDEO_ID = "LJRA8UrlqCM";
-    const MUSIC_START = 27.73;
-    const MUSIC_END = 36.56;
+    const MUSIC_START = 87;
     const MUSIC_VOLUME = 55;
 
     /* =====================================
@@ -278,6 +277,8 @@
 
     /* =====================================
        9. YOUTUBE MUSIC
+       START AT 1:27 UNTIL END
+       THEN REPEAT FROM 1:27
     ===================================== */
 
     function loadYouTubeAPI() {
@@ -426,7 +427,14 @@
                     const currentTime =
                         musicPlayer.getCurrentTime();
 
-                    if (currentTime >= MUSIC_END) {
+                    const duration =
+                        musicPlayer.getDuration();
+
+                    // Restart from 1:27 at the end of the song
+                    if (
+                        duration > MUSIC_START &&
+                        currentTime >= duration - 0.5
+                    ) {
 
                         musicPlayer.seekTo(
                             MUSIC_START,
