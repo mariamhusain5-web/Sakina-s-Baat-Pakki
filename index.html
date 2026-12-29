@@ -3,55 +3,71 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
     <meta name="description"
-        content="A special invitation celebrating Sakina and Abbas. Join us for their Dawat-e-Baat Pakki.">
+          content="A special invitation celebrating Sakina and Abbas. Join us for their Dawat-e-Baat Pakki.">
 
     <meta name="theme-color" content="#eeeaf2">
 
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <meta name="apple-mobile-web-app-status-bar-style"
+          content="default">
+
+    <meta name="format-detection" content="telephone=no">
+
     <title>Sakina & Abbas | Dawat-e-Baat Pakki</title>
 
+    <!-- GOOGLE FONTS -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
+
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css">
+    <!-- MAIN CSS -->
+
+    <link rel="stylesheet" href="./style.css?v=20261229">
+
+    <!-- MOBILE RESPONSIVE CSS -->
+
+    <link rel="stylesheet" href="./mobile.css?v=20261229">
+
 </head>
 
-<body class="experience-paused">
+<body>
 
-    <!-- BACKGROUND -->
-    <div class="sparkle-background" aria-hidden="true"></div>
+    <!-- =====================================
+         SOUND START OVERLAY
+    ====================================== -->
 
-
-    <!-- START EXPERIENCE OVERLAY -->
-    <div id="soundStartOverlay" class="sound-start-overlay">
+    <div class="sound-start-overlay" id="soundStartOverlay">
 
         <div class="sound-start-content">
 
             <p class="sound-small-heading">
-                A LITTLE SURPRISE AWAITS...
+                A LITTLE SURPRISE FOR YOU
             </p>
 
-            <h1>Play to see the cutest video</h1>
-
             <button
-                id="startExperienceBtn"
                 class="big-play-button"
+                id="startExperienceBtn"
                 type="button"
-                aria-label="Play video and start the invitation">
+                aria-label="Play invitation">
 
                 <span>▶</span>
 
             </button>
 
             <p class="sound-tap-text">
-                TAP TO PLAY WITH SOUND
+                PLAY TO SEE THE CUTEST VIDEO
             </p>
 
         </div>
@@ -59,19 +75,22 @@
     </div>
 
 
-    <!-- MAIN HORIZONTAL SLIDER -->
+    <!-- =====================================
+         MAIN SLIDER
+    ====================================== -->
+
     <main class="slider" id="slider">
 
         <div class="slides" id="slides">
 
 
             <!-- =================================
-                 PAGE 1: OPENING
+                 PAGE 1: OPENING PAGE
             ================================== -->
 
             <section class="page opening-page" id="openingPage">
 
-                <div class="opening-content" id="openingContent">
+                <div class="opening-content">
 
                     <p class="opening-small-text">
                         A SPECIAL INVITATION
@@ -82,8 +101,7 @@
                     </h1>
 
                     <p class="opening-subtitle">
-                        Celebrating the happiness of
-                        <strong>Sakina & Abbas</strong>
+                        Celebrating the happiness of Sakina & Abbas
                     </p>
 
 
@@ -91,19 +109,18 @@
 
                         <div class="video-decorative-border">
 
-                            <div class="memory-heading">
-                                A LITTLE COLLECTION OF MEMORIES
-                            </div>
+                            <p class="memory-heading">
+                                A LITTLE JOURNEY OF MEMORIES
+                            </p>
 
                             <div class="video-frame">
 
                                 <video
                                     id="childhoodVideo"
-                                    muted
-                                    loop
                                     playsinline
-                                    controls
-                                    preload="metadata">
+                                    webkit-playsinline
+                                    preload="metadata"
+                                    controls>
 
                                     <source
                                         src="./sakinaabbasnew.mp4"
@@ -115,18 +132,16 @@
 
                             </div>
 
+                            <p class="opening-caption">
+                                Every beautiful story has a beginning...
+                            </p>
+
                         </div>
 
                     </div>
 
 
-                    <p class="opening-caption">
-                        A beautiful journey, a special beginning
-                        and memories to cherish forever.
-                    </p>
-
-
-                    <p class="opening-swipe-hint" id="openingSwipeHint">
+                    <p class="opening-swipe-hint">
                         SWIPE LEFT TO EXPLORE THE INVITATION
                         <span>←</span>
                     </p>
@@ -147,54 +162,72 @@
 
                     <div class="invitation-inner">
 
-                        <p class="bismillah">
+
+                        <!-- BISMILLAH -->
+
+                        <p class="bismillah" dir="rtl">
                             بسم الله الرحمن الرحيم
                         </p>
 
 
+                        <!-- RELIGIOUS LINE -->
+
                         <p class="religious-line">
-                            Under the Saya of Panjetan Pak &
-                            Duas of Dai al-Mutlaq (T.U.S.)
+                            Under the Saya of Panjetan Pak
+                            & Duas of Dai al-Mutlaq (T.U.S.)
                         </p>
 
+
+                        <!-- FAMILY INVITATION -->
 
                         <p class="family-invitation">
                             THE AHMED'S WARMLY INVITE YOU TO
                         </p>
 
 
+                        <!-- COUPLE NAMES -->
+
                         <div class="couple-names">
 
-                            <h1>Sakina</h1>
+                            <span>Sakina</span>
 
-                            <span class="and-symbol">&</span>
+                            <span class="and-symbol">
+                                &
+                            </span>
 
-                            <h1>Abbas</h1>
+                            <span>Abbas</span>
 
                         </div>
 
 
-                        <p class="event-heading">
+                        <!-- EVENT HEADING -->
+
+                        <h2 class="event-heading">
                             DAWAT-E-BAAT PAKKI
-                        </p>
+                        </h2>
 
 
                         <div class="ornamental-divider">
-                            ❧ ❧ ❧
+                            ❀ ✧ ❀
                         </div>
 
+
+                        <!-- EVENT DETAILS -->
 
                         <div class="event-info-row">
 
+
+                            <!-- DATE -->
+
                             <div class="event-info-item">
 
-                                <span class="event-label">
+                                <p class="event-label">
                                     DATE
-                                </span>
+                                </p>
 
-                                <span class="event-value">
+                                <p class="event-value">
                                     17th January 2027
-                                </span>
+                                </p>
 
                             </div>
 
@@ -202,15 +235,17 @@
                             <span class="event-separator">|</span>
 
 
+                            <!-- TIME -->
+
                             <div class="event-info-item">
 
-                                <span class="event-label">
+                                <p class="event-label">
                                     TIME
-                                </span>
+                                </p>
 
-                                <span class="event-value">
+                                <p class="event-value">
                                     7:30 PM onwards
-                                </span>
+                                </p>
 
                             </div>
 
@@ -218,49 +253,55 @@
                             <span class="event-separator">|</span>
 
 
+                            <!-- LOCATION -->
+
                             <div class="event-info-item">
 
-                                <span class="event-label">
+                                <p class="event-label">
                                     VENUE
-                                </span>
+                                </p>
 
-                                <span class="event-value">
+                                <p class="event-value">
                                     Shambhala Resort, Bhopal
-                                </span>
+                                </p>
+
+                                <a
+                                    class="location-link"
+                                    href="https://maps.app.goo.gl/D11fhfDGgMqX3Abf6"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+
+                                    VIEW LOCATION
+
+                                </a>
 
                             </div>
 
                         </div>
-
-
-                        <a
-                            class="location-link"
-                            href="https://maps.app.goo.gl/D11fhfDGgMqX3Abf6"
-                            target="_blank"
-                            rel="noopener noreferrer">
-
-                            <span>
-                                VIEW LOCATION ON GOOGLE MAPS
-                            </span>
-
-                        </a>
 
 
                         <div class="ornamental-divider">
-                            ❧ ❧ ❧
+                            ❀ ✧ ❀
                         </div>
 
+
+                        <!-- INVITATION FOOTER -->
 
                         <p class="invitation-footer">
                             Do join us for the celebration and shower
                             the couple with your duas.
                         </p>
 
-
                         <p class="family-footer">
-                            With love,<br>
-                            The Ahmed Family
+                            With love, The Ahmed Family
                         </p>
+
+
+                        <p class="opening-swipe-hint">
+                            SWIPE LEFT TO RSVP
+                            <span>←</span>
+                        </p>
+
 
                     </div>
 
@@ -280,23 +321,29 @@
 
                     <div class="rsvp-inner">
 
+
                         <p class="rsvp-small-heading">
                             WE WOULD LOVE TO HAVE YOU
                         </p>
 
 
-                        <h1 class="rsvp-title">
+                        <h2 class="rsvp-title">
                             RSVP
-                        </h1>
+                        </h2>
 
 
                         <p class="rsvp-subtitle">
-                            Kindly let us know if you can join us
-                            for this special celebration.
+                            Kindly confirm your presence
+                            and share your duas.
                         </p>
 
 
+                        <!-- RSVP FORM -->
+
                         <form id="rsvpForm">
+
+
+                            <!-- GUEST NAME -->
 
                             <div class="form-group">
 
@@ -315,6 +362,8 @@
                             </div>
 
 
+                            <!-- CONTACT NUMBER -->
+
                             <div class="form-group">
 
                                 <label for="contactNumber">
@@ -331,6 +380,8 @@
 
                             </div>
 
+
+                            <!-- ATTENDANCE -->
 
                             <div class="form-group">
 
@@ -360,6 +411,8 @@
                             </div>
 
 
+                            <!-- NUMBER OF GUESTS -->
+
                             <div class="form-group">
 
                                 <label for="guestCount">
@@ -372,10 +425,13 @@
                                     name="guestCount"
                                     min="1"
                                     max="50"
-                                    placeholder="Number of guests">
+                                    value="1"
+                                    required>
 
                             </div>
 
+
+                            <!-- WISHES -->
 
                             <div class="form-group">
 
@@ -386,33 +442,47 @@
                                 <textarea
                                     id="wishes"
                                     name="wishes"
-                                    rows="3"
-                                    placeholder="Write your wishes and duas here..."></textarea>
+                                    rows="4"
+                                    placeholder="Leave your beautiful wishes and duas..."></textarea>
 
                             </div>
 
+
+                            <!-- SUBMIT BUTTON -->
 
                             <button
                                 type="submit"
                                 class="rsvp-submit-button">
 
-                                SUBMIT RSVP
+                                SEND RSVP
 
                             </button>
+
 
                         </form>
 
 
+                        <!-- RSVP CONFIRMATION -->
+
                         <div
+                            class="rsvp-thank-you"
                             id="rsvpConfirmation"
-                            class="rsvp-confirmation"
-                            aria-live="polite">
+                            hidden>
+
+                            <h3>Thank You!</h3>
+
+                            <p>
+                                Your response means a lot to us.
+                                We look forward to celebrating together.
+                            </p>
+
+                            <p>
+                                With love,
+                                Sakina & Abbas
+                            </p>
+
                         </div>
 
-
-                        <p class="rsvp-thank-you">
-                            Looking forward to celebrating with you!
-                        </p>
 
                     </div>
 
@@ -426,15 +496,23 @@
     </main>
 
 
-    <!-- HIDDEN YOUTUBE MUSIC PLAYER -->
+    <!-- =====================================
+         HIDDEN YOUTUBE MUSIC PLAYER
+    ====================================== -->
+
     <div
         id="youtube-player"
         aria-hidden="true">
     </div>
 
 
-    <!-- MAIN JAVASCRIPT -->
-    <script src="script.js"></script>
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script src="./script.js?v=20261229" defer></script>
+
 
 </body>
+
 </html>
