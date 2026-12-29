@@ -110,10 +110,11 @@ body {
     position: fixed;
     inset: 0;
     width: 100%;
-    height: 100%;
+    height: 100dvh;
     overflow: hidden;
     z-index: 1;
-    touch-action: pan-y;
+
+    touch-action: pan-y pinch-zoom;
 }
 
 .slides {
@@ -137,7 +138,7 @@ body {
     flex: 0 0 33.333333%;
     width: 33.333333%;
     min-width: 33.333333%;
-    height: 100%;
+    height: 100dvh;
 
     overflow-y: auto;
     overflow-x: hidden;
@@ -149,31 +150,49 @@ body {
     padding: 20px;
 
     position: relative;
+    touch-action: pan-y;
 }
 
 /* =========================================
-   4. FIRST PAGE - OPENING
+   4. FIRST PAGE - VIDEO OPENING
 ========================================= */
 
-.opening-page {
+.opening-page,
+#openingPage {
     background: transparent;
+
+    height: 100dvh;
+    min-height: 0;
+
+    overflow: hidden;
+    padding: 0;
+
+    align-items: center;
 }
 
-.opening-content {
+.opening-content,
+#openingContent {
     position: relative;
+
     width: 100%;
-    min-height: 100%;
+    height: 100dvh;
+    min-height: 0;
+
+    overflow: hidden;
 
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: center;
 
-    padding: 25px 15px 30px;
+    padding: clamp(12px, 3vh, 28px) 15px;
+
     text-align: center;
 
     background: rgba(255,255,255,.12);
 }
+
+/* Opening text */
 
 .opening-overline {
     font-size: 11px;
@@ -193,7 +212,7 @@ body {
     font-weight: normal;
     color: #514354;
 
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 
     text-shadow: 0 2px 8px rgba(255,255,255,.95);
 }
@@ -209,248 +228,76 @@ body {
 }
 
 /* =========================================
-   5. ENVELOPE AND INVITATION GATE
+   5. VIDEO REVEAL CARD
 ========================================= */
 
-.invitation-gate {
+.video-reveal-card {
     position: relative;
 
-    width: min(520px, 94vw);
-    height: 590px;
+    width: min(650px, 90vw);
+    max-height: 70vh;
 
-    margin-top: 20px;
+    margin: 15px auto;
 
-    flex-shrink: 0;
-}
+    padding: 12px;
 
-/* =========================================
-   6. ENVELOPE
-========================================= */
+    background: rgba(255,255,255,.88);
 
-.envelope {
-    position: absolute;
-
-    width: min(390px, 88%);
-    height: 205px;
-
-    left: 50%;
-    bottom: 20px;
-
-    transform: translateX(-50%);
-
-    z-index: 3;
-}
-
-.envelope-back {
-    position: absolute;
-    inset: 0;
-
-    background: linear-gradient(
-        145deg,
-        #f0edf1,
-        #d8d4dc
-    );
-
-    border-radius: 5px;
+    border: 1px solid rgba(190,176,205,.85);
+    border-radius: 18px;
 
     box-shadow:
-        0 12px 30px rgba(75,61,88,.18);
+        0 0 20px rgba(255,255,255,.8),
+        0 12px 35px rgba(75,60,90,.18);
+
+    animation: videoAppear 1.2s ease both;
+
+    flex-shrink: 1;
 }
 
-.envelope-left {
-    position: absolute;
-    inset: 0;
+.video-decorative-border {
+    padding: 12px;
 
-    background: linear-gradient(
-        135deg,
-        #e7e3e9,
-        #d0cad5
-    );
-
-    clip-path: polygon(
-        0 0,
-        50% 55%,
-        0 100%
-    );
-
-    z-index: 2;
+    border: 1px solid #c8bdcf;
+    border-radius: 12px;
 }
 
-.envelope-right {
-    position: absolute;
-    inset: 0;
+/* Heading above video */
 
-    background: linear-gradient(
-        225deg,
-        #f2eff3,
-        #d7d1db
-    );
+.memory-heading {
+    font-size: clamp(15px, 2vw, 21px);
+    color: #78677f;
 
-    clip-path: polygon(
-        100% 0,
-        50% 55%,
-        100% 100%
-    );
-
-    z-index: 2;
-}
-
-.envelope-bottom {
-    position: absolute;
-    inset: 0;
-
-    background: linear-gradient(
-        180deg,
-        #e5e0e8,
-        #d0c9d6
-    );
-
-    clip-path: polygon(
-        0 100%,
-        50% 48%,
-        100% 100%
-    );
-
-    z-index: 4;
-}
-
-.envelope-front {
-    position: absolute;
-    inset: 0;
-
-    background: linear-gradient(
-        145deg,
-        #ece8ef,
-        #d8d1df
-    );
-
-    clip-path: polygon(
-        0 0,
-        50% 55%,
-        100% 0,
-        100% 100%,
-        0 100%
-    );
-
-    z-index: 5;
-}
-
-.envelope-flap {
-    position: absolute;
-    top: 0;
-    left: 0;
-
-    width: 100%;
-    height: 100%;
-
-    background: linear-gradient(
-        135deg,
-        #f4f1f5,
-        #dcd5e2
-    );
-
-    clip-path: polygon(
-        0 0,
-        100% 0,
-        50% 55%
-    );
-
-    transform-origin: top center;
-
-    transition:
-        transform .8s ease,
-        opacity .8s ease;
-
-    z-index: 6;
-}
-
-/* =========================================
-   7. MEMORY CARD
-========================================= */
-
-.memory-card {
-    position: absolute;
-
-    left: 50%;
-    bottom: 185px;
-
-    width: min(350px, 84%);
-    height: 420px;
-
-    transform: translate(-50%, 250px) scale(.86);
-
-    opacity: 0;
-    visibility: hidden;
-
-    z-index: 6;
-
-    transition:
-        transform 1.2s cubic-bezier(.2,.8,.2,1),
-        opacity .7s ease,
-        visibility .7s ease;
-
-    pointer-events: none;
-}
-
-.memory-card-inner {
-    width: 100%;
-    height: 100%;
-
-    padding: 22px 18px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-
-    background: rgba(255,255,255,.97);
-
-    border: 1px solid rgba(180,164,195,.8);
-    border-radius: 6px;
-
-    box-shadow:
-        0 12px 35px rgba(70,55,85,.2),
-        inset 0 0 15px rgba(255,255,255,.8);
-
-    overflow: hidden;
-}
-
-.memory-card-title {
-    font-size: 11px;
-    letter-spacing: 3px;
-    color: #76677e;
-    margin-bottom: 10px;
-}
-
-.memory-card-names {
-    font-size: clamp(25px, 4vw, 32px);
     font-weight: normal;
-    color: #715575;
-    margin-bottom: 8px;
-}
 
-.memory-card-caption {
-    font-size: 12px;
-    color: #665b6c;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
+
+    text-align: center;
 }
 
 /* =========================================
-   8. VIDEO
+   6. VIDEO FRAME
 ========================================= */
 
 .video-frame {
+    position: relative;
+
     width: 100%;
-    height: 205px;
 
-    padding: 5px;
+    aspect-ratio: 439 / 387;
 
-    background: #e7e3e9;
+    max-height: 48vh;
+
+    background: #eeeaf2;
 
     border: 1px solid #c9bdcf;
-    border-radius: 4px;
+    border-radius: 10px;
 
     overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .video-frame video {
@@ -460,132 +307,75 @@ body {
     height: 100%;
 
     object-fit: contain;
+    object-position: center;
 
     background: #eeeaf2;
 }
 
+/* Text below video */
+
 .video-caption {
-    font-size: 11px;
-    color: #665b6c;
+    font-size: clamp(11px, 1.5vw, 14px);
+
+    font-style: italic;
+    letter-spacing: 1px;
+
+    color: #76677e;
+
+    text-align: center;
 
     margin-top: 12px;
-    letter-spacing: 1px;
 }
 
-/* Card rises when envelope opens */
+/* Video card entrance */
 
-.invitation-gate.opened .memory-card {
-    transform: translate(-50%, 0) scale(1);
+@keyframes videoAppear {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(.97);
+    }
 
-    opacity: 1;
-    visibility: visible;
-
-    pointer-events: auto;
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
-.invitation-gate.opened .envelope-flap {
-    transform: rotateX(180deg);
-    opacity: .3;
-}
-
-/* =========================================
-   9. PULL ROPE
-========================================= */
-
-.rope-area {
-    position: absolute;
-
-    left: 50%;
-    bottom: -12px;
-
-    transform: translateX(-50%);
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    z-index: 8;
-}
-
-.rope-line {
-    width: 2px;
-    height: 65px;
-
-    background: linear-gradient(
-        90deg,
-        #b9b0bf,
-        #f5f2f6,
-        #b9b0bf
-    );
-
-    box-shadow:
-        0 0 5px rgba(150,130,165,.4);
-}
-
-#pullRope {
-    width: 35px;
-    height: 35px;
-
-    border: 1px solid #b9a9c4;
-    border-radius: 50%;
-
-    background: radial-gradient(
-        circle,
-        #fff,
-        #ded9e3
-    );
-
-    color: #796783;
-    font-size: 18px;
-
-    cursor: grab;
-
-    box-shadow:
-        0 3px 10px rgba(70,55,85,.15);
-
-    touch-action: none;
-}
-
-#pullRope:active {
-    cursor: grabbing;
-}
-
-#ropeInstruction {
-    font-size: 11px;
-    letter-spacing: 1px;
-    color: #514858;
-
-    margin-top: 8px;
-
-    white-space: nowrap;
-
-    text-shadow: 0 1px 5px white;
-}
-
-.invitation-gate.opened .rope-area {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-
-    transition: opacity .4s ease;
-}
-
-/* =========================================
-   10. OPENING PAGE HINT
-========================================= */
+/* Swipe instruction */
 
 #openingSwipeHint {
+    display: block;
+
     font-size: 10px;
     letter-spacing: 2px;
-    color: #514858;
 
-    margin-top: 15px;
+    color: #625768;
+
+    margin-top: 12px;
 
     text-shadow: 0 1px 5px white;
 }
 
+/* Hide old rope/envelope elements if any remain in HTML */
+
+.invitation-gate,
+.envelope,
+.envelope-back,
+.envelope-left,
+.envelope-right,
+.envelope-bottom,
+.envelope-front,
+.envelope-flap,
+.memory-card,
+.rope-area,
+.rope-line,
+#pullRope,
+#ropeInstruction {
+    display: none !important;
+}
+
 /* =========================================
-   11. INVITATION DETAILS PAGE
+   7. INVITATION DETAILS PAGE
 ========================================= */
 
 .invitation-page {
@@ -661,7 +451,7 @@ body {
 }
 
 /* =========================================
-   12. DATE | TIME | VENUE
+   8. DATE | TIME | VENUE
 ========================================= */
 
 .event-info-row {
@@ -720,7 +510,7 @@ body {
 }
 
 /* =========================================
-   13. GOOGLE MAPS LINK
+   9. GOOGLE MAPS LINK
 ========================================= */
 
 .map-link {
@@ -778,7 +568,7 @@ body {
 }
 
 /* =========================================
-   14. RSVP PAGE
+   10. RSVP PAGE
 ========================================= */
 
 .rsvp-page {
@@ -917,34 +707,27 @@ body {
 }
 
 /* =========================================
-   15. YOUTUBE MUSIC PLAYER
+   11. YOUTUBE MUSIC PLAYER
 ========================================= */
-
 
 #youtube-player {
     position: fixed;
+
     width: 200px;
     height: 200px;
+
     left: -1000px;
     top: -1000px;
+
     opacity: 0;
     pointer-events: none;
 }
 
-
 /* =========================================
-   16. TABLET RESPONSIVE
+   12. TABLET RESPONSIVE
 ========================================= */
 
 @media (max-width: 900px) {
-
-    .invitation-gate {
-        height: 560px;
-    }
-
-    .memory-card {
-        width: min(340px, 86%);
-    }
 
     .invitation-card {
         padding: 32px 22px;
@@ -953,10 +736,14 @@ body {
     .event-info-row {
         gap: 16px;
     }
+
+    .video-reveal-card {
+        width: min(600px, 92vw);
+    }
 }
 
 /* =========================================
-   17. MOBILE RESPONSIVE
+   13. MOBILE RESPONSIVE
 ========================================= */
 
 @media (max-width: 600px) {
@@ -965,61 +752,50 @@ body {
         padding: 12px;
     }
 
-    .opening-content {
-        padding: 25px 8px 20px;
+    /* First page */
+
+    #openingContent {
+        padding: 12px 10px;
+        justify-content: center;
     }
 
-    .opening-overline {
+    #openingContent .opening-overline {
         font-size: 9px;
-        letter-spacing: 3px;
+        letter-spacing: 2px;
+        margin-bottom: 9px;
     }
 
-    .opening-heading {
-        font-size: 28px;
+    #openingContent .opening-heading {
+        font-size: clamp(24px, 6vw, 30px);
+        line-height: 1.2;
+        margin-bottom: 6px;
     }
 
-    .opening-subheading {
-        font-size: 12px;
-    }
-
-    .invitation-gate {
-        width: 100%;
-        height: 520px;
-        margin-top: 18px;
-    }
-
-    .envelope {
-        width: 88%;
-        height: 180px;
-        bottom: 20px;
-    }
-
-    .memory-card {
-        width: min(320px, 88%);
-        height: 390px;
-        bottom: 160px;
-    }
-
-    .memory-card-inner {
-        padding: 18px 14px;
-    }
-
-    .memory-card-title {
-        font-size: 10px;
-        margin-bottom: 7px;
-    }
-
-    .memory-card-names {
-        font-size: 27px;
-    }
-
-    .memory-card-caption {
+    #openingContent .opening-subheading {
         font-size: 11px;
-        margin-bottom: 12px;
+        margin-bottom: 5px;
+    }
+
+    .video-reveal-card {
+        width: 94%;
+        max-height: 65vh;
+
+        padding: 8px;
+        margin: 12px auto;
+    }
+
+    .video-decorative-border {
+        padding: 8px;
+    }
+
+    .memory-heading {
+        font-size: 14px;
+        margin-bottom: 9px;
     }
 
     .video-frame {
-        height: 190px;
+        aspect-ratio: 439 / 387;
+        max-height: 43vh;
     }
 
     .video-caption {
@@ -1027,14 +803,12 @@ body {
         margin-top: 9px;
     }
 
-    .rope-area {
-        bottom: -10px;
+    #openingContent #openingSwipeHint {
+        font-size: 9px;
+        margin-top: 8px;
     }
 
-    #openingSwipeHint {
-        font-size: 9px;
-        margin-top: 10px;
-    }
+    /* Invitation details */
 
     .invitation-card {
         width: 96%;
@@ -1098,6 +872,8 @@ body {
         font-size: 13px;
     }
 
+    /* RSVP */
+
     .rsvp-card {
         width: 96%;
         max-height: 94vh;
@@ -1106,99 +882,118 @@ body {
 }
 
 /* =========================================
-   18. SHORT LAPTOP SCREENS
+   14. SHORT LAPTOP SCREENS
 ========================================= */
 
 @media (max-height: 750px) and (min-width: 601px) {
 
-    .opening-content {
-        padding-top: 12px;
+    #openingContent {
+        padding-top: 10px;
+        padding-bottom: 10px;
     }
 
-    .opening-heading {
+    #openingContent .opening-overline {
+        margin-bottom: 5px;
+    }
+
+    #openingContent .opening-heading {
         font-size: 30px;
         margin-bottom: 5px;
     }
 
-    .opening-subheading {
-        margin-bottom: 0;
+    #openingContent .opening-subheading {
+        margin-bottom: 3px;
     }
 
-    .invitation-gate {
-        height: 500px;
-        margin-top: 10px;
+    .video-reveal-card {
+        width: min(520px, 85vw);
+        max-height: 62vh;
+
+        margin: 8px auto;
+        padding: 7px;
     }
 
-    .memory-card {
-        height: 380px;
-        bottom: 155px;
+    .video-decorative-border {
+        padding: 7px;
+    }
+
+    .memory-heading {
+        margin-bottom: 6px;
+        font-size: 14px;
     }
 
     .video-frame {
-        height: 180px;
+        max-height: 39vh;
     }
 
-    .envelope {
-        height: 180px;
+    .video-caption {
+        margin-top: 6px;
     }
 
-    .rope-line {
-        height: 50px;
+    #openingContent #openingSwipeHint {
+        margin-top: 5px;
     }
 }
 
 /* =========================================
-   19. VERY SHORT SCREENS
+   15. VERY SHORT SCREENS
 ========================================= */
 
-@media (max-height: 600px) {
+@media (max-height: 650px) {
 
-    .slide {
-        align-items: flex-start;
-    }
-
-    .opening-content {
+    #openingContent {
         padding-top: 8px;
+        padding-bottom: 8px;
     }
 
-    .opening-overline {
+    #openingContent .opening-overline {
+        margin-bottom: 3px;
+    }
+
+    #openingContent .opening-heading {
+        font-size: 25px;
+        margin-bottom: 3px;
+    }
+
+    #openingContent .opening-subheading {
+        font-size: 10px;
+        margin-bottom: 3px;
+    }
+
+    .video-reveal-card {
+        width: min(520px, 85vw);
+        max-height: 58vh;
+
+        margin: 7px auto;
+        padding: 7px;
+    }
+
+    .video-decorative-border {
+        padding: 7px;
+    }
+
+    .memory-heading {
+        font-size: 13px;
         margin-bottom: 5px;
     }
 
-    .opening-heading {
-        font-size: 25px;
-        margin-bottom: 4px;
+    .video-frame {
+        max-height: 35vh;
     }
 
-    .opening-subheading {
-        font-size: 11px;
-    }
-
-    .invitation-gate {
-        height: 450px;
+    .video-caption {
+        font-size: 10px;
         margin-top: 5px;
     }
 
-    .memory-card {
-        height: 350px;
-        bottom: 140px;
-    }
-
-    .memory-card-inner {
-        padding: 12px;
-    }
-
-    .video-frame {
-        height: 155px;
-    }
-
-    .envelope {
-        height: 160px;
+    #openingContent #openingSwipeHint {
+        font-size: 8px;
+        margin-top: 4px;
     }
 }
 
 /* =========================================
-   20. ACCESSIBILITY
+   16. ACCESSIBILITY
 ========================================= */
 
 button,
@@ -1224,339 +1019,4 @@ a:focus-visible {
         animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
     }
-}
-
-/* =========================================
-   FIRST PAGE - FIT EVERYTHING IN ONE SCREEN
-========================================= */
-
-#openingPage {
-    height: 100dvh;
-    min-height: 0;
-    overflow: hidden;
-    padding: 0;
-    align-items: flex-start;
-}
-
-#openingContent {
-    width: 100%;
-    height: 100dvh;
-    min-height: 0;
-    overflow: hidden;
-
-    padding: clamp(8px, 2vh, 18px) 12px 5px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-}
-
-/* Main heading */
-
-#openingContent .opening-overline {
-    font-size: clamp(8px, 1.3vh, 11px);
-    letter-spacing: 3px;
-    margin-bottom: clamp(3px, .7vh, 7px);
-}
-
-#openingContent .opening-heading {
-    font-size: clamp(23px, 4vh, 36px);
-    line-height: 1.15;
-    margin-bottom: clamp(3px, .7vh, 7px);
-}
-
-#openingContent .opening-subheading {
-    font-size: clamp(10px, 1.7vh, 14px);
-    margin-bottom: clamp(5px, 1vh, 10px);
-}
-
-/* Envelope area */
-
-#openingContent .invitation-gate {
-    width: min(460px, 94vw);
-    height: clamp(330px, 58vh, 440px);
-    min-height: 0;
-    flex-shrink: 1;
-
-    margin-top: 2px;
-}
-
-/* Envelope */
-
-#openingContent .envelope {
-    width: min(350px, 85%);
-    height: clamp(125px, 21vh, 170px);
-    bottom: 12px;
-}
-
-/* Memory card */
-
-#openingContent .memory-card {
-    width: min(320px, 84%);
-    height: clamp(285px, 43vh, 340px);
-    bottom: clamp(115px, 19vh, 145px);
-}
-
-#openingContent .memory-card-inner {
-    padding: clamp(10px, 1.8vh, 17px) 14px;
-}
-
-#openingContent .memory-card-title {
-    font-size: 9px;
-    margin-bottom: 5px;
-}
-
-#openingContent .memory-card-names {
-    font-size: clamp(22px, 3.5vh, 28px);
-    margin-bottom: 4px;
-}
-
-#openingContent .memory-card-caption {
-    font-size: 10px;
-    margin-bottom: 8px;
-}
-
-/* Video */
-
-#openingContent .video-frame {
-    height: clamp(130px, 23vh, 175px);
-    flex-shrink: 0;
-}
-
-#openingContent .video-caption {
-    font-size: 9px;
-    margin-top: 7px;
-}
-
-/* Rope */
-
-#openingContent .rope-area {
-    bottom: -5px;
-}
-
-#openingContent .rope-line {
-    height: clamp(35px, 6vh, 55px);
-}
-
-#openingContent #pullRope {
-    width: 30px;
-    height: 30px;
-}
-
-#openingContent #ropeInstruction {
-    font-size: 9px;
-    margin-top: 4px;
-}
-
-/* Bottom swipe instruction */
-
-#openingContent #openingSwipeHint {
-    font-size: 8px;
-    letter-spacing: 1.5px;
-    margin-top: 5px;
-}
-
-/* =========================================
-   MOBILE FIRST PAGE
-========================================= */
-
-@media (max-width: 600px) {
-
-    #openingContent {
-        padding: 9px 8px 3px;
-    }
-
-    #openingContent .opening-overline {
-        font-size: 8px;
-        letter-spacing: 2px;
-        margin-bottom: 4px;
-    }
-
-    #openingContent .opening-heading {
-        font-size: clamp(22px, 3.5vh, 29px);
-        margin-bottom: 3px;
-    }
-
-    #openingContent .opening-subheading {
-        font-size: 10px;
-        margin-bottom: 5px;
-    }
-
-    #openingContent .invitation-gate {
-        width: 100%;
-        height: clamp(300px, 55vh, 390px);
-        margin-top: 2px;
-    }
-
-    #openingContent .memory-card {
-        width: min(300px, 87%);
-        height: clamp(265px, 42vh, 315px);
-        bottom: clamp(105px, 18vh, 130px);
-    }
-
-    #openingContent .memory-card-inner {
-        padding: 10px 12px;
-    }
-
-    #openingContent .video-frame {
-        height: clamp(120px, 21vh, 150px);
-    }
-
-    #openingContent .envelope {
-        height: clamp(115px, 19vh, 145px);
-        bottom: 12px;
-    }
-
-    #openingContent .rope-line {
-        height: 38px;
-    }
-
-    #openingContent #openingSwipeHint {
-        margin-top: 3px;
-    }
-}
-
-/* =========================================
-   VERY SHORT SCREENS
-========================================= */
-
-@media (max-height: 650px) {
-
-    #openingContent {
-        padding-top: 5px;
-    }
-
-    #openingContent .opening-overline {
-        margin-bottom: 2px;
-    }
-
-    #openingContent .opening-heading {
-        font-size: 23px;
-        margin-bottom: 2px;
-    }
-
-    #openingContent .opening-subheading {
-        font-size: 10px;
-        margin-bottom: 3px;
-    }
-
-    #openingContent .invitation-gate {
-        height: 53vh;
-    }
-
-    #openingContent .memory-card {
-        height: 280px;
-        bottom: 115px;
-    }
-
-    #openingContent .video-frame {
-        height: 125px;
-    }
-
-    #openingContent .envelope {
-        height: 120px;
-    }
-
-    #openingContent .rope-line {
-        height: 30px;
-    }
-}
-
-
-/* =========================================
-   MOBILE HORIZONTAL SWIPE FIX
-========================================= */
-
-.slider {
-    overflow: hidden;
-    touch-action: pan-y pinch-zoom;
-    -webkit-overflow-scrolling: touch;
-}
-
-.slides {
-    display: flex;
-    width: 300%;
-    height: 100%;
-    transition: transform .75s ease;
-    will-change: transform;
-}
-
-.slide {
-    flex: 0 0 33.333333%;
-    width: 33.333333%;
-    min-width: 33.333333%;
-    height: 100%;
-    overflow-y: auto;
-    overflow-x: hidden;
-    touch-action: pan-y;
-}
-
-@media (max-width: 600px) {
-
-    .slider {
-        width: 100%;
-        height: 100dvh;
-    }
-
-    .slides {
-        height: 100%;
-    }
-
-    .slide {
-        height: 100dvh;
-    }
-}
-
-/* =========================================
-   MOBILE PAGE NAVIGATION FIX
-========================================= */
-
-html,
-body {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-}
-
-.slider {
-    width: 100%;
-    height: 100dvh;
-    overflow: hidden;
-    touch-action: pan-y pinch-zoom;
-}
-
-.slides {
-    display: flex;
-    width: 300%;
-    height: 100%;
-    transition: transform 0.75s ease;
-    will-change: transform;
-}
-
-.slide {
-    flex: 0 0 33.333333%;
-    width: 33.333333%;
-    min-width: 33.333333%;
-    height: 100%;
-    overflow-x: hidden;
-    overflow-y: auto;
-    touch-action: pan-y;
-}
-
-@media (max-width: 600px) {
-
-    .slider {
-        height: 100dvh;
-        width: 100%;
-    }
-
-    .slides {
-        height: 100%;
-    }
-
-    .slide {
-        height: 100dvh;
-    }
-
 }
