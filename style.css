@@ -6,9 +6,7 @@
 ========================================= */
 
 
-/* =========================================
-   GENERAL SETTINGS
-========================================= */
+/* GENERAL SETTINGS */
 
 * {
     margin: 0;
@@ -117,7 +115,7 @@ body::after {
 
 
 /* =========================================
-   MAIN SLIDER - FOUR PAGES
+   MAIN SLIDER
 ========================================= */
 
 .slider {
@@ -130,7 +128,7 @@ body::after {
 
 .slides {
     display: flex;
-    width: 400%;
+    width: 300%;
     height: 100%;
 
     transform: translate3d(0, 0, 0);
@@ -142,8 +140,8 @@ body::after {
 .page {
     position: relative;
 
-    flex: 0 0 25%;
-    width: 25%;
+    flex: 0 0 33.333333%;
+    width: 33.333333%;
     height: 100%;
 
     display: flex;
@@ -713,31 +711,6 @@ body::after {
 
 
 /* =========================================
-   FUNCTION PHOTOS PAGE
-========================================= */
-
-.function-photos-page {
-    padding: 8px !important;
-
-    align-items: stretch;
-    justify-content: stretch;
-
-    overflow: hidden !important;
-}
-
-.function-photos-page iframe {
-    display: block;
-
-    width: 100%;
-    height: 100%;
-    min-height: 100%;
-
-    border: none;
-    background: transparent;
-}
-
-
-/* =========================================
    PAGE NAVIGATION DOTS
 ========================================= */
 
@@ -980,19 +953,6 @@ body::after {
     .form-group select,
     .form-group textarea {
         font-size: 16px;
-    }
-
-    /* FUNCTION PHOTOS MOBILE */
-
-    .function-photos-page {
-        padding: 5px 5px 55px !important;
-        overflow: hidden !important;
-    }
-
-    .function-photos-page iframe {
-        width: 100%;
-        height: 100%;
-        min-height: 100%;
     }
 
     .page-navigation {
