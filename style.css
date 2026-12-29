@@ -1158,3 +1158,64 @@ body::after {
         transition: none !important;
     }
 }
+
+/* =========================================
+   FIX: MOBILE SWIPE AND PAGE SCROLLING
+========================================= */
+
+/* Allow touch gestures throughout the website */
+html,
+body {
+    touch-action: pan-y;
+    overscroll-behavior: none;
+}
+
+/* Keep glitter layers from capturing touch */
+body::before,
+body::after,
+.floral-decoration {
+    pointer-events: none !important;
+}
+
+/* Allow vertical scrolling inside individual pages */
+#slider {
+    overflow: hidden;
+    touch-action: pan-y;
+}
+
+#slides {
+    touch-action: pan-y;
+}
+
+.page {
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    overscroll-behavior-y: contain;
+}
+
+/* Allow scrolling over cards and their contents */
+.invitation-card,
+.invitation-inner,
+.rsvp-card,
+.rsvp-inner,
+.opening-content,
+.video-reveal-card {
+    touch-action: pan-y;
+}
+
+/* Keep form controls interactive */
+input,
+textarea,
+select,
+button,
+a {
+    touch-action: manipulation;
+}
+
+/* Keep video controls usable */
+video {
+    touch-action: pan-y;
+}
+
